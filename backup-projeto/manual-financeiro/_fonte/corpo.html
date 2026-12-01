@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet"><style>
+@page{size:A4;margin:15mm 15mm 17mm 15mm}
+*{box-sizing:border-box}
+:root{--amb:#F5A51B;--tinta:#14110E;--creme:#F1E8CF;--red:#E0262E;--cinza:#5b544b;--linha:#e6dfcf}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:400 10.6pt/1.45 'Barlow Semi Condensed',Arial,sans-serif;color:#1d1a16}
+b{font-weight:600}
+h1,h2,h3,h4{margin:0}
+.cap{break-before:page}
+.cap-cab{display:flex;align-items:stretch;gap:0;margin:0 0 7mm;border-radius:3mm;overflow:hidden;background:var(--tinta);color:var(--creme)}
+.cap-num{background:var(--amb);color:var(--tinta);font:400 30pt/1 'Alfa Slab One',serif;display:flex;align-items:center;justify-content:center;min-width:24mm;padding:5mm 4mm}
+.cap-tx{padding:5mm 6mm}
+.cap-tx small{display:block;font:700 8pt/1 'Barlow Condensed';letter-spacing:.25em;text-transform:uppercase;color:var(--amb);margin-bottom:2mm}
+.cap-tx h2{font:400 21pt/1.05 'Alfa Slab One',serif;color:#fff}
+.cap-tx p{margin:2mm 0 0;font-size:10.5pt;color:#e9e0c8}
+.tarefa{margin:0 0 7mm;break-inside:avoid}
+.h-tar{font:700 14.5pt/1.15 'Barlow Condensed';text-transform:uppercase;letter-spacing:.02em;margin:0 0 2.5mm;display:flex;align-items:center;gap:2.5mm}
+.h-tar::before{content:'';width:3.2mm;height:5.2mm;background:var(--amb);border-radius:1mm;flex:none}
+.intro{margin:0 0 3mm;color:#3a352e}
+figure{margin:0}
+.shot{display:block;width:100%;border:0.3mm solid #d6cdb8;border-radius:2mm;box-shadow:0 .8mm 2.4mm rgba(0,0,0,.16)}
+.cheio .shot{max-height:128mm;object-fit:contain;max-width:100%;margin:0 auto}
+.cheio figure{text-align:center}
+.lado{display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:start}
+.lado figure{width:var(--w,72mm)}
+ol.passos{list-style:none;counter-reset:p;margin:3.5mm 0 0;padding:0}
+.lado ol.passos{margin-top:0}
+ol.passos>li{counter-increment:p;position:relative;padding:0 0 0 9.5mm;margin:0 0 2.6mm;min-height:7mm}
+ol.passos>li::before{content:counter(p);position:absolute;left:0;top:-.3mm;width:6.6mm;height:6.6mm;border-radius:50%;background:var(--red);color:#fff;font:800 10.5pt/6.6mm 'Barlow Condensed';text-align:center;box-shadow:0 0 0 .5mm #fff,0 .5mm 1.2mm rgba(0,0,0,.35)}
+ol.passos.simples>li::before{background:var(--tinta)}
+.duas-passos ol.passos{columns:2;column-gap:8mm}
+.duas-passos ol.passos>li{break-inside:avoid}
+.cx{border-radius:2mm;padding:2.6mm 3.5mm 2.6mm 3.5mm;margin:3mm 0 0;font-size:10pt;break-inside:avoid}
+.cx b:first-child{display:inline-block;font:800 8.5pt/1 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;padding:1mm 1.8mm;border-radius:1mm;margin-right:2mm;vertical-align:.3mm}
+.cx.dica{background:#FFF3D6;border-left:1.4mm solid var(--amb)}
+.cx.dica b:first-child{background:var(--amb);color:var(--tinta)}
+.cx.atencao{background:#FDE7E6;border-left:1.4mm solid var(--red)}
+.cx.atencao b:first-child{background:var(--red);color:#fff}
+.peq{font-size:9pt;color:var(--cinza)}
+.h-sec{font:700 15pt/1.1 'Barlow Condensed';text-transform:uppercase;margin:7mm 0 3mm;display:flex;align-items:center;gap:2.5mm}
+.h-sec::before{content:'';width:3.2mm;height:5.2mm;background:var(--amb);border-radius:1mm}
+.legenda-manual h3{font:400 17pt/1.1 'Alfa Slab One';margin:0 0 2mm}
+.sinais{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0 2mm}
+.sinais>div{border:0.3mm solid var(--linha);border-radius:2mm;padding:3mm;text-align:center;background:#fbf8f0}
+.sinais p{margin:2mm 0 0;font-size:9.4pt;line-height:1.3}
+.s-num{display:inline-block;width:9mm;height:9mm;border-radius:50%;background:var(--red);color:#fff;font:800 14pt/9mm 'Barlow Condensed';box-shadow:0 0 0 .7mm #fff,0 .6mm 1.5mm rgba(0,0,0,.4)}
+.s-box{display:inline-block;width:18mm;height:9mm;border:1.2mm solid var(--red);border-radius:1.6mm;box-shadow:0 0 0 .6mm #fff inset}
+.s-circ{display:inline-block;width:18mm;height:9mm;border:1.2mm solid var(--red);border-radius:50%}
+.s-bal{display:inline-block;background:var(--red);color:#fff;font:700 10pt/1 'Barlow Condensed';padding:2.2mm 3mm;border-radius:1.5mm;border:.5mm solid #fff;box-shadow:0 .5mm 1.2mm rgba(0,0,0,.35)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.cartao{border:0.4mm solid var(--tinta);border-radius:2.5mm;padding:4mm;background:var(--creme)}
+.cartao.escuro{background:var(--tinta);color:var(--creme)}
+.cartao h4{font:400 16pt/1.1 'Alfa Slab One';margin:1.5mm 0}
+.cartao .et{font:700 8pt/1 'Barlow Condensed';letter-spacing:.2em;text-transform:uppercase;color:#9a6a00}
+.cartao.escuro .et{color:var(--amb)}
+.cartao p{margin:1.5mm 0 0;font-size:10pt}
+.url{font:600 10pt/1.2 'Barlow Condensed';background:rgba(245,165,27,.25);padding:1.5mm 2mm;border-radius:1mm;word-break:break-all}
+table.tab{width:100%;border-collapse:collapse;font-size:10pt;break-inside:avoid}
+.tab th{background:var(--tinta);color:var(--creme);font:700 9.5pt/1.2 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;padding:2mm 2.5mm;text-align:left}
+.tab td{padding:1.8mm 2.5mm;border-bottom:0.3mm solid var(--linha);vertical-align:top}
+.tab tbody tr:nth-child(odd) td{background:#faf6ec}
+.tab td:not(:first-child),.tab th:not(:first-child){text-align:center}
+.tab.faq td:not(:first-child){text-align:left}
+.tab.faq td:first-child{font-weight:600;width:36%}
+.tab.mini{margin-top:3mm;font-size:9.3pt}
+.tab.mini td:not(:first-child),.tab.mini th:not(:first-child){text-align:left}
+.tab.conta td:last-child{text-align:right;white-space:nowrap}
+.exemplo{background:#F3EEE2;border:0.3mm dashed #b9ad92;border-radius:2mm;padding:2.4mm 3.2mm;margin:3mm 0 0;font-size:10pt}
+.fluxo-orig{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:0 0 4mm}
+.orig{border:0.4mm solid var(--tinta);border-radius:2.5mm;padding:4mm;background:#fbf8f0;break-inside:avoid}
+.orig .et{font:700 8pt/1 'Barlow Condensed';letter-spacing:.2em;text-transform:uppercase;color:#9a6a00}
+.orig h4{font:400 14pt/1.1 'Alfa Slab One';margin:1.5mm 0}
+.orig p{margin:0;font-size:10pt}
+.capa-top{margin-top:0}
+.par-cel{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.par-cel img{width:62mm;display:block;border:0.3mm solid #d6cdb8;border-radius:2mm;box-shadow:0 .8mm 2.4mm rgba(0,0,0,.16)}
+.par-cel figcaption{font-size:9.6pt;margin-top:2mm;color:#3a352e}
+.rotina{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.fase{border:0.5mm solid var(--tinta);border-radius:2.5mm;overflow:hidden}
+.fase h4{background:var(--tinta);color:var(--creme);font:700 12.5pt/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.05em;padding:3mm;display:flex;align-items:center;gap:2mm}
+.fase h4 span{background:var(--amb);color:var(--tinta);width:7mm;height:7mm;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:400 11pt 'Alfa Slab One'}
+.fase ul{list-style:none;margin:0;padding:2.5mm 3mm}
+.fase li{padding:1.5mm 0 1.5mm 6mm;position:relative;font-size:9.8pt;border-bottom:0.25mm dashed #d8cfba}
+.fase li::before{content:'';position:absolute;left:0;top:2.3mm;width:3.2mm;height:3.2mm;border:0.45mm solid var(--tinta);border-radius:.7mm}
+/* sumário */
+.sumario{break-before:page}
+.sumario h2{font:400 24pt/1 'Alfa Slab One';margin:0 0 6mm}
+.sum-l{display:flex;align-items:baseline;gap:3mm;padding:2.6mm 0;border-bottom:0.3mm solid var(--linha)}
+.sum-l .n{font:400 15pt/1 'Alfa Slab One';color:var(--amb);width:10mm;-webkit-text-stroke:.2mm var(--tinta)}
+.sum-l .t{font:700 13pt/1.1 'Barlow Condensed';text-transform:uppercase}
+.sum-l .s{font-size:9.6pt;color:var(--cinza);flex:1}
+.sum-l .p{font:700 13pt/1 'Barlow Condensed'}
+.sum-sub{margin:0 0 0 13mm;padding:.5mm 0 1.5mm;font-size:8.8pt;line-height:1.35;color:#4a443b}
+.sum-l{padding:1.8mm 0 1mm!important;border-bottom:0!important}
+.sum-bloco{border-bottom:0.3mm solid var(--linha);break-inside:avoid}
+</style></head><body><section class="sumario"><h2>O que tem aqui</h2><div class="sum-bloco"><div class="sum-l"><span class="n">1</span><span class="t">Antes de começar</span><span class="s">Como ler este manual, quem vê o Financeiro e o que cada aba responde.</span><span class="p">2</span></div></div><div class="sum-bloco"><div class="sum-l"><span class="n">2</span><span class="t">De onde vêm os números</span><span class="s">O Financeiro não precisa de digitação de vendas: ele lê o que a equipe já faz no painel.</span><span class="p">4</span></div></div><div class="sum-bloco"><div class="sum-l"><span class="n">3</span><span class="t">Resumo</span><span class="s">A primeira tela do Financeiro: o mês em quatro números e um gráfico.</span><span class="p">5</span></div><div class="sum-sub">Conhecer a tela · Entender os quatro números · Ler o gráfico de vendas por dia · O que mais vendeu · Ver um mês que já terminou</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">4</span><span class="t">A pagar</span><span class="s">Todas as contas do bar: o que vence, o que está atrasado e o que já foi pago.</span><span class="p">9</span></div><div class="sum-sub">Conhecer a tela · Ler o cartão de uma conta · Marcar uma conta como paga · Desfazer um pagamento · Apagar uma conta · Ver só as contas atrasadas · Lançar uma conta nova</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">5</span><span class="t">A receber</span><span class="s">O dinheiro das maquininhas que ainda vai cair na conta, já descontada a taxa.</span><span class="p">13</span></div><div class="sum-sub">Conhecer a tela · Ler uma linha da tabela · Conferir o que já caiu</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">6</span><span class="t">Fluxo de caixa</span><span class="s">O dinheiro dia a dia: quanto entra, quanto sai e quanto sobra no fim do mês.</span><span class="p">15</span></div><div class="sum-sub">Conhecer a tela · Hoje e os dias previstos</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">7</span><span class="t">Contas</span><span class="s">Onde está o dinheiro agora: gaveta, banco e maquininha.</span><span class="p">17</span></div><div class="sum-sub">Ver os saldos</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">8</span><span class="t">DRE</span><span class="s">A folha do mês: como as vendas viram lucro, linha por linha.</span><span class="p">18</span></div><div class="sum-sub">Ler o DRE do mês · Colocar o custo dos itens no Cardápio</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">9</span><span class="t">Equipe</span><span class="s">O acerto dos garçons: diária mais os 10% de serviço de cada um.</span><span class="p">20</span></div><div class="sum-sub">Fazer o acerto</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">10</span><span class="t">Estoque</span><span class="s">As bebidas: o que tem, o que está acabando e a entrada das compras.</span><span class="p">21</span></div><div class="sum-sub">Ver o estoque · Lançar uma compra que chegou</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">11</span><span class="t">Relatórios</span><span class="s">As vendas por período, prontas para copiar no WhatsApp ou numa planilha.</span><span class="p">23</span></div><div class="sum-sub">Escolher o período · Por forma de pagamento · Por garçom · Itens que menos venderam</div></div><div class="sum-bloco"><div class="sum-l"><span class="n">12</span><span class="t">Rotina do financeiro e dúvidas</span><span class="s">Uma página para deixar à mão.</span><span class="p">26</span></div></div></section><section class="cap"><div class="cap-cab"><div class="cap-num">1</div><div class="cap-tx"><small>Capítulo 1</small><h2>Antes de começar</h2><p>Como ler este manual, quem vê o Financeiro e o que cada aba responde.</p></div></div>
+<div class="legenda-manual">
+  <h3>Como ler este manual</h3>
+  <p>Cada assunto é uma <b>tarefa curta</b>. Primeiro vem a imagem da tela, depois os passos ou a explicação. Os números da explicação são os mesmos <b>números vermelhos</b> da imagem.</p>
+  <div class="sinais">
+    <div><span class="s-num">1</span><p><b>Número vermelho</b><br>Liga a imagem ao texto.</p></div>
+    <div><span class="s-box"></span><p><b>Quadro vermelho</b><br>Mostra onde tocar ou o que olhar.</p></div>
+    <div><span class="s-bal">Dica</span><p><b>Caixa amarela</b><br>Atalho ou jeito mais fácil.</p></div>
+    <div><span class="s-bal" style="background:#14110E">Atenção</span><p><b>Caixa vermelha</b><br>Cuidado: não dá pra desfazer ou pode dar erro.</p></div>
+  </div>
+  <p class="peq">As imagens usam <b>dados de exemplo</b> de novembro de 2026 (valores, fornecedores e nomes fictícios). Nada aqui é do movimento real do bar.</p>
+</div>
+<h3 class="h-sec">Quem vê o Financeiro</h3>
+<p>O Financeiro aparece só para o <b>dono</b>, no último botão da barra do painel (<b>Financeiro</b>). Funcionário só vê se o dono liberar em <b>Equipe → Permissões</b>. Garçom e caixa, normalmente, não veem nada daqui.</p>
+<h3 class="h-sec">As 9 abas e a pergunta que cada uma responde</h3>
+<table class="tab mini">
+<thead><tr><th>Aba</th><th>Responde</th><th>Quando olhar</th></tr></thead>
+<tbody>
+<tr><td><b>Resumo</b></td><td>Como está o mês? Quanto vendi, gastei e sobrou?</td><td>Todo dia, depois de fechar</td></tr>
+<tr><td><b>A pagar</b></td><td>Quais contas vencem, quais estão atrasadas e quais já paguei?</td><td>Todo dia / ao pagar uma conta</td></tr>
+<tr><td><b>A receber</b></td><td>Quanto da maquininha ainda vai cair na conta, e quando?</td><td>Uma vez por semana</td></tr>
+<tr><td><b>Fluxo</b></td><td>Vai ter dinheiro pra pagar tudo até o fim do mês?</td><td>Uma vez por semana</td></tr>
+<tr><td><b>Contas</b></td><td>Onde está o dinheiro agora: gaveta, banco ou maquininha?</td><td>Quando precisar saber o saldo</td></tr>
+<tr><td><b>DRE</b></td><td>O mês deu lucro ou prejuízo, de verdade?</td><td>No fim de cada mês</td></tr>
+<tr><td><b>Equipe</b></td><td>Quanto pagar a cada garçom (diária + 10%)?</td><td>No dia de acertar com a equipe</td></tr>
+<tr><td><b>Estoque</b></td><td>Quais bebidas estão acabando? Chegou compra?</td><td>Antes de abrir e ao receber mercadoria</td></tr>
+<tr><td><b>Relatórios</b></td><td>O que mais vende, por dia, por forma de pagamento, por garçom</td><td>Quando quiser analisar ou mandar pro contador</td></tr>
+</tbody></table>
+
+<div style="break-inside:avoid"><h3 class="h-sec">Palavras que aparecem no Financeiro</h3>
+<table class="tab faq">
+<thead><tr><th>Palavra</th><th>O que quer dizer, sem complicação</th></tr></thead>
+<tbody>
+<tr><td>Faturamento / Receita bruta</td><td>Tudo o que os clientes pagaram nas contas fechadas, somado. É o “vendi”.</td></tr>
+<tr><td>Ticket médio</td><td>Quanto, em média, cada conta (mesa) gastou. Faturamento dividido pelo número de contas.</td></tr>
+<tr><td>Taxa da maquininha</td><td>O pedaço que a maquininha fica no débito e no crédito. Dinheiro e Pix não têm taxa.</td></tr>
+<tr><td>Bruto e líquido</td><td><b>Bruto</b> é o valor da venda. <b>Líquido</b> é o que sobra depois da taxa, ou seja, o que cai na conta.</td></tr>
+<tr><td>CMV (custo do que foi vendido)</td><td>Quanto custou pro bar o que foi vendido: a cerveja que você comprou, a carne do espeto, a batata. Vem do campo “Custo” de cada item no Cardápio.</td></tr>
+<tr><td>Despesa</td><td>Toda conta do bar: aluguel, luz, água, internet, fornecedores, diárias, músicos, impostos.</td></tr>
+<tr><td>Lucro / Resultado</td><td>O que sobra no fim: vendas, menos taxas, menos custo dos itens, menos despesas.</td></tr>
+<tr><td>Margem</td><td>O lucro em porcentagem das vendas. Margem de 20% = de cada R$ 100 vendidos, sobraram R$ 20.</td></tr>
+<tr><td>D+0, D+1, D+30</td><td>Em quantos dias o dinheiro cai: no mesmo dia (dinheiro e Pix), no dia seguinte (débito), em 30 dias (crédito).</td></tr>
+<tr><td>Sangria / Suprimento</td><td>Sangria: tirar dinheiro da gaveta (ex.: levar ao banco). Suprimento: colocar dinheiro na gaveta (ex.: troco).</td></tr>
+<tr><td>DRE</td><td>“Demonstração do Resultado”: a folha que mostra, linha por linha, como as vendas viram lucro (ou prejuízo).</td></tr>
+<tr><td>Fluxo de caixa</td><td>O dia a dia do dinheiro: quanto entra, quanto sai e quanto fica em cada dia.</td></tr>
+</tbody></table></div>
+</section><section class="cap"><div class="cap-cab"><div class="cap-num">2</div><div class="cap-tx"><small>Capítulo 2</small><h2>De onde vêm os números</h2><p>O Financeiro não precisa de digitação de vendas: ele lê o que a equipe já faz no painel.</p></div></div>
+<div class="fluxo-orig">
+ <div class="orig"><span class="et">Vem do Caixa</span><h4>Vendas</h4><p>Cada conta fechada no Caixa entra como venda, com a forma de pagamento (dinheiro, Pix, débito, crédito), os itens, o garçom e os 10%. As vendas de hoje já aparecem na hora. Ao tocar em <b>Encerrar o dia</b>, o dia fica guardado no Financeiro.</p></div>
+ <div class="orig"><span class="et">Vem do Cardápio</span><h4>Custo dos itens</h4><p>O campo <b>Custo R$</b> de cada item (só o dono vê) diz quanto aquele item custa pro bar. É com ele que o painel calcula o CMV e o lucro.</p></div>
+ <div class="orig"><span class="et">Você lança</span><h4>Contas a pagar</h4><p>Aluguel, luz, fornecedores, diárias, músicos... Você lança em <b>A pagar</b> (ou elas são criadas pelo Estoque e pela aba Equipe). Contas “todo mês” se repetem sozinhas.</p></div>
+ <div class="orig"><span class="et">Você ajusta uma vez</span><h4>Taxas e saldo inicial</h4><p>A taxa da maquininha (aba A receber) e quanto tinha no caixa e no banco quando começou a usar o painel (aba Contas).</p></div>
+</div>
+<div class="cx dica"><b>Dica</b> Quanto mais certinho o dia a dia (fechar toda conta no Caixa, lançar sangria, encerrar o dia, lançar as contas do bar), mais certos ficam os números do Financeiro. Ele só sabe o que foi registrado.</div>
+<div class="cx atencao"><b>Atenção</b> Conta de mesa que não foi fechada no Caixa <b>não entra</b> como venda. Antes de encerrar o dia, confira se nenhuma mesa ficou aberta.</div>
+<h3 class="h-sec">Duas regras que explicam quase tudo</h3>
+<table class="tab faq"><tbody>
+<tr><td>Resumo e DRE contam a despesa pelo <b>vencimento</b></td><td>Uma conta que vence em novembro conta como despesa de novembro, paga ou não. Assim o mês mostra o custo real dele.</td></tr>
+<tr><td>Fluxo e Contas contam pelo <b>dinheiro de verdade</b></td><td>Entrada só conta quando o dinheiro cai (já sem a taxa). Saída só conta quando você marca a conta como paga, no dia do pagamento.</td></tr>
+</tbody></table>
+</section><section class="cap"><div class="cap-cab"><div class="cap-num">3</div><div class="cap-tx"><small>Capítulo 3</small><h2>Resumo</h2><p>A primeira tela do Financeiro: o mês em quatro números e um gráfico.</p></div></div><div class="tarefa"><h3 class="h-tar">Conhecer a tela</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/r01-resumo.jpg"></figure><div><ol class="passos"><li><b>Abas do Financeiro.</b> No celular, arraste a fileira para o lado para ver todas.</li><li><b>Mês.</b> As setas ‹ e › trocam o mês. Dá pra ver meses passados e o mês seguinte.</li><li><b>Os quatro números do mês</b> (explicados na próxima tarefa).</li><li><b>Vendas por dia</b> em gráfico. Embaixo vem a lista do que mais vendeu.</li></ol></div></div></div><div class="tarefa"><h3 class="h-tar">Entender os quatro números</h3><div class="cheio duas-passos"><figure><img class="shot" style="width:141mm" src="imgj/r02-numeros.jpg"></figure><ol class="passos"><li><b>Faturamento:</b> tudo que foi vendido no mês até agora. Embaixo, se subiu (▲ verde) ou caiu (▼ vermelho) em relação ao mesmo pedaço do mês passado.</li><li><b>Despesas até hoje:</b> contas que venceram do dia 1 até hoje. Embaixo, o total do mês todo (incluindo as que ainda vão vencer).</li><li><b>Lucro até hoje:</b> vendas, menos taxas da maquininha, menos o custo dos itens vendidos, menos as despesas até hoje. A <b>margem</b> é esse lucro em %.</li><li><b>Ticket médio:</b> quanto cada conta gastou, em média.</li><li>A frase explica a comparação: o mês atual é comparado com o mês passado <b>até o mesmo dia</b>, pra ser justo.</li></ol><p class="exemplo"><b>No exemplo:</b> até 24/11 o bar vendeu R$ 65.896,70 em 514 contas (ticket de R$ 128,20). Venceram R$ 23.786,90 em contas e sobrou um lucro de R$ 15.837,67, ou 24% das vendas.</p></div></div><div class="tarefa"><h3 class="h-tar">Ler o gráfico de vendas por dia</h3><div class="cheio"><figure><img class="shot" style="width:141mm" src="imgj/r03-grafico.jpg"></figure><ol class="passos"><li>Cada barra é um dia. Quanto mais alta, mais vendeu. A régua da esquerda está em mil reais (3 mil = R$ 3.000).</li><li>A <b>barra clara</b> é hoje, que ainda está em andamento.</li><li>Os dias sem barra são dias fechados (segunda-feira) ou sem venda.</li></ol><div class="cx dica"><b>Dica</b> Os picos mostram os dias mais fortes (sexta e sábado). Use isso para decidir em que dia vale ter show, mais garçom ou mais estoque.</div></div></div><div class="tarefa"><h3 class="h-tar">O que mais vendeu</h3><div class="cheio"><figure><img class="shot" style="width:141mm" src="imgj/r04-mais-vendeu.jpg"></figure><ol class="passos"><li>Os 5 itens que mais trouxeram dinheiro no mês.</li><li><b>Qtd</b>: quantas unidades saíram.</li><li><b>Valor</b>: quanto esses itens somaram em vendas.</li></ol></div></div><div class="tarefa"><h3 class="h-tar">Ver um mês que já terminou</h3><div class="cheio"><figure><img class="shot" style="width:141mm" src="imgj/r05-mes-passado.jpg"></figure><ol class="passos"><li>Toque na seta <b>‹</b> para voltar ao mês anterior.</li><li>Num mês fechado, aparece <b>Despesas</b> (o mês inteiro), não “até hoje”.</li><li>O <b>Lucro</b> é o resultado final do mês, igual ao da aba DRE.</li></ol></div></div></section><section class="cap"><div class="cap-cab"><div class="cap-num">4</div><div class="cap-tx"><small>Capítulo 4</small><h2>A pagar</h2><p>Todas as contas do bar: o que vence, o que está atrasado e o que já foi pago.</p></div></div><div class="tarefa"><h3 class="h-tar">Conhecer a tela</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/p01-pagar.jpg"></figure><div><ol class="passos"><li><b>Totais do mês:</b> quanto ainda vai vencer, quanto está <span style="color:#c00">vencido</span> (atrasado) e quanto já foi pago.</li><li><b>Filtros:</b> Todas, A vencer, Vencidas ou Pagas.</li><li><b>Categoria:</b> mostra só um tipo de conta (aluguel, energia, bebidas, salários...).</li><li><b>A lista de contas.</b> As atrasadas vêm primeiro, depois as que vão vencer e por último as pagas.</li></ol><div class="cx dica"><b>Dica</b> Use as setas do mês (no alto) para ver as contas do mês que vem e se programar.</div></div></div></div><div class="tarefa"><h3 class="h-tar">Ler o cartão de uma conta</h3><div class="cheio duas-passos"><figure><img class="shot" style="width:139mm" src="imgj/p02-cartao.jpg"></figure><ol class="passos"><li><b>Valor</b> da conta.</li><li><b>Situação:</b> <i>Vencida</i> (vermelho, atrasada), <i>A vencer</i> (laranja) ou <i>Paga</i> (verde). A cor da faixa da esquerda acompanha.</li><li><b>Todo mês:</b> conta que se repete sozinha todo mês (aluguel, luz, água...).</li><li>Quando vence (ou quando foi paga e de qual conta saiu o dinheiro).</li><li>Categoria e fornecedor.</li><li>Botões: <b>Marcar como paga</b> e <b>Apagar</b>.</li></ol></div></div><div class="tarefa"><h3 class="h-tar">Marcar uma conta como paga</h3><p class="intro">Toque em <b>Marcar como paga</b> no cartão da conta. Abre este quadro:</p><div class="cheio"><figure><img class="shot" style="width:134mm" src="imgj/p03-marcar-paga.jpg"></figure><ol class="passos"><li><b>Saiu de qual conta?</b> Escolha <i>Caixa (dinheiro)</i> se pagou com dinheiro da gaveta, <i>Banco / Pix</i> se pagou por Pix ou boleto, ou <i>Maquininha</i>.</li><li><b>Pago em:</b> a data do pagamento (já vem com hoje).</li><li>Toque em <b>Confirmar pagamento</b>.</li></ol><div class="cx dica"><b>Dica</b> Escolher a conta certa faz o saldo da aba <b>Contas</b> bater com a gaveta e com o extrato do banco.</div></div></div><div class="tarefa"><h3 class="h-tar">Desfazer um pagamento</h3><div class="cheio"><figure><img class="shot" style="width:136mm" src="imgj/p04-desfazer.jpg"></figure><ol class="passos"><li><b>Desfazer pagamento</b>: a conta volta a ficar “a vencer” (ou “vencida”). Use se marcou errado.</li><li><b>Apagar</b>: tira a conta do sistema (veja abaixo).</li></ol></div></div><div class="tarefa"><h3 class="h-tar">Apagar uma conta</h3><div class="cheio"><figure><img class="shot" style="width:130mm" src="imgj/p05-apagar.jpg"></figure><ol class="passos"><li><b>Sim, apagar</b> confirma.</li><li><b>Não</b> desiste.</li></ol><div class="cx atencao"><b>Atenção</b> Apagar <b>não tem volta</b>. Só apague conta lançada por engano ou repetida. Se a conta foi paga, use “Marcar como paga”, não apague.</div></div></div><div class="tarefa"><h3 class="h-tar">Ver só as contas atrasadas</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/p06-filtro-vencidas.jpg"></figure><div><ol class="passos"><li>Toque em <b>Vencidas</b>.</li><li>O título mostra quantas contas estão atrasadas. Pague ou confira cada uma.</li></ol><div class="cx dica"><b>Dica</b> Bom hábito: olhar o filtro <b>Vencidas</b> toda manhã. Se a lista estiver vazia, está tudo em dia.</div></div></div></div><div class="tarefa"><h3 class="h-tar">Lançar uma conta nova</h3><p class="intro">No fim da lista, toque em <b>+ Nova conta a pagar</b>. Preencha:</p><div class="cheio duas-passos"><figure><img class="shot" style="width:140mm" src="imgj/p07-nova-conta.jpg"></figure><ol class="passos"><li><b>Descrição:</b> o que é (ex.: Gás de cozinha).</li><li><b>Fornecedor:</b> de quem é (opcional).</li><li><b>Categoria:</b> escolha a mais próxima. É ela que separa as despesas no DRE.</li><li><b>Valor</b> em reais.</li><li><b>Vencimento:</b> o dia que tem que pagar.</li><li><b>Repete todo mês:</b> ligue para contas fixas (aluguel, internet...). O painel cria sozinho a conta do mês atual e a do próximo.</li><li>Toque em <b>Adicionar conta</b>.</li></ol><div class="cx dica"><b>Dica</b> Conta “todo mês” com valor que muda (luz, água): o painel repete o valor do mês anterior. Quando chegar a fatura, apague a do mês e lance uma nova com o valor certo, <b>sem</b> ligar “Repete todo mês” (a repetição dos próximos meses continua sozinha).</div></div></div>
+<div style="break-inside:avoid"><h3 class="h-sec">As categorias</h3>
+<table class="tab mini"><thead><tr><th>Categoria</th><th>Use para</th></tr></thead><tbody>
+<tr><td>Bebidas</td><td>Cerveja, refrigerante, água, destilados (as compras do Estoque já entram aqui)</td></tr>
+<tr><td>Insumos / carnes</td><td>Carne dos espetos, batata, óleo, mandioca, gás, temperos</td></tr>
+<tr><td>Aluguel · Energia · Água · Internet</td><td>As contas fixas do salão</td></tr>
+<tr><td>Salários / diárias</td><td>Diárias e acertos da equipe (a aba Equipe lança aqui)</td></tr>
+<tr><td>Músicos / shows</td><td>Cachê de banda, som, divulgação de show</td></tr>
+<tr><td>Impostos</td><td>Simples Nacional, taxas da prefeitura</td></tr>
+<tr><td>Manutenção · Outros</td><td>Consertos; gelo, carvão, limpeza e o que não couber nas outras</td></tr>
+</tbody></table></div>
+</section><section class="cap"><div class="cap-cab"><div class="cap-num">5</div><div class="cap-tx"><small>Capítulo 5</small><h2>A receber</h2><p>O dinheiro das maquininhas que ainda vai cair na conta, já descontada a taxa.</p></div></div><div class="tarefa"><h3 class="h-tar">Conhecer a tela</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/a01-receber.jpg"></figure><div><ol class="passos"><li><b>A receber:</b> quanto das vendas no débito e no crédito ainda vai cair, já sem a taxa.</li><li><b>Taxas no mês:</b> quanto a maquininha ficou de taxa neste mês.</li><li><b>Taxas e prazos:</b> a % de taxa de cada forma de pagamento. Digite a taxa da sua maquininha e toque fora do campo: salva sozinho.</li><li>Escolha ver o que <b>vai cair</b> ou o que <b>já caiu</b> neste mês.</li><li>A tabela, um pagamento por linha (explicada abaixo).</li></ol><div class="cx atencao"><b>Atenção</b> A taxa digitada vale para <b>todas</b> as vendas, inclusive as antigas. Se a maquininha mudar de taxa, os números do passado também mudam.</div></div></div></div><div class="tarefa"><h3 class="h-tar">Ler uma linha da tabela</h3><div class="cheio duas-passos"><figure><img class="shot" style="width:141mm" src="imgj/a02-linha.jpg"></figure><ol class="passos"><li><b>Cai em:</b> o dia que o dinheiro entra na conta, e a forma (débito, crédito...).</li><li><b>Venda:</b> o dia em que a venda foi feita.</li><li><b>Bruto:</b> o total vendido naquela forma, naquele dia.</li><li><b>Taxa:</b> o que a maquininha desconta.</li><li><b>Líquido:</b> o que realmente cai na conta.</li></ol><p class="exemplo"><b>No exemplo:</b> em 24/11 o bar vendeu R$ 121,00 no débito. Com taxa de 1,5% (R$ 1,82), caem R$ 119,18 no dia seguinte, 25/11. No crédito, o dinheiro de 27/10 só cai em 26/11.</p></div></div><div class="tarefa"><h3 class="h-tar">Conferir o que já caiu</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/a03-recebidos.jpg"></figure><div><ol class="passos"><li>Toque em <b>Recebidos no mês</b>.</li><li>A lista <b>Já caiu</b> mostra tudo que entrou neste mês, do mais novo para o mais velho. Compare com o extrato do banco.</li></ol><div class="cx dica"><b>Dica</b> Se um valor da lista não apareceu no extrato, ligue para a maquininha. Esta tela é a sua conferência.</div></div></div></div></section><section class="cap"><div class="cap-cab"><div class="cap-num">6</div><div class="cap-tx"><small>Capítulo 6</small><h2>Fluxo de caixa</h2><p>O dinheiro dia a dia: quanto entra, quanto sai e quanto sobra no fim do mês.</p></div></div><div class="tarefa"><h3 class="h-tar">Conhecer a tela</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/x01-fluxo.jpg"></figure><div><ol class="passos"><li><b>Saldo no início:</b> quanto tinha (caixa + banco) no primeiro dia do mês.</li><li><b>Entradas:</b> todo o dinheiro que cai no mês, já sem taxa (inclui o que ainda vai cair até o fim do mês).</li><li><b>Saídas:</b> todas as contas do mês (pagas e as que ainda vão vencer).</li><li><b>Saldo no fim:</b> quanto deve sobrar no último dia do mês, se tudo acontecer como previsto.</li><li>Cada linha é um dia: <b>Entra</b>, <b>Sai</b> e o <b>Saldo</b> depois daquele dia.</li><li>Linha pequena embaixo: sangria e suprimento do dia. Eles só levam dinheiro da gaveta pro banco (ou o contrário); não mudam o saldo total.</li></ol></div></div></div><div class="tarefa"><h3 class="h-tar">Hoje e os dias previstos</h3><div class="cheio"><figure><img class="shot" style="width:141mm" src="imgj/x02-hoje.jpg"></figure><ol class="passos"><li>A linha destacada é <b>hoje</b>. Contas vencidas e não pagas aparecem aqui, como saída de hoje.</li><li>As linhas apagadas, escritas <b>previsto</b>, são o futuro: maquininha que vai cair e contas que vão vencer.</li></ol><div class="cx dica"><b>Dica</b> Se o saldo de algum dia futuro ficar <b>negativo</b>, é sinal de que vai faltar dinheiro naquele dia. Dá tempo de negociar a data com o fornecedor ou guardar dinheiro antes.</div></div></div></section><section class="cap"><div class="cap-cab"><div class="cap-num">7</div><div class="cap-tx"><small>Capítulo 7</small><h2>Contas</h2><p>Onde está o dinheiro agora: gaveta, banco e maquininha.</p></div></div><div class="tarefa"><h3 class="h-tar">Ver os saldos</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/c01-contas.jpg"></figure><div><ol class="passos"><li><b>Caixa:</b> dinheiro vivo na gaveta e no cofre. Sobe com vendas em dinheiro e suprimentos; desce com sangrias e contas pagas “do caixa”.</li><li><b>Banco / Pix:</b> Pix, cartões que já caíram e o dinheiro das sangrias depositado. Desce com as contas pagas pelo banco.</li><li><b>Maquininha:</b> débito e crédito vendidos que ainda não caíram (mostra o próximo dia que cai).</li><li><b>Total disponível:</b> caixa + banco, o que dá pra usar hoje.</li><li><b>Com a maquininha:</b> somando o que ainda vai cair.</li><li><b>Saldo inicial:</b> preencha <b>uma vez só</b>, com quanto tinha no caixa e no banco no dia em que começou a usar o painel. Toque em <b>Salvar saldo inicial</b>.</li></ol><div class="cx atencao"><b>Atenção</b> Se o saldo do <b>Caixa</b> não bater com a gaveta, quase sempre faltou lançar uma sangria, um suprimento, ou uma conta foi marcada como paga pela conta errada.</div></div></div></div></section><section class="cap"><div class="cap-cab"><div class="cap-num">8</div><div class="cap-tx"><small>Capítulo 8</small><h2>DRE</h2><p>A folha do mês: como as vendas viram lucro, linha por linha.</p></div></div><div class="tarefa"><h3 class="h-tar">Ler o DRE do mês</h3><div class="lado" style="--w:88mm"><figure><img class="shot" src="imgj/d01-dre.jpg"></figure><div><ol class="passos"><li><b>Receita bruta:</b> tudo que foi vendido no mês.</li><li><b>Taxas de cartão:</b> o que a maquininha ficou.</li><li><b>Receita líquida:</b> o que sobra das vendas depois das taxas.</li><li><b>CMV:</b> quanto custou pro bar o que foi vendido (bebida comprada, carne, batata...).</li><li><b>Lucro bruto:</b> o que sobra das vendas depois de pagar a mercadoria.</li><li><b>Despesas</b> do mês, separadas por categoria (as mesmas da aba A pagar).</li><li><b>Total de despesas.</b></li><li><b>Resultado:</b> o lucro (ou prejuízo, em vermelho) do mês.</li><li><b>Margem:</b> o resultado em porcentagem das vendas.</li></ol></div></div></div>
+<div class="conta-ex" style="break-inside:avoid"><h3 class="h-sec">A conta do exemplo, passo a passo</h3>
+<table class="tab mini conta"><tbody>
+<tr><td>Vendas do mês (receita bruta)</td><td>R$ 65.896,70</td></tr>
+<tr><td>− Taxas das maquininhas</td><td>− R$ 588,93</td></tr>
+<tr><td><b>= Receita líquida</b></td><td><b>R$ 65.307,77</b></td></tr>
+<tr><td>− Custo do que foi vendido (CMV)</td><td>− R$ 25.683,20</td></tr>
+<tr><td><b>= Lucro bruto</b></td><td><b>R$ 39.624,57</b></td></tr>
+<tr><td>− Despesas (aluguel, luz, bebidas, diárias...)</td><td>− R$ 25.826,90</td></tr>
+<tr><td><b>= Resultado do mês</b></td><td><b>R$ 13.797,67</b></td></tr>
+<tr><td>Margem: 13.797,67 ÷ 65.896,70</td><td><b>20,9%</b></td></tr>
+</tbody></table>
+<p class="peq">Ou seja: de cada R$ 100 vendidos em novembro, sobraram cerca de R$ 21 pro bar.</p></div>
+<div class="tarefa"><h3 class="h-tar">Colocar o custo dos itens no Cardápio</h3><p class="intro">Vá em <b>Cardápio</b>, ache o item e preencha o custo. Toque em <b>Salvar</b> no fim da tela.</p><div class="cheio"><figure><img class="shot" style="width:136mm" src="imgj/d02-custo.jpg"></figure><ol class="passos"><li>O <b>preço</b> de venda do item.</li><li><b>Custo R$:</b> quanto aquele item custa pro bar (ex.: a garrafa comprada, ou a porção de batata crua + óleo). Só o dono vê este campo.</li><li>Ao lado aparece a <b>margem</b> do item: quanto do preço sobra depois do custo.</li></ol><div class="cx dica"><b>Dica</b> Item <b>sem custo</b> é contado como 35% do preço. Para o DRE ficar certo, preencha pelo menos o custo dos itens que mais vendem (veja em Relatórios).</div></div></div>
+<div class="cx atencao"><b>Atenção</b> No DRE as despesas contam pelo <b>vencimento</b>, pagas ou não. Uma compra grande de bebida que vence no mês deixa o resultado daquele mês menor, mesmo que a bebida seja vendida no mês seguinte.</div>
+</section><section class="cap"><div class="cap-cab"><div class="cap-num">9</div><div class="cap-tx"><small>Capítulo 9</small><h2>Equipe</h2><p>O acerto dos garçons: diária mais os 10% de serviço de cada um.</p></div></div><div class="tarefa"><h3 class="h-tar">Fazer o acerto</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/e01-acerto.jpg"></figure><div><ol class="passos"><li>Escolha o período: <b>Hoje</b>, <b>7 dias</b> ou <b>Este mês</b>.</li><li><b>Total a pagar:</b> a soma do acerto de todos no período.</li><li><b>Serviço recolhido:</b> o total dos 10% cobrados nas contas (só quando a chave dos 10% estava ligada no Caixa).</li><li>Quanto cada garçom tem a receber.</li><li>A conta: quanto vendeu, quantas contas atendeu, quantos dias trabalhou × diária, mais os 10% das contas dele.</li><li><b>Diária</b> de cada um. Mude o valor e toque fora: salva sozinho.</li><li><b>Lançar em contas a pagar</b>: cria uma conta “Acerto” para cada garçom, na categoria Salários, vencendo hoje.</li></ol><p class="exemplo"><b>No exemplo:</b> o Zé trabalhou 20 dias × R$ 80,00 = R$ 1.600,00, mais R$ 396,90 de 10% das contas dele. Acerto: <b>R$ 1.996,90</b>.</p></div></div></div>
+<div class="cx dica"><b>Dica</b> “Dia trabalhado” é cada dia em que o garçom teve pelo menos uma conta no nome dele. Os 10% vão para o garçom que atendeu a mesa.</div>
+<div class="cx atencao"><b>Atenção</b> Toque em <b>Lançar</b> só <b>uma vez</b> por período. Se tocar de novo, as contas são criadas em dobro (aí é só apagar as repetidas em A pagar). E se você já lança as diárias na mão em A pagar, não use este botão para o mesmo período.</div>
+</section><section class="cap"><div class="cap-cab"><div class="cap-num">10</div><div class="cap-tx"><small>Capítulo 10</small><h2>Estoque</h2><p>As bebidas: o que tem, o que está acabando e a entrada das compras.</p></div></div><div class="tarefa"><h3 class="h-tar">Ver o estoque</h3><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/s01-estoque.jpg"></figure><div><ol class="passos"><li><b>Acabando:</b> aviso das bebidas que chegaram no mínimo ou abaixo. Hora de pedir.</li><li>Cada bebida, com o <b>mínimo</b> que deve ter.</li><li><b>− e +</b>: acertam a quantidade na mão (depois de contar a geladeira, por exemplo).</li><li>A barra mostra o quanto tem: cheia é bastante, curta e rosa é pouco.</li><li>A etiqueta <b>Acabando</b> marca a bebida abaixo do mínimo.</li></ol><div class="cx dica"><b>Dica</b> O estoque <b>baixa sozinho</b> quando o garçom envia o pedido da mesa, se o nome da bebida no estoque for igual ao nome no Cardápio. Quando cai abaixo do mínimo, aparece um aviso no painel.</div></div></div></div><div class="tarefa"><h3 class="h-tar">Lançar uma compra que chegou</h3><div class="cheio duas-passos"><figure><img class="shot" style="width:141mm" src="imgj/s02-entrada.jpg"></figure><ol class="passos"><li><b>Bebida</b> que chegou. Se for nova, escolha <b>+ Outra bebida…</b> e digite o nome.</li><li><b>Quantidade</b> em unidades (garrafas, latas).</li><li><b>Custo total</b> da compra em reais.</li><li><b>Criar conta a pagar:</b> deixe ligado para o painel já lançar a conta do fornecedor (categoria Bebidas).</li><li><b>Fornecedor.</b></li><li><b>Vencimento</b> do boleto (vem com 7 dias).</li><li>Toque em <b>Lançar entrada</b>. A quantidade soma no estoque.</li></ol><div class="cx dica"><b>Dica</b> Bebida nova começa com mínimo de 6 unidades. Use o nome igualzinho ao do Cardápio para a baixa automática funcionar.</div></div></div></section><section class="cap"><div class="cap-cab"><div class="cap-num">11</div><div class="cap-tx"><small>Capítulo 11</small><h2>Relatórios</h2><p>As vendas por período, prontas para copiar no WhatsApp ou numa planilha.</p></div></div><div class="tarefa"><h3 class="h-tar">Escolher o período</h3><p class="intro">Os relatórios são: vendas <b>por dia</b>, <b>por forma de pagamento</b>, <b>itens que mais venderam</b>, <b>itens que menos venderam</b> e <b>por garçom</b>.</p><div class="lado" style="--w:84mm"><figure><img class="shot" src="imgj/l01-relatorios.jpg"></figure><div><ol class="passos"><li>Atalhos: <b>Hoje</b>, <b>7 dias</b>, <b>Este mês</b>, <b>Mês passado</b>.</li><li>Ou escolha as datas <b>De</b> e <b>Até</b>.</li><li>Total vendido no período, número de contas e ticket médio.</li><li><b>Copiar</b>: copia a tabela. Depois é só colar no WhatsApp, no e-mail do contador ou no Excel.</li></ol></div></div></div><div class="tarefa"><h3 class="h-tar">Por forma de pagamento</h3><div class="cheio"><figure><img class="shot" style="width:141mm" src="imgj/l02-formas.jpg"></figure><ol class="passos"><li>Quanto entrou em cada forma (dinheiro, Pix, débito, crédito).</li><li>A % de cada uma no total. Ajuda a ver quanto vai embora em taxa de cartão.</li></ol></div></div><div class="tarefa"><h3 class="h-tar">Por garçom</h3><div class="cheio"><figure><img class="shot" style="width:141mm" src="imgj/l03-garcom.jpg"></figure><ol class="passos"><li><b>Contas</b> que cada garçom atendeu.</li><li><b>Vendido</b>: quanto as mesas dele somaram.</li><li><b>Serviço</b>: os 10% das contas dele.</li></ol></div></div><div class="tarefa"><h3 class="h-tar">Itens que menos venderam</h3><p class="intro">Os 5 itens que menos saíram no período. Bom para decidir o que tirar do cardápio, fazer promoção ou comprar menos.</p><div class="cheio"><figure><img class="shot" style="width:141mm" src="imgj/l04-menos.jpg"></figure><ol class="passos"><li><b>Copiar</b>, como nas outras tabelas.</li></ol></div></div></section><section class="cap"><div class="cap-cab"><div class="cap-num">12</div><div class="cap-tx"><small>Capítulo 12</small><h2>Rotina do financeiro e dúvidas</h2><p>Uma página para deixar à mão.</p></div></div>
+<div class="rotina">
+ <div class="fase"><h4><span>1</span>Todo dia</h4><ul>
+  <li>Depois de <b>Encerrar o dia</b> no Caixa, abrir o <b>Resumo</b>.</li>
+  <li>Em <b>A pagar</b>, filtro <b>Vencidas</b>: tem algo atrasado?</li>
+  <li>Pagou alguma conta? <b>Marcar como paga</b>, com a conta certa.</li>
+  <li>Chegou bebida? <b>Estoque → Lançar entrada</b>.</li>
+  <li>Olhar o aviso <b>Acabando</b> antes de abrir.</li>
+ </ul></div>
+ <div class="fase"><h4><span>2</span>Toda semana</h4><ul>
+  <li><b>A receber → Recebidos no mês</b>: conferir com o extrato.</li>
+  <li><b>Fluxo</b>: algum dia futuro com saldo negativo?</li>
+  <li>Lançar as contas novas que chegaram (boletos, faturas).</li>
+  <li><b>Equipe</b>: acerto da semana (7 dias) e lançar uma vez.</li>
+  <li>Contar a geladeira e acertar com − e +.</li>
+ </ul></div>
+ <div class="fase"><h4><span>3</span>Todo mês</h4><ul>
+  <li>Ajustar valor da luz e da água quando chegar a fatura.</li>
+  <li>Ler o <b>DRE</b> do mês que fechou.</li>
+  <li><b>Relatórios → Mês passado</b>: copiar e mandar pro contador.</li>
+  <li>Ver os itens que menos venderam.</li>
+  <li>Conferir a taxa da maquininha e o custo dos itens do Cardápio.</li>
+ </ul></div>
+</div>
+
+<div style="break-inside:avoid"><h3 class="h-sec">Deu problema?</h3>
+<table class="tab faq">
+<thead><tr><th>O que aconteceu</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>As vendas de ontem não aparecem</td><td>Confira se o caixa tocou em <b>Encerrar o dia</b>. As vendas do dia aberto aparecem na hora; as contas que não foram fechadas no Caixa não entram.</td></tr>
+<tr><td>O lucro parece alto (ou baixo) demais</td><td>Veja se as contas do mês foram lançadas em A pagar e se os itens que mais vendem têm <b>custo</b> no Cardápio.</td></tr>
+<tr><td>O caixa não bate com a gaveta</td><td>Faltou lançar sangria/suprimento no Caixa, ou uma conta foi paga “do caixa” e marcada como banco (ou o contrário). Use <b>Desfazer pagamento</b> e marque de novo.</td></tr>
+<tr><td>O banco não bate com o extrato</td><td>Confira o <b>Saldo inicial</b> (aba Contas), a <b>taxa</b> da maquininha (aba A receber) e se toda conta paga foi marcada.</td></tr>
+<tr><td>Uma conta aparece duas vezes</td><td>Foi lançada em dobro (ou o botão Lançar da aba Equipe foi tocado duas vezes). Apague a repetida.</td></tr>
+<tr><td>A conta de luz deste mês veio diferente</td><td>Em A pagar, apague a do mês e lance uma nova com o valor certo, <b>sem</b> ligar “Repete todo mês” (os próximos meses continuam sendo criados sozinhos).</td></tr>
+<tr><td>O estoque não baixa sozinho</td><td>O nome da bebida no Estoque tem que ser igual ao do Cardápio (ex.: “Heineken 600 ml”).</td></tr>
+<tr><td>Um funcionário precisa ver o Financeiro</td><td>Equipe → pessoa → <b>Permissões</b>, e libere o Financeiro. Pense bem: ele verá lucro, salários e custos.</td></tr>
+</tbody></table></div>
+</section></body></html>
