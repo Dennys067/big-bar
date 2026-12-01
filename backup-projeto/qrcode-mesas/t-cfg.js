@@ -1,0 +1,32 @@
+const H=require('./lib-h.js');const {DB,ok}=H;const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await H.chromium.launch();
+const ctx=async(o)=>{const c=await b.newContext(o||{viewport:{width:1280,height:900}});return c;};
+const D=await H.abre(await ctx(),'u-dono');
+const abas=await D.locator('#abas-lista a').allInnerTexts();console.log(abas.join('|'));
+ok(abas.includes('COMANDAS')&&abas.includes('MESAS'),'abas Comandas e Mesas');
+await D.evaluate(()=>location.hash='#cfgmesas');await W(1500);
+ok(await D.locator('#qr-grade li').count()===20,'20 QR Codes na tela: '+await D.locator('#qr-grade li').count());
+await D.screenshot({path:'cfg-pc.png'});
+await D.fill('#qr-qtd','22');await D.click('#qr-qtd-form button');await W(1500);
+ok(await D.locator('#qr-grade li').count()===22,'22 mesas depois de salvar');
+ok(H.sql("select count(*) from mesa_qr where ativo",'root')==='22','banco com 22 códigos');
+const antes=H.sql("select token from mesa_qr where mesa='3'",'root');
+await D.locator('[data-qr-troca="3"]').click();await W(300);await D.click('#certeza-modal [data-c="sim"]');await W(1200);
+ok(H.sql("select token from mesa_qr where mesa='3'",'root')!==antes,'trocar código muda o token da mesa 3');
+const href=await D.locator('#qr-grade li').nth(2).locator('a').getAttribute('href');
+ok(href.includes('mesa.html?m=3&t='+H.sql("select token from mesa_qr where mesa='3'",'root')),'link novo no QR');
+// imprimir
+await D.evaluate(()=>{window.print=()=>{window.__imp=document.getElementById('qr-imprimir').querySelectorAll('.cartao').length;};});
+await D.locator('[data-qr-marca="1"]').uncheck();await D.click('#qr-imp');await W(800);
+const ni=await D.evaluate(()=>window.__imp);ok(ni===21,'imprime as 21 marcadas: '+ni);
+await D.emulateMedia({media:'print'});await D.pdf({path:'impressao.pdf',format:'A4',printBackground:true});await D.emulateMedia({media:'screen'});
+// garçom vê 22 mesas
+await W(800);
+const Z=await H.abre(await ctx(),'u-ze');await Z.evaluate(()=>location.hash='#mesas');await W(900);
+ok(await Z.locator('#mesas-grade .mesa-t').count()===23,'garçom vê 22 mesas + balcão: '+await Z.locator('#mesas-grade .mesa-t').count());
+ok((await Z.locator('#abas-lista').innerText()).includes('COMANDAS')&&!(await Z.locator('#abas-lista').innerText()).includes('MESAS'),'garçom: aba Comandas, sem Mesas');
+await Z.evaluate(()=>location.hash='#cfgmesas');await W(500);ok(await Z.locator('#t-cfgmesas').isHidden(),'garçom não abre a tela Mesas');
+await D.setViewportSize({width:390,height:844});await D.evaluate(()=>location.hash='#cfgmesas');await W(600);await D.screenshot({path:'cfg-cel.png'});
+await D.fill('#qr-qtd','20');await D.click('#qr-qtd-form button');await W(1500);
+ok(H.sql("select count(*) from mesa_qr where ativo",'root')==='20','volta para 20');
+console.log(D.errs,Z.errs);await b.close();})().catch(e=>{console.error(e);process.exit(1);});

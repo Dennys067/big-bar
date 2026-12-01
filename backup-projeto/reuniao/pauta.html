@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pauta da reunião – Site Big Bar e Prosa</title>
+<style>
+@page{size:A4;margin:16mm 15mm 16mm}
+*{box-sizing:border-box}
+body{font-family:"DejaVu Sans",Arial,sans-serif;color:#1a1a1a;font-size:10.5pt;line-height:1.45;margin:0}
+.capa{background:#0B0B0B;color:#F1E8CF;padding:18px 22px;border-radius:6px;display:flex;gap:18px;align-items:center;border-bottom:6px solid #F5A51B}
+.capa img{width:86px;height:86px;border-radius:6px}
+.capa h1{margin:0;font-size:22pt;letter-spacing:.5px;color:#F5A51B;text-transform:uppercase}
+.capa p{margin:4px 0 0;font-size:10pt}
+h2{font-size:13.5pt;text-transform:uppercase;letter-spacing:.6px;margin:20px 0 8px;padding:5px 10px;background:#F5A51B;color:#0B0B0B;border-radius:3px;break-after:avoid}
+h3{font-size:11pt;margin:12px 0 4px;color:#0B0B0B;border-bottom:1.5px solid #F5A51B;padding-bottom:2px;break-after:avoid}
+ul{margin:4px 0 6px;padding-left:18px}li{margin:2px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:9.8pt;break-inside:auto}
+th{background:#0B0B0B;color:#F1E8CF;text-align:left;padding:5px 7px}
+td{border-bottom:1px solid #ddd;padding:5px 7px;vertical-align:top}
+tr{break-inside:avoid}
+.box{background:#F1E8CF;border-left:5px solid #F5A51B;padding:8px 12px;border-radius:3px;margin:8px 0;break-inside:avoid}
+.chk{display:inline-block;width:11px;height:11px;border:1.5px solid #0B0B0B;margin-right:6px;vertical-align:-1px}
+.tag{font-size:8.5pt;font-weight:bold;padding:1px 6px;border-radius:8px;white-space:nowrap}
+.alta{background:#0B0B0B;color:#F5A51B}.media{background:#F5A51B;color:#0B0B0B}.baixa{background:#e5e0d2;color:#333}
+.dec td:first-child{width:38%;font-weight:bold}
+.linha{border-bottom:1px solid #999;height:20px}
+.small{font-size:9pt;color:#555}
+.cols{display:flex;gap:14px}.cols>div{flex:1}
+</style></head><body>
+
+<div class="capa"><img src="logo.jpg"><div>
+<h1>Pauta da reunião do site</h1>
+<p><b>Big Bar e Prosa</b> · Site modelo Letreiro + Painel do Big · 24/11/2026</p>
+
+</div></div>
+
+<div class="box" style="background:#0B0B0B;color:#F1E8CF;border-left-color:#F5A51B"><b style="color:#F5A51B">SITE FUNCIONANDO (versão de teste):</b><br>
+Site: <a style="color:#F5A51B;font-weight:bold" href="https://dennys067.github.io/big-bar/letreiro/">https://dennys067.github.io/big-bar/letreiro/</a><br>
+Painel do Big (login): <a style="color:#F5A51B;font-weight:bold" href="https://dennys067.github.io/big-bar/letreiro/admin.html">https://dennys067.github.io/big-bar/letreiro/admin.html</a></div>
+<div class="box"><b>Objetivo da reunião:</b> mostrar o que o site e o painel já fazem, ouvir o que a dona achou da semana de teste e sair com as decisões da seção 3 fechadas (ir para o ar, domínio, mensalidade e próximas melhorias).</div>
+
+<h2>1. O que o site já faz (parte do cliente)</h2>
+<ul>
+<li><b>Visual Letreiro</b>, nas cores do bar (preto, amarelo âmbar e creme), funciona bem no celular e no computador.</li>
+<li><b>Mostra se está aberto agora</b> e destaca o horário de hoje (ter a qui 17h–0h, sex e sáb 17h–2h, dom 17h–0h, seg fechado).</li>
+<li><b>Cardápio completo</b> em abas: Porções, Espetos e Bebidas, com preços. Item marcado como <b>esgotado</b> no painel aparece esgotado no site na hora.</li>
+<li><b>Agenda de shows</b> (música ao vivo) com cartaz, data e horário.</li>
+<li><b>Aviso do dia</b> (ex.: "hoje tem jogo do Brasil", "fechado para evento").</li>
+<li><b>Onde fica</b>, com endereço e botão para o mapa; formas de pagamento (Pix, cartão, dinheiro).</li>
+<li><b>Botão do WhatsApp</b> para reservas e informações ("Vai trazer a turma?") e link do Instagram @bigbareprosa.</li>
+<li>Sem delivery e sem pedido online, como combinado: o site é vitrine e contato.</li>
+</ul>
+
+<h2>2. O que o Painel do Big já faz (parte do bar)</h2>
+<p class="small">Cada pessoa entra com login próprio. O banco (Supabase, servidor em São Paulo) guarda tudo e vale para todos os aparelhos ao mesmo tempo.</p>
+<div class="cols"><div>
+<h3>Site (dona)</h3>
+<ul>
+<li>Editar cardápio, preços e esgotados</li>
+<li>Cadastrar shows com cartaz</li>
+<li>Horários e dias fechados</li>
+<li>Informações: WhatsApp, endereço, Instagram, pagamentos</li>
+<li>Aviso do dia</li>
+</ul>
+<h3>Equipe e acessos</h3>
+<ul>
+<li>Três papéis: <b>Dono</b>, <b>Caixa</b> e <b>Garçom</b>, controlados pelo banco (o garçom não consegue ver o financeiro)</li>
+<li>A dona gera o link de acesso de cada pessoa e manda pelo WhatsApp</li>
+</ul>
+</div><div>
+<h3>PDV: mesas e caixa</h3>
+<ul>
+<li>Mesas e comandas abertas, itens adicionados do cardápio</li>
+<li>Aviso de "pediram a conta"</li>
+<li>Caixa: abrir com saldo inicial, pagamento misto (Pix + dinheiro etc.), troco</li>
+<li>Sangria e suprimento</li>
+<li>Fechamento do dia com conferência</li>
+<li>Acerto por garçom</li>
+<li>Continua funcionando se a internet cair e sincroniza depois</li>
+</ul>
+<h3>Financeiro (só a dona)</h3>
+<ul>
+<li>Resumo do dia e do mês, o que mais vendeu</li>
+<li>Contas a pagar e a receber (com taxa e prazo da maquininha)</li>
+<li>Fluxo de caixa e bancos</li>
+<li>DRE com custo por item (margem de lucro)</li>
+<li>Estoque de bebidas (entradas de compra)</li>
+<li>Relatórios: vendas por dia</li>
+</ul>
+</div></div>
+
+<h2>3. Decisões para fechar hoje</h2>
+<table class="dec">
+<tr><th>Assunto</th><th>Opções / o que precisa decidir</th><th style="width:20%">Decisão</th></tr>
+<tr><td>Resultado da semana de teste</td><td>O que a equipe achou? Algo travou, confundiu ou faltou? Aprovar o Letreiro como versão final?</td><td></td></tr>
+<tr><td>Data para ir oficialmente ao ar</td><td>Definir o dia em que o site vira o link oficial (Instagram, QR nas mesas) e o painel passa a ser usado todo dia.</td><td></td></tr>
+<tr><td>Domínio próprio</td><td>Ex.: <b>bigbareprosa.com.br</b> (cerca de R$ 40 por ano). Confirmar o nome e em nome de quem fica o registro (sugestão: CPF/CNPJ da dona).</td><td></td></tr>
+<tr><td>Hospedagem e banco</td><td>Hospedagem a partir do plano do <b>Render de US$ 7/mês</b> (cerca de <b>R$ 40,25/mês</b>, com câmbio de R$ 5,75 incluindo IOF) + banco Supabase (São Paulo) + domínio (cerca de R$ 3,33/mês) = cerca de <b>R$ 43,58/mês</b>. Plano maior só se o movimento crescer muito.</td><td></td></tr>
+<tr><td>Mensalidade de manutenção e suporte</td><td>Valor mensal do meu serviço (ajustes, suporte, atualização de cardápio/shows se ela quiser). Definir valor e o que está incluso.</td><td>R$ ______</td></tr>
+<tr><td>Pagamento da criação</td><td>Valor da criação: <s>R$ 1.800</s> (72 h × R$ 25/h). <b>Com desconto: R$ 550</b> (R$ 1.250 de desconto). Combinar forma e datas (à vista, entrada + parcelas, Pix).</td><td></td></tr>
+<tr><td>Quem usa o painel</td><td>Lista de caixas e garçons que vão ter login. Confirmar que o financeiro fica só com a dona.</td><td></td></tr>
+<tr><td>Quem atualiza o site</td><td>A própria dona pelo painel, alguém da equipe, ou eu (entra na mensalidade).</td><td></td></tr>
+</table>
+
+<h2>4. Sugestões de melhoria</h2>
+<table>
+<tr><th style="width:34%">Sugestão</th><th>Por que vale</th><th style="width:12%">Prioridade</th></tr>
+<tr><td>Fotos reais dos pratos e do bar</td><td>As fotos atuais são provisórias. Fotos reais passam muito mais confiança. Pode ser uma tarde de fotos com o celular.</td><td><span class="tag alta">Alta</span></td></tr>
+<tr><td>Conferir dados reais no ar</td><td>WhatsApp, endereço ("antiga Adegas Beers, ao lado do Pet Shop Kamimura"), preços que faltam (lata e whisky) e horários.</td><td><span class="tag alta">Alta</span></td></tr>
+<tr><td>QR Code nas mesas</td><td>Cliente abre o cardápio no celular, sem precisar de cardápio impresso. Só consulta, sem pedido.</td><td><span class="tag alta">Alta</span></td></tr>
+<tr><td>Perfil no Google (Google Meu Negócio)</td><td>Aparece no Google Maps com horário, fotos e link do site. Ajuda quem procura "bar em Deodápolis".</td><td><span class="tag alta">Alta</span></td></tr>
+<tr><td>Treinamento rápido da equipe</td><td>Meia hora com caixa e garçons usando o PDV antes de valer de verdade.</td><td><span class="tag alta">Alta</span></td></tr>
+<tr><td>Link do site na bio do Instagram</td><td>Leva quem vê os posts dos shows direto para agenda e cardápio.</td><td><span class="tag media">Média</span></td></tr>
+<tr><td>Pix com QR Code no fechamento da conta</td><td>Garçom mostra o QR do valor exato na tela; menos erro de digitação.</td><td><span class="tag media">Média</span></td></tr>
+<tr><td>Relatório mensal em PDF</td><td>Resumo do mês (vendas, despesas, lucro, mais vendidos) para guardar ou mandar ao contador.</td><td><span class="tag media">Média</span></td></tr>
+<tr><td>Cópia de segurança (backup) semanal</td><td>Exportar financeiro e vendas para um arquivo, além do que fica no banco.</td><td><span class="tag media">Média</span></td></tr>
+<tr><td>Aviso de estoque baixo</td><td>Painel avisa quando uma bebida está acabando, para comprar antes.</td><td><span class="tag media">Média</span></td></tr>
+<tr><td>Ajustes finos do teste</td><td>Botões um pouco maiores no celular e tirar o link "Área do dono" do rodapé do site público.</td><td><span class="tag baixa">Baixa</span></td></tr>
+<tr><td>Impressão de comanda/cupom</td><td>Só se o bar tiver ou quiser comprar uma impressora térmica.</td><td><span class="tag baixa">Baixa</span></td></tr>
+<tr><td>Página de eventos privados/reservas de espaço</td><td>Se o bar quiser fechar aniversários e confraternizações.</td><td><span class="tag baixa">Baixa</span></td></tr>
+</table>
+
+<h2>5. O que preciso da dona</h2>
+<ul style="list-style:none;padding-left:4px">
+<li><span class="chk"></span>Opinião da semana de teste (dela e da equipe)</li>
+<li><span class="chk"></span>WhatsApp oficial, endereço exato e localização no mapa</li>
+<li><span class="chk"></span>Preços que faltam (cerveja lata, whisky) e conferência do cardápio</li>
+<li><span class="chk"></span>Fotos reais dos pratos, do bar e dos shows</li>
+<li><span class="chk"></span>Nomes de quem vai ter login (caixas e garçons)</li>
+<li><span class="chk"></span>Dados para registrar o domínio (nome e CPF/CNPJ do titular)</li>
+<li><span class="chk"></span>Taxas da maquininha (débito, crédito, prazo) para o financeiro calcular certo</li>
+</ul>
+
+<h3>Anotações da reunião</h3>
+<div class="linha"></div><div class="linha"></div><div class="linha"></div><div class="linha"></div><div class="linha"></div><div class="linha"></div>
+<p class="small" style="margin-top:12px">Valores de hospedagem em dólar variam com o câmbio. Hospedagem considerada a partir do plano de US$ 7 do Render (sem opção gratuita).</p>
+</body></html>

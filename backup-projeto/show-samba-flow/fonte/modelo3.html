@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><script src="common.js"></script>
+<style>
+:root{--bk:#0b0907;--amb:#ebab30;--cr:#f1e8d0}
+#c{background:var(--cr);color:var(--bk)}
+.word{position:absolute;left:0;right:0;top:50%;text-align:center;font-family:Anton;text-transform:uppercase;line-height:.85;transform-origin:center}
+.circ{position:absolute;border-radius:50%;background-size:cover;background-position:center;border:10px solid var(--bk)}
+.marq{position:absolute;left:0;white-space:nowrap;font-family:Anton;text-transform:uppercase}
+</style></head><body><div id="c"></div>
+<script>
+const c=setup();
+const words=[['SÁBADO','bk','cr'],['É DIA','amb','bk'],['DE','bk','amb'],['SAMBA','cr','bk'],['FLOW!','amb','bk']];
+if(mode==='post'){
+  c.innerHTML=`
+  <div class="marq" style="top:40px;font-size:110px;color:var(--amb)">SAMBA FLOW • SAMBA FLOW • SAMBA FLOW •</div>
+  <div class="abs" style="left:0;right:0;top:170px;height:600px;background:var(--amb);border-top:10px solid var(--bk);border-bottom:10px solid var(--bk)"></div>
+  <div class="abs" style="left:80px;top:205px">${singersHTML('sp',920,'grayscale(1) contrast(1.15) '+outline(6,'#0b0907'))}</div>
+  <div class="abs anton" style="left:60px;top:800px;font-size:250px;line-height:.82">${S.sem}<br><span style="color:var(--amb);-webkit-text-stroke:6px var(--bk)">${S.dia}</span></div>
+  <div class="abs" style="right:60px;top:820px;width:400px;text-align:right">
+    <div style="font-size:52px;letter-spacing:.1em">${S.hora}</div>
+    <div class="script" style="font-size:80px;line-height:1;margin-top:10px">ao vivo no</div>
+    <div class="anton" style="font-size:78px">Big Bar e Prosa</div>
+    <div style="font-size:40px;letter-spacing:.3em;margin-top:8px">${S.cidade}</div>
+  </div>
+  <div class="abs" style="left:0;right:0;bottom:0;height:100px;background:var(--bk);color:var(--cr);display:flex;align-items:center;justify-content:space-between;padding:0 60px;font-size:40px;letter-spacing:.15em"><span>Marca quem vai!</span><span style="color:var(--amb)">${S.insta}</span></div>
+  <div class="grain"></div>`;
+} else {
+  c.innerHTML=`
+  <div id="bgk" class="full"></div>
+  ${words.map((w,i)=>`<div id="k${i}" class="word" style="font-size:${w[0].length>4?300:420}px;margin-top:-140px;color:var(--${w[1]})">${w[0]}</div>`).join('')}
+  <!-- cena 2: foto duotone + letreiro -->
+  <div id="s2" class="full">
+    <div id="m1" class="marq" style="top:150px;font-size:180px;color:var(--bk)">SAMBA FLOW • SAMBA FLOW • SAMBA FLOW • SAMBA FLOW •</div>
+    <div id="blk" class="abs" style="left:0;right:0;top:420px;height:880px;background:var(--amb)"></div>
+    <div id="phb" class="abs" style="left:0;top:470px">${singersHTML('sg',1080,'grayscale(1) contrast(1.15) '+outline(7,'#0b0907'))}</div>
+    <div id="m2" class="marq" style="top:1360px;font-size:180px;color:var(--amb);-webkit-text-stroke:5px var(--bk)">AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO •</div>
+    <div id="s2t" class="script abs" style="left:0;right:0;top:1600px;text-align:center;font-size:120px">roda de samba no Big!</div>
+  </div>
+  <!-- cena 3: data gigante -->
+  <div id="s3" class="full" style="background:var(--bk);color:var(--cr)">
+    <div id="d1" class="abs anton" style="left:60px;top:330px;font-size:330px">${S.sem}</div>
+    <div id="d2" class="abs anton" style="left:60px;top:640px;font-size:440px;color:var(--amb)">${S.dia}</div>
+    <div id="d3" class="abs" style="left:70px;top:1100px;font-size:80px;letter-spacing:.12em">${S.hora}</div>
+    <div id="cr1" class="circ" style="right:60px;top:1250px;width:380px;height:380px;background-image:url(${S.foto});border-color:var(--amb)"></div>
+    <div id="d4" class="abs" style="left:70px;top:1300px;font-size:60px;letter-spacing:.3em;color:var(--amb);line-height:1.4">${S.cidade}<br><span style="color:var(--cr)">MS</span></div>
+  </div>
+  <!-- cena 4: final -->
+  <div id="s4" class="full" style="background:var(--bk);color:var(--cr);text-align:center">
+    <img id="lg" src="logo.png" style="width:820px;margin-top:330px">
+    <div id="ig" class="anton" style="font-size:96px;color:var(--amb);text-transform:none;margin-top:60px">${S.insta}</div>
+    <div id="mq" style="font-size:52px;letter-spacing:.18em;margin-top:20px">Chama a galera • Marca quem vai</div>
+  </div>
+  <div class="grain"></div>`;
+}
+window.render=function(t){
+  if(mode==='post'){animSingers('sp',t,0.2,beatOf(t));return;}
+  const beat=beatOf(t), bl=0.3; // cada palavra dura 1 batida (~0.6s/2)
+  // cena 1 (0-1.8): palavras no ritmo, fundo alterna
+  const k=Math.floor(t/0.36);
+  words.forEach((w,i)=>{const a=i*.36,on=t>=a&&t<a+.36&&t<1.8;
+    T('k'+i,{o:on?1:0,s:on?1.25-.25*eb(seg(t,a,a+.2)):1,r:i%2?3:-3})});
+  $('bgk').style.background= t<1.8?`var(--${words[Math.min(k,4)][2]})`:'transparent';
+  // cena 2 (1.8-5.2)
+  const on2=t>=1.8&&t<5.2;
+  T('s2',{o:on2?1:0});
+  T('blk',{s:1,o:1});$('blk').style.clipPath=`inset(${100-100*eo(seg(t,1.8,2.2))}% 0 0 0)`;
+  T('phb',{o:1});animSingers('sg',t,2.0,beat);
+  T('m1',{x:-200-(t-1.8)*260});T('m2',{x:-1200+(t-1.8)*260});
+  T('s2t',{o:eo(seg(t,2.6,2.9)),y:60*(1-eo(seg(t,2.6,3.1))),r:-3});
+  // cena 3 (5.2-8.6)
+  const on3=t>=5.2&&t<8.6;
+  T('s3',{o:on3?1:0});
+  T('d1',{x:-1100*(1-eo(seg(t,5.2,5.5)))});
+  T('d2',{x:1300*(1-eb(seg(t,5.45,5.9))),s:1+.03*beat});
+  T('d3',{o:eo(seg(t,6,6.3))});
+  T('cr1',{s:eb(seg(t,6.3,6.8)),r:-20+20*eo(seg(t,6.3,7))});
+  T('d4',{o:eo(seg(t,6.6,6.9))});
+  // cena 4 (8.6-12)
+  T('s4',{o:t>=8.6?1:0});
+  T('lg',{o:eo(seg(t,8.6,8.8)),s:(.6+.4*eb(seg(t,8.6,9.1)))*(1+.015*beat)});
+  T('ig',{o:eo(seg(t,9.3,9.6)),y:50*(1-eo(seg(t,9.3,9.7)))});
+  T('mq',{o:eo(seg(t,9.6,9.9))});
+};
+boot();
+</script></body></html>

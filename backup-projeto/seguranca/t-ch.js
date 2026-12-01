@@ -1,0 +1,20 @@
+const H=require('./lib-h.js');const {ok}=H;const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await H.chromium.launch();
+const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+await ctx.addInitScript(()=>{window.__toc=0;const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this.volume>0)window.__toc++;return o.call(this).catch(()=>{});};});
+H.sql("truncate chamados restart identity; insert into chamados(mesa,tipo,em) values('3','garcom',now()-interval '5 minutes');",'root');
+const Z=await H.abre(ctx,'u-ze','Zé');await Z.evaluate(()=>location.hash='#mesas');await W(1500);
+const toc=()=>Z.evaluate(()=>window.__toc);
+ok(await toc()===0,'abrir o painel com chamado antigo não toca: '+await toc());
+const volta=async()=>{await Z.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));});await W(1200);};
+// simula a corrida: a lista fica vazia por um instante e o chamado volta
+await Z.evaluate(()=>{window.BIG_SB_FAKE.__rpc=window.BIG_SB_FAKE.rpc;let n=0;window.BIG_SB_FAKE.rpc=function(f,a){if(f==='chamados_pendentes'&&n++===0)return Promise.resolve({data:[],error:null});return window.BIG_SB_FAKE.__rpc(f,a);};});
+await volta();await volta();await volta();
+ok(await toc()===0,'voltar pra aba várias vezes não toca: '+await toc());
+await Z.reload();await W(1800);await volta();
+ok(await toc()===0,'recarregar a página não toca: '+await toc());
+await Z.evaluate(()=>window.BIG_SB_FAKE.rpc('chamar_garcom',{m:'5',t:'tok5',tipo:'garcom'}));await W(1500);
+ok(await toc()===1,'chamado novo toca 1 vez: '+await toc());
+await volta();await Z.reload();await W(1800);await volta();
+ok(await toc()===0,'depois de recarregar, o mesmo chamado não toca de novo: '+await toc());
+await b.close();process.exit(0);})();

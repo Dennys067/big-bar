@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><script src="common.js"></script>
+<style>
+:root{--bg:#0c0a14;--a:#ff2e9a;--b:#33efe0;--w:#fbf6ff;--amb:#ebab30}
+#c{background:var(--bg);color:var(--w)}
+.glowA{text-shadow:0 0 18px rgba(255,46,154,.85),0 0 46px rgba(255,46,154,.5)}
+.glowB{text-shadow:0 0 18px rgba(51,239,224,.85),0 0 46px rgba(51,239,224,.5)}
+.stripe{position:absolute;height:120px;width:2600px;left:-760px}
+.pill{display:inline-block;font-family:Anton;padding:10px 28px 14px;border-radius:14px}
+.tag{display:inline-flex;align-items:center;gap:14px;font-family:Anton;letter-spacing:.06em;padding:8px 24px 10px;background:var(--a);color:#fff}
+.tag i{width:16px;height:16px;border-radius:50%;background:#fff;display:inline-block}
+.photo{position:absolute;background-size:cover;background-position:center;border:4px solid var(--b);box-shadow:0 0 40px rgba(51,239,224,.45),0 30px 80px rgba(0,0,0,.7)}
+.eq{display:flex;gap:10px;align-items:center;height:120px}.eq span{display:block;width:14px;border-radius:7px}
+</style></head><body><div id="c"></div>
+<script>
+const c=setup();
+function eqHTML(n){let s='';for(let i=0;i<n;i++)s+=`<span data-i="${i}" style="height:60px;background:${i%2?'var(--a)':'var(--b)'}"></span>`;return s}
+if(mode==='post'){
+  c.innerHTML=`
+  <div class="abs anton" style="left:0;right:0;top:150px;text-align:center;font-size:250px;color:transparent;-webkit-text-stroke:4px var(--b);line-height:.82">SAMBA<br>FLOW</div>
+  <div class="abs" style="left:40px;top:240px">${singersHTML('sp',1000,outline(5,'#33efe0'))}</div>
+  <div class="abs" style="top:56px;left:70px"><span class="tag" style="font-size:40px"><i></i>AO VIVO</span></div>
+  <div class="abs" style="top:800px;left:70px;right:70px">
+    <div class="script glowB" style="font-size:78px;color:var(--b);line-height:1">${S.banda} no</div>
+    <div class="anton" style="font-size:132px;line-height:.92">${S.bar}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:26px">
+      <span class="pill" style="background:var(--b);color:var(--bg);font-size:62px">${S.sem} ${S.dia}</span>
+      <div style="font-size:44px;letter-spacing:.12em;line-height:1.05">${S.hora}<br><span style="color:var(--a)">${S.cidade}</span></div>
+    </div>
+  </div>
+  <img src="logo.png" class="abs" style="right:56px;bottom:40px;width:170px">
+  <div class="abs" style="bottom:52px;left:70px;font-size:34px;letter-spacing:.16em">Marca quem vai! <span style="color:var(--b)">${S.insta}</span></div>
+  <div class="grain"></div>`;
+} else {
+  c.innerHTML=`
+  <div id="bgglow" class="abs" style="inset:-200px;background:radial-gradient(circle at 50% 40%,rgba(255,46,154,.35),transparent 55%),radial-gradient(circle at 50% 75%,rgba(51,239,224,.25),transparent 50%)"></div>
+  <div id="s1a" class="abs anton" style="left:0;right:0;top:600px;text-align:center;font-size:250px">${S.semana}</div>
+  <div id="s1b" class="abs anton glowB" style="left:0;right:0;top:860px;text-align:center;font-size:330px;color:var(--b)">${S.dia}</div>
+  <div id="tag" class="abs" style="top:300px;left:0;right:0;text-align:center"><span class="tag" style="font-size:60px"><i id="dot"></i>AO VIVO</span></div>
+  <div id="bigt" class="abs anton" style="left:0;right:0;top:470px;text-align:center;font-size:330px;color:transparent;-webkit-text-stroke:5px var(--b);line-height:.82">SAMBA<br>FLOW</div>
+  <div id="ph" class="abs" style="left:0;top:600px">${singersHTML('sg',1080,outline(5,'#33efe0'))}</div>
+  <div id="s2" class="abs" style="left:0;right:0;top:1300px;text-align:center">
+    <div class="script glowA" style="font-size:120px;color:var(--a);line-height:1">tem roda de samba</div>
+    <div class="anton" style="font-size:150px">com ${S.banda}</div>
+  </div>
+  <div id="s3" class="abs" style="left:0;right:0;top:420px;text-align:center">
+    <div id="w0" style="font-size:70px;letter-spacing:.4em;color:var(--b)">AO VIVO NO</div>
+    <img id="w1" src="logo.png" style="width:900px;margin-top:40px;filter:drop-shadow(0 0 30px rgba(235,171,48,.45))">
+    <div id="w4" style="font-size:64px;letter-spacing:.4em;margin-top:40px">${S.cidade}</div>
+  </div>
+  <div id="s4" class="abs" style="left:0;right:0;top:300px;text-align:center">
+    <div class="anton glowA" style="font-size:150px;color:var(--a)">${S.banda}</div>
+    <div class="script" style="font-size:90px;color:var(--b)">no Big Bar e Prosa</div>
+    <div style="margin-top:60px"><span class="pill" style="background:var(--a);color:#fff;font-size:150px">${S.sem} ${S.dia}</span></div>
+    <div style="font-size:64px;letter-spacing:.16em;margin-top:40px">${S.hora}</div>
+    <div class="eq" id="eq" style="justify-content:center;margin:60px auto 0">${eqHTML(15)}</div>
+    <div style="font-size:62px;letter-spacing:.14em;margin-top:60px">Chama a galera e marca quem vai</div>
+    <div class="anton glowB" style="font-size:96px;color:var(--b);margin-top:24px;text-transform:none">${S.insta}</div>
+    <img src="logo.png" style="width:300px;margin-top:50px">
+  </div>
+  <div class="stripe" id="st1" style="top:820px;background:var(--a)"></div>
+  <div class="stripe" id="st2" style="top:960px;height:50px;background:var(--b)"></div>
+  <div class="stripe" id="st3" style="top:1060px;height:70px;background:var(--b)"></div>
+  <div class="grain"></div>`;
+}
+window.render=function(t){
+  if(mode==='post'){animSingers('sp',t,0.2,beatOf(t));return;}
+  const beat=beatOf(t);
+  $('bgglow').style.opacity=.55+.45*beat;
+  // listras: passam pela tela nas trocas de cena (wipe)
+  const cuts=[0,1.75,5.05,8.2];let stx=-3000;
+  for(const a of cuts){if(t>=a&&t<a+.6)stx=-2700+4600*eo(seg(t,a,a+.6))}
+  T('st1',{x:stx,r:-8});T('st2',{x:stx*.9,r:-8});T('st3',{x:stx*1.1,r:6});
+  const o1=1-seg(t,1.8,1.95);
+  T('s1a',{o:eo(seg(t,.25,.5))*o1,s:2.2-1.2*eb(seg(t,.25,.65)),r:-4});
+  T('s1b',{o:eo(seg(t,.7,.9))*o1,y:300*(1-eb(seg(t,.7,1.15))),s:1+.04*beat,r:-4});
+  const on2=win(t,1.95,5.2,.15,.15), in2=eb(seg(t,1.95,2.5));
+  T('ph',{o:on2,s:1+.05*seg(t,2,5.2)});animSingers('sg',t,1.95,beat);
+  T('bigt',{o:win(t,2.2,5.2,.2,.15),s:1.3-.3*eo(seg(t,2.2,2.8))+.03*beat});
+  T('tag',{o:win(t,2.4,5.2,.15,.15),s:1.8-.8*eb(seg(t,2.4,2.8)),r:-3});
+  T('s2',{o:win(t,2.9,5.2,.25,.15),y:120*(1-eo(seg(t,2.9,3.4)))});
+  $('dot').style.opacity=(Math.floor(t*3)%2)?1:.25;
+  const on3=win(t,5.25,8.35,.15,.15);
+  T('s3',{o:on3,s:1+.04*seg(t,5.2,8.3)});
+  T('w0',{o:eo(seg(t,5.3,5.5)),y:-80*(1-eo(seg(t,5.3,5.7)))});
+  T('w1',{o:eo(seg(t,5.6,5.8)),s:(.4+.6*eb(seg(t,5.6,6.1)))*(1+.02*beat)});
+  T('w4',{o:eo(seg(t,6.3,6.6)),y:60*(1-eo(seg(t,6.3,6.8)))});
+  const in4=eo(seg(t,8.4,8.9));
+  T('s4',{o:t>8.35?in4:0,s:1.12-.12*in4});
+  document.querySelectorAll('#eq span').forEach(s=>{const i=+s.dataset.i;s.style.height=(30+90*Math.abs(Math.sin(t*6+i*.9))*(.5+.5*beat))+'px'});
+};
+boot();
+</script></body></html>

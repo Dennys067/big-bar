@@ -1,0 +1,88 @@
+/* ================= PELE "REVISTA" (mesma lógica do painel, visual do site Revista) ================= */
+:root{
+  --preto:#0B0B0B;--parede:#0B0B0B;--ambar:#F5A51B;--ambar-gasto:#F5A51B;--ambar-tinta:#0B0B0B;
+  --creme:#F1E8CF;--papel:#F1E8CF;--tinta:#0B0B0B;--vermelho:#B3261E;
+  --f-letreiro:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-pincel:"Newsreader",Georgia,serif;
+  --f-placa:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-texto:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --grao-escuro:none;--grao-claro:none;--gasto:none;
+}
+body{font-size:1rem;line-height:1.45}
+body::after{display:none!important}
+*{-webkit-mask-image:none!important;mask-image:none!important}
+/* nada torto, nada de sombra pintada */
+.faixa,.dica,.subtit,.titulo .pd,.carimbo,.toast,.cartaz,.it .selo,.dia .fechado-selo,.pick-sub,.cx-ultima b,.recibo .rc-cab .pd,.foto,.retrato{transform:none!important;text-shadow:none!important}
+.toast{transform:translateX(-50%)!important}
+.parede,.placa,.btn.ambar,.conta-c,.perfil-card,.mesa-t,.recibo,.placa-aberto{box-shadow:none!important}
+h1,h2,h3,.big,.estado{text-shadow:none!important}
+
+/* expediente: faixa amarela com o nome em letras enormes */
+.cab{padding:0}
+.placa{max-width:none;background:var(--ambar)!important;color:var(--preto);padding:.7rem clamp(.8rem,4vw,3rem);border-bottom:2px solid var(--preto)}
+.placa::before,.placa::after,.parafuso{display:none!important}
+.placa .logo{width:44px;height:44px}
+.titulo .pd{font:italic 400 1.05rem/1 var(--f-pincel);color:var(--preto);margin:0 0 .1rem}
+.titulo .big{font:900 2.6rem/.85 var(--f-letreiro);color:var(--preto);letter-spacing:-.01em}
+.placa .cidade{color:var(--preto);font:700 .7rem/1 var(--f-placa);letter-spacing:.14em}
+.mini{color:var(--preto);border-bottom-color:var(--preto);font:700 .75rem/1 var(--f-placa);letter-spacing:.12em}
+.mini:hover{color:var(--preto);border-bottom-width:3px}
+.perfil-barra{border-bottom:2px solid var(--preto)}
+.perfil-barra .mini{color:var(--creme);border-bottom-color:var(--ambar)}
+.perfil-barra .mini:hover{color:var(--ambar)}
+.atalhos-inicio a,.atalhos-inicio a:hover{box-shadow:none!important;border-radius:0}
+
+/* abas de baixo */
+.abas{border-top:2px solid var(--ambar)}
+.abas a{font:700 .68rem/1 var(--f-placa);letter-spacing:.1em}
+.abas a[aria-current="page"]{background:var(--ambar);color:var(--preto)}
+
+/* títulos de tela: letra condensada gigante, sem faixa pintada */
+.tela-cab{border-bottom:2px solid var(--preto);padding-bottom:.6rem;align-items:baseline}
+.faixa{background:none!important;color:var(--preto);clip-path:none!important;padding:0;font:900 clamp(2.6rem,10vw,4.6rem)/.82 var(--f-letreiro);letter-spacing:-.01em}
+.dica{font:italic 400 1.15rem/1.25 var(--f-pincel);color:var(--preto)}
+.subtit{font:700 .72rem/1 var(--f-placa);letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);margin-top:1.3rem}
+.parede .subtit{color:var(--ambar)}
+
+/* blocos escuros viram páginas pretas chapadas */
+.parede{background:var(--preto)!important;border:0}
+.parede h3{font:900 1.9rem/.9 var(--f-letreiro)}
+.conta-c,.mesa-t.ocupada{background:var(--preto)!important}
+
+/* botões */
+.btn{border-radius:0;font:700 .85rem/1 var(--f-placa);letter-spacing:.1em;min-height:46px}
+.btn.ambar{border:2px solid var(--preto)}
+.btn.ambar:hover{background:var(--preto);color:var(--ambar)}
+
+/* carimbos viram etiqueta reta */
+.carimbo{font:700 .72rem/1.2 var(--f-placa);letter-spacing:.14em;border:2px solid currentColor;box-shadow:none!important;color:var(--preto);background:none}
+.carimbo small{font-size:.85em}
+
+/* placa "aberto/fechado" do início vira capa de revista */
+.prego,.cordas,.placa-aberto .furo{display:none!important}
+.pendurada{animation:none!important}
+.placa-aberto{background:var(--ambar)!important;color:var(--preto);border:2px solid var(--preto);margin-top:0;animation:none!important}
+.placa-aberto::before,.placa-aberto::after{display:none!important}
+.placa-aberto .hoje{font:italic 400 1.2rem/1 var(--f-pincel);color:var(--preto)}
+.placa-aberto .estado{font:900 clamp(3.4rem,15vw,5rem)/.85 var(--f-letreiro)}
+.placa-aberto[aria-checked="true"] .estado{color:var(--preto)}
+.placa-aberto[aria-checked="false"] .estado{color:var(--preto);text-decoration:line-through;text-decoration-thickness:6px}
+.placa-aberto[aria-checked="false"]{background:var(--creme)!important}
+.placa-aberto .vira{color:var(--preto);opacity:.8}
+.atalhos-inicio a{border-radius:0}
+
+/* entrar */
+.entrar h2{font:900 3.2rem/.85 var(--f-letreiro);color:var(--ambar)}
+.entrar .dica{color:var(--creme)}
+
+/* cartões e listas mais retos */
+.perfil-card,.mesa-t,.chip,.seg button,.filtros button,.pick-it{border-radius:0!important}
+.recibo .rc-cab .big{font-family:var(--f-letreiro);font-weight:900}
+.toast{font-family:var(--f-placa);border-radius:0}
+.aviso-faixa b{font:italic 400 1.1rem/1 var(--f-pincel)}
+.kpi .v,.mesa-t .num,.cmd-tot .v{font-family:var(--f-letreiro);font-weight:900}
+
+@media (min-width:900px){
+  .titulo .big{font-size:3.4rem}
+  .placa .logo{width:52px;height:52px}
+}
