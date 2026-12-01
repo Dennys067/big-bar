@@ -776,21 +776,30 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
 .qr-grade .qr-acoes{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.95rem}
 .qr-grade .qr-acoes a,.qr-grade .qr-acoes button{flex:1;text-align:center;font:700 .9rem/1 var(--f-placa);text-transform:uppercase;letter-spacing:.05em;padding:.6rem .4rem;border:2px solid var(--tinta);background:transparent;color:var(--tinta);text-decoration:none;cursor:pointer;min-height:40px}
 #qr-imprimir{display:none}
+.qr-cartoes *{box-sizing:border-box}
+.qr-cartoes .cartao{display:flex;align-items:center;justify-content:center;break-inside:avoid;page-break-inside:avoid;border:.3mm dashed #999;background:#F1E8CF;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qr-cartoes .c-base{flex:none;text-align:center;height:136mm;width:93mm;display:flex;flex-direction:column;align-items:center;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qr-cartoes .c-topo{width:100%;height:30mm;background:#000;display:flex;align-items:center;justify-content:center;border-bottom:2mm solid #F5A51B}
+.qr-cartoes .c-topo img{height:28mm}
+.qr-cartoes .c-mesa{font:19mm/1 "Alfa Slab One",serif;color:#0B0B0B;margin-top:3mm;display:flex;align-items:baseline;gap:2.5mm}
+.qr-cartoes .c-mesa small{font:800 5.5mm/1 "Barlow Condensed",sans-serif;letter-spacing:1.4mm;color:#8E5508}
+.qr-cartoes .c-qr{background:#fff;padding:5mm;border:1.1mm solid #000;border-radius:3mm;margin-top:2.5mm}
+.qr-cartoes .c-qr svg{width:46mm;height:46mm;display:block}
+.qr-cartoes .c-cta{width:100%;white-space:nowrap;padding:0;margin:3mm 0 1.2mm;font:800 5mm/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4mm;color:#000}
+.qr-cartoes .c-lista{width:100%;white-space:nowrap;margin:0;padding:0;font:700 3.2mm/1 "Barlow Condensed",sans-serif;color:#8E5508;text-transform:uppercase}
+.qr-cartoes .c-peq{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.qr-cartoes .c-peq .c-n{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Alfa Slab One",serif;color:#0B0B0B;line-height:1}
+.qr-cartoes .c-peq .c-n small{font:800 1mm/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#8E5508}
+.qr-cartoes .c-peq .c-q{background:#fff;flex:none}
+.qr-cartoes .c-peq .c-q svg{display:block;width:100%;height:100%}
+.qr-tam .qr-linha input{width:5.5rem}.qr-cm{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}.qr-tam select{width:auto;max-width:100%;font:600 1rem/1.2 var(--f-texto);padding:.55rem .6rem;background:var(--creme);color:var(--tinta);border:2px solid var(--ambar);min-height:44px}
+.qr-tam-info{font-weight:600;margin:.5rem 0 0}.qr-tam-info.ruim{color:#FF9A8F}
+#qr-prev{display:flex;justify-content:flex-start;margin-top:.8rem;overflow:auto;max-width:100%}#qr-prev .cartao{flex:none;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
 @media print{
   body.qr-imprimindo main,body.qr-imprimindo .cab,body.qr-imprimindo .abas,body.qr-imprimindo .chamados,body.qr-imprimindo .toast,body.qr-imprimindo #perfil-barra{display:none!important}
   body.qr-imprimindo #qr-imprimir{display:block}
-  #qr-imprimir .folha{width:186mm;height:272mm;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;break-after:page;page-break-after:always}
+  #qr-imprimir .folha{width:186mm;height:272mm;overflow:hidden;display:grid;justify-content:center;align-content:start;break-after:page;page-break-after:always}
   #qr-imprimir .folha:last-child{break-after:auto;page-break-after:auto}
-  #qr-imprimir *{box-sizing:border-box}
-  #qr-imprimir .cartao{text-align:center;height:136mm;width:93mm;border:.3mm dashed #999;background:#F1E8CF;display:flex;flex-direction:column;align-items:center;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #qr-imprimir .c-topo{width:100%;height:30mm;background:#000;display:flex;align-items:center;justify-content:center;border-bottom:2mm solid #F5A51B}
-  #qr-imprimir .c-topo img{height:28mm}
-  #qr-imprimir .c-mesa{font:19mm/1 "Alfa Slab One",serif;color:#0B0B0B;margin-top:3mm;display:flex;align-items:baseline;gap:2.5mm}
-  #qr-imprimir .c-mesa small{font:800 5.5mm/1 "Barlow Condensed",sans-serif;letter-spacing:1.4mm;color:#8E5508}
-  #qr-imprimir .c-qr{background:#fff;padding:5mm;border:1.1mm solid #000;border-radius:3mm;margin-top:2.5mm}
-  #qr-imprimir .c-qr svg{width:46mm;height:46mm;display:block}
-  #qr-imprimir .c-cta{width:100%;white-space:nowrap;padding:0;margin:3mm 0 1.2mm;font:800 5mm/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4mm;color:#000}
-  #qr-imprimir .c-lista{width:100%;white-space:nowrap;margin:0;padding:0;font:700 3.2mm/1 "Barlow Condensed",sans-serif;color:#8E5508;text-transform:uppercase}
 }
 /* toque no celular: o iPhone deixa o ":hover" preso no card que ficou embaixo do dedo depois que a tela se mexe,
    parecendo que o item errado foi escolhido. Em tela de toque não usa hover; o item lançado pisca rapidinho. (28/11) */
@@ -1057,7 +1066,19 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
       <h3 class="subtit">QR Codes das mesas</h3>
       <div class="qr-bts"><button class="btn" type="button" id="qr-marcar">Marcar todas</button><button class="btn ambar" type="button" id="qr-imp">Imprimir marcadas</button></div>
     </div>
-    <p class="dica" id="qr-aviso">O cliente aponta a câmera, vê a comanda e chama o garçom. Marque as mesas e toque em Imprimir (4 por folha A4, é só recortar).</p>
+    <p class="dica" id="qr-aviso">O cliente aponta a câmera, vê a comanda e chama o garçom. Marque as mesas, escolha o tamanho em centímetros e toque em Imprimir (é só recortar na linha tracejada).</p>
+    <div class="parede qr-tam">
+      <h3>Tamanho para imprimir (cm)</h3>
+      <form id="qr-tam-form" class="qr-linha" novalidate>
+        <span class="qr-cm"><label for="qr-larg">Largura</label><input id="qr-larg" type="text" inputmode="decimal" autocomplete="off"> <span>cm</span></span>
+        <span class="qr-cm"><label for="qr-alt">Altura</label><input id="qr-alt" type="text" inputmode="decimal" autocomplete="off"> <span>cm</span></span>
+        <label for="qr-mod">O que vai</label><select id="qr-mod"><option value="completo">Completo: logo, mesa, QR e frase</option><option value="pequeno">Pequeno: só número da mesa e QR</option></select>
+        <button class="btn ambar" type="submit">Aplicar</button><button class="btn" type="button" id="qr-tam-padrao">Voltar ao padrão</button>
+      </form>
+      <p class="legenda">Meça com régua o espaço onde vai colar (por exemplo no porta-guardanapo) e digite aqui. Padrão: 9,3 × 13,6 cm. Na impressão, deixe a escala em 100% (tamanho real).</p>
+      <p class="qr-tam-info" id="qr-tam-info" aria-live="polite"></p>
+      <div class="qr-cartoes" id="qr-prev" aria-label="Prévia de um QR Code no tamanho escolhido"></div>
+    </div>
     <ul class="qr-grade" id="qr-grade"></ul>
   </section>
 
@@ -2391,6 +2412,32 @@ document.addEventListener('focusout',function(){if(!precisaRedesenhar)return;set
 
 /* ===== Mesas: quantidade e QR Codes (só o dono) ===== */
 var QR={lista:null,carregando:false,marcadas:{},erro:''};
+/* tamanho do cartão do QR em mm (o dono digita em cm). Fica salvo neste aparelho. */
+var QR_TAM_K='painelBig.qr.tam',QR_PAD={w:93,h:136,mod:'completo'},QR_FOLHA={w:186,h:272};
+QR.tam=(function(){try{var t=JSON.parse(localStorage.getItem(QR_TAM_K));if(t&&t.w>=20&&t.w<=QR_FOLHA.w&&t.h>=20&&t.h<=QR_FOLHA.h)return {w:t.w,h:t.h,mod:t.mod==='pequeno'?'pequeno':'completo'};}catch(e){}return {w:QR_PAD.w,h:QR_PAD.h,mod:QR_PAD.mod};})();
+function cmLe(v){v=parseFloat(String(v==null?'':v).trim().replace(',','.'));return isFinite(v)?Math.round(v*10):NaN;}/* cm -> mm (1 casa) */
+function cmEscreve(mm){return String(Math.round(mm)/10).replace('.',',');}
+function qrPorFolha(t){var c=Math.floor(QR_FOLHA.w/t.w),r=Math.floor(QR_FOLHA.h/t.h);return {c:c,r:r,n:c*r};}
+/* lado do QR (mm) no cartão, para avisar quando fica pequeno demais pra câmera ler */
+function qrLado(t){if(t.mod!=='pequeno')return Math.min(t.w/QR_PAD.w,t.h/QR_PAD.h)*46;var L=qrPeqLay(t);return L.q-2*L.qz;}
+function qrPeqLay(t){var w=t.w,h=t.h,m=Math.min(w,h),pad=Math.max(1.5,m*.06),deitado=w>=h*1.25,q,nf;
+  if(deitado){q=Math.min(h-2*pad,w*.66);var nw=w-q-3*pad;nf=Math.max(3,Math.min(nw*.5,h*.45));}
+  else{var nh=Math.max(5,h*.2);q=Math.min(w-2*pad,h-nh-3*pad);nf=Math.max(3,Math.min(nh*.8,w*.3));}
+  q=Math.max(5,q);return {deitado:deitado,pad:pad,q:q,qz:q*.07,nf:nf};}
+function qrCartao(t,tam){var w=tam.w,h=tam.h,st='width:'+w+'mm;height:'+h+'mm';
+  if(tam.mod==='pequeno'){var L=qrPeqLay(tam),n='<div class="c-n" style="font-size:'+L.nf.toFixed(2)+'mm"><small style="font-size:'+(L.nf*.28).toFixed(2)+'mm">MESA</small>'+esc(t.mesa)+'</div>',
+      qq='<div class="c-q" style="width:'+L.q.toFixed(2)+'mm;height:'+L.q.toFixed(2)+'mm;padding:'+L.qz.toFixed(2)+'mm">'+qrSvg(qrLink(t))+'</div>';
+    return '<div class="cartao" style="'+st+'"><div class="c-peq" style="flex-direction:'+(L.deitado?'row':'column')+';gap:'+L.pad.toFixed(2)+'mm">'+n+qq+'</div></div>';}
+  var k=Math.min(w/QR_PAD.w,h/QR_PAD.h);
+  return '<div class="cartao" style="'+st+'"><div class="c-base" style="zoom:'+k.toFixed(4)+'"><div class="c-topo"><img src="logo.jpg" alt=""></div><div class="c-mesa"><small>MESA</small>'+esc(t.mesa)+'</div>'+
+    '<div class="c-qr">'+qrSvg(qrLink(t))+'</div><p class="c-cta">Aponte a câmera do celular</p><p class="c-lista">Veja sua comanda • Chame o garçom</p></div></div>';}
+function renderQrTam(){var t=QR.tam,lw=document.getElementById('qr-larg'),la=document.getElementById('qr-alt'),a=document.activeElement;
+  if(a!==lw)lw.value=cmEscreve(t.w);if(a!==la)la.value=cmEscreve(t.h);document.getElementById('qr-mod').value=t.mod;
+  var f=qrPorFolha(t),lado=qrLado(t),info=document.getElementById('qr-tam-info');
+  info.textContent='Cada QR Code: '+cmEscreve(t.w)+' × '+cmEscreve(t.h)+' cm · '+(f.n===1?'cabe 1':'cabem '+f.n)+' por folha A4 · quadradinho do QR com '+cmEscreve(lado)+' cm'+(lado<20?'. Atenção: QR menor que 2 cm pode não ler na câmera.':'.');
+  info.className='qr-tam-info'+(lado<20?' ruim':'');
+  var pv=document.getElementById('qr-prev'),ex=(QR.lista||[]).filter(function(x){return x.ativo&&/^\d+$/.test(x.mesa);})[0]||{mesa:'1',token:'exemplo'};
+  if(window.qrcode)pv.innerHTML=qrCartao(ex,t);else qrLib().then(renderQrTam,function(){});}
 function qrLink(t){var u=location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/,'');return u+'mesa.html?m='+encodeURIComponent(t.mesa)+'&t='+encodeURIComponent(t.token);}
 function qrLib(){return new Promise(function(ok,nao){if(window.qrcode)return ok();var sc=document.createElement('script');sc.src='qrcode.js?v=1.4.4';sc.onload=function(){ok();};sc.onerror=nao;document.head.appendChild(sc);});}
 function qrSvg(txt){var q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true});}
@@ -2409,6 +2456,7 @@ function renderCfgMesas(){
   var inp=document.getElementById('qr-qtd');if(document.activeElement!==inp)inp.value=qtdMesas();
   var g=document.getElementById('qr-grade'),av=document.getElementById('qr-aviso');
   document.querySelector('#t-cfgmesas .qr-bts').hidden=!!QR.erro||!QR.lista;
+  document.querySelector('#t-cfgmesas .qr-tam').hidden=!!QR.erro||!QR.lista;if(QR.lista&&!QR.erro)renderQrTam();
   if(QR.erro){g.innerHTML='<li style="grid-column:1/-1" class="conta-aviso">'+esc(QR.erro)+' <button type="button" class="btn" id="qr-de-novo" style="margin-left:.5rem">Tentar de novo</button></li>';return;}
   if(!QR.lista){g.innerHTML='<li style="grid-column:1/-1;background:none;border:0">Carregando…</li>';qrCarrega();return;}
   var n=qtdMesas(),ls=QR.lista.filter(function(t){return t.ativo&&/^\d+$/.test(t.mesa)&&+t.mesa<=n;});
@@ -2438,14 +2486,22 @@ document.getElementById('qr-marcar').addEventListener('click',function(){var ls=
 document.getElementById('qr-imp').addEventListener('click',function(){
   var ls=(QR.lista||[]).filter(function(t){return t.ativo&&+t.mesa<=qtdMesas()&&QR.marcadas[t.mesa];});
   if(!ls.length){toast('Nenhuma mesa marcada','Marque as mesas que quer imprimir.',true);return;}
-  var cart=ls.map(function(t){return '<div class="cartao"><div class="c-topo"><img src="logo.jpg" alt=""></div><div class="c-mesa"><small>MESA</small>'+esc(t.mesa)+'</div>'+
-    '<div class="c-qr">'+qrSvg(qrLink(t))+'</div><p class="c-cta">Aponte a câmera do celular</p><p class="c-lista">Veja sua comanda • Chame o garçom</p></div>';});
-  var h='';for(var i=0;i<cart.length;i+=4)h+='<div class="folha">'+cart.slice(i,i+4).join('')+'</div>';
-  var box=document.getElementById('qr-imprimir');box.innerHTML=h;document.body.classList.add('qr-imprimindo');
+  var tam=QR.tam,f=qrPorFolha(tam),cart=ls.map(function(t){return qrCartao(t,tam);});
+  var gs='grid-template-columns:repeat('+f.c+','+tam.w+'mm);grid-template-rows:repeat('+f.r+','+tam.h+'mm)';
+  var h='';for(var i=0;i<cart.length;i+=f.n)h+='<div class="folha" style="'+gs+'">'+cart.slice(i,i+f.n).join('')+'</div>';
+  var box=document.getElementById('qr-imprimir');box.className='qr-cartoes';box.innerHTML=h;document.body.classList.add('qr-imprimindo');
   var imgs=[].slice.call(box.querySelectorAll('img'));
   Promise.all(imgs.map(function(im){return im.complete?1:new Promise(function(r){im.onload=im.onerror=r;});})).then(function(){
     setTimeout(function(){window.print();},50);});});
 window.addEventListener('afterprint',function(){document.body.classList.remove('qr-imprimindo');});
+document.getElementById('qr-tam-form').addEventListener('submit',function(e){e.preventDefault();
+  var w=cmLe(document.getElementById('qr-larg').value),h=cmLe(document.getElementById('qr-alt').value);
+  if(!(w>=20&&w<=QR_FOLHA.w)||!(h>=20&&h<=QR_FOLHA.h)){toast('Medida fora do limite','Largura de 2 a '+cmEscreve(QR_FOLHA.w)+' cm e altura de 2 a '+cmEscreve(QR_FOLHA.h)+' cm (cabe numa folha A4).',true);return;}
+  QR.tam={w:w,h:h,mod:document.getElementById('qr-mod').value==='pequeno'?'pequeno':'completo'};
+  try{localStorage.setItem(QR_TAM_K,JSON.stringify(QR.tam));}catch(er){}
+  if(document.activeElement)document.activeElement.blur();renderQrTam();toast('Tamanho salvo',cmEscreve(w)+' × '+cmEscreve(h)+' cm · '+qrPorFolha(QR.tam).n+' por folha');});
+document.getElementById('qr-mod').addEventListener('change',function(){document.getElementById('qr-tam-form').requestSubmit();});
+document.getElementById('qr-tam-padrao').addEventListener('click',function(){QR.tam={w:QR_PAD.w,h:QR_PAD.h,mod:QR_PAD.mod};try{localStorage.removeItem(QR_TAM_K);}catch(er){}renderQrTam();toast('Tamanho padrão','9,3 × 13,6 cm');});
 
 /* ===== chamados das mesas (QR Code): toca, vibra e mostra a barra no topo ===== */
 var CH=[],chRing={},chSom=null,chSomOk=false,chWake=null,chQuerTela=false;
