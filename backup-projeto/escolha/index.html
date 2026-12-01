@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Bar e Prosa — opções de site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* Uma parede de boteco com as quatro opções penduradas lado a lado. */
+:root{
+  --preto:#0B0B0B; --carvao:#1a1714; --ambar:#F5A51B; --creme:#F1E8CF; --creme-2:#d9cfb4;
+  --f-placa:"Alfa Slab One", Georgia, serif;
+  --f-texto:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-script:"Yellowtail", cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--carvao);color:var(--creme);font-family:var(--f-texto);font-size:1.15rem;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 20px 64px}
+header{display:grid;gap:10px;margin-bottom:36px}
+.kicker{font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ambar);font-size:.95rem;margin:0}
+h1{font-family:var(--f-placa);font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1;margin:0;color:var(--creme);text-shadow:4px 4px 0 var(--ambar);text-wrap:balance}
+h1 em{font-family:var(--f-script);font-style:normal;color:var(--ambar);text-shadow:none;font-size:.8em}
+.intro{max-width:60ch;color:var(--creme-2);margin:6px 0 0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.op{background:var(--preto);border:2px solid #3a332b;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.op:hover,.op:focus-visible{border-color:var(--ambar);transform:translateY(-3px)}
+.op:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.op img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-bottom:2px solid #3a332b}
+.op .txt{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.num{font-weight:700;letter-spacing:.15em;color:var(--ambar);font-size:.9rem;text-transform:uppercase}
+.op h2{font-family:var(--f-placa);font-weight:400;font-size:1.5rem;line-height:1.1;margin:0;color:var(--creme)}
+.op p{margin:0;color:var(--creme-2)}
+.ver{margin-top:auto;padding-top:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ambar)}
+footer{margin-top:40px;color:var(--creme-2);font-size:1rem}
+@media (prefers-reduced-motion:reduce){.op{transition:none}.op:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Big Bar e Prosa · Deodápolis-MS</p>
+    <h1>Escolha o site <em>do Big</em></h1>
+    <p class="intro">São versões do mesmo site, com o mesmo cardápio, horário e endereço, cada uma com um estilo de boteco. Toque numa para abrir e role até o fim. Para voltar, use o botão no canto da tela.</p>
+  </header>
+  <main class="grade">
+    <a class="op" href="opcao-1.html">
+      <img src="opcao-1.jpg" alt="Prévia da opção 1: placa preta pintada à mão sobre parede creme">
+      <div class="txt"><span class="num">Opção 1</span><h2>Letreiro pintado</h2><p>Placa preta pintada à mão, parede creme e cardápio na parede preta.</p><span class="ver">Ver opção 1 →</span></div>
+    </a>
+    <a class="op" href="opcao-5.html">
+      <img src="opcao-5.jpg" alt="Prévia da opção 2: parede de azulejo e cardápio na vitrine do balcão">
+      <div class="txt"><span class="num">Opção 2</span><h2>Azulejo e balcão</h2><p>Parede de azulejo de boteco e o cardápio com etiquetas de preço na vitrine do balcão.</p><span class="ver">Ver opção 2 →</span></div>
+    </a>
+    <a class="op" href="opcao-7.html">
+      <img src="opcao-7.jpg" alt="Prévia da opção 3: mesa de lata amarela vista de cima com porta-copos">
+      <div class="txt"><span class="num">Opção 3</span><h2>Mesa de lata</h2><p>A mesa amarela de bar vista de cima, com porta-copos e o cardápio plastificado.</p><span class="ver">Ver opção 3 →</span></div>
+    </a>
+    <a class="op" href="opcao-11.html">
+      <img src="opcao-11.jpg" alt="Prévia da opção 4: página clara em formato de documento com índice numerado">
+      <div class="txt"><span class="num">Opção 4 · nova</span><h2>Documento</h2><p>Página clara e direta, com índice numerado e o cardápio inteiro em texto. Sem foto e sem efeito.</p><span class="ver">Ver opção 4 →</span></div>
+    </a>
+    <a class="op" href="opcao-12.html">
+      <img src="opcao-12.jpg" alt="Prévia da opção 5: capa amarela de revista com BIG BAR e PROSA em letras enormes">
+      <div class="txt"><span class="num">Opção 5 · nova</span><h2>Revista</h2><p>Capa amarela com letras enormes e seções em cores chapadas, como uma revista. O cardápio fica no formato de índice.</p><span class="ver">Ver opção 5 →</span></div>
+    </a>
+    <a class="op" href="opcao-13.html">
+      <img src="opcao-13.jpg" alt="Prévia da opção 6: fundo preto com ABERTO AGORA em amarelo e grade da semana">
+      <div class="txt"><span class="num">Opção 6 · nova</span><h2>Programação</h2><p>Abre mostrando se o bar está aberto agora. Depois vem a grade da semana com a música ao vivo e o cardápio em colunas.</p><span class="ver">Ver opção 6 →</span></div>
+    </a>
+  </main>
+  <footer>As fotos são provisórias e vão ser trocadas pelas fotos reais do bar. Ainda faltam o WhatsApp e a rua com número.</footer>
+</div>
+</body>
+</html>
