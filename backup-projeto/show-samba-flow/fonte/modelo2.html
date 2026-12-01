@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><script src="common.js"></script>
+<style>
+:root{--bg:#0b0907;--amb:#ebab30;--cr:#f1e8d0;--dk:#1a130c}
+#c{background:var(--bg);color:var(--cr)}
+.rays{position:absolute;left:50%;top:50%;width:2600px;height:2600px;margin:-1300px;background:repeating-conic-gradient(from 0deg,rgba(235,171,48,.10) 0 6deg,transparent 6deg 18deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 0,transparent 60%)}
+.ticket{position:relative;background:var(--cr);color:var(--dk);border-radius:22px;padding:46px 54px;
+ -webkit-mask:radial-gradient(circle at 0 50%,transparent 34px,#000 35px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 34px,#000 35px) right/51% 100% no-repeat}
+.dash{border-top:5px dashed rgba(26,19,12,.35);margin:26px 0}
+.polar{position:absolute;background:var(--cr);padding:22px 22px 110px;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.polar .img{width:100%;height:100%;background-size:cover;background-position:center}
+.chip{display:inline-block;background:var(--amb);color:var(--dk);font-family:Anton;padding:8px 26px 12px;letter-spacing:.04em}
+</style></head><body><div id="c"></div>
+<script>
+const c=setup();
+if(mode==='post'){
+  c.innerHTML=`
+  <div class="rays" style="top:30%"></div>
+  <div class="abs" style="left:240px;top:110px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,#f6c45a,#ebab30 60%,#b9770e)"></div>
+  <div class="abs" style="left:40px;top:200px">${singersHTML('sp',1000,outline(6,'#f1e8d0'))}</div>
+  <div class="abs" style="left:0;right:0;top:600px;height:180px;background:linear-gradient(transparent,var(--bg) 75%)"></div>
+  <div class="script abs" style="left:0;right:0;top:700px;text-align:center;font-size:76px;color:var(--amb);transform:rotate(-3deg)">roda de samba ao vivo!</div>
+  <div class="chip abs" style="top:50px;right:90px;font-size:48px;transform:rotate(6deg)">AO VIVO</div>
+  <div class="abs" style="top:790px;left:80px;right:80px;text-align:center">
+    <div class="anton" style="font-size:140px">${S.banda}</div>
+    <div style="display:flex;justify-content:center;gap:18px;align-items:center;margin-top:20px">
+      <span class="chip" style="font-size:66px">${S.sem} ${S.dia}</span>
+      <span style="font-size:50px;letter-spacing:.12em;color:var(--amb)">${S.hora}</span></div>
+  </div>
+  <img src="logo.png" class="abs" style="left:50%;margin-left:-150px;top:1040px;width:300px">
+  <div class="abs" style="bottom:40px;left:70px;right:70px;display:flex;justify-content:space-between;font-size:34px;letter-spacing:.16em;color:var(--cr)"><span>${S.cidade}</span><span style="color:var(--amb)">${S.insta}</span></div>
+  <div class="grain"></div>`;
+} else {
+  c.innerHTML=`
+  <div id="rays" class="rays"></div>
+  <div id="vig" class="full" style="background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.8))"></div>
+  <!-- cena 1: brinde do logo -->
+  <div id="g1" class="abs" style="left:0;right:0;top:420px;text-align:center">
+    <div style="position:relative;height:430px;width:1140px;margin-left:-30px;overflow:visible">
+      <div id="bl" class="abs" style="left:0;top:0;width:1140px;height:430px;background:url(logo_garrafas.png) 0 0/1140px 430px;clip-path:inset(0 50% 0 0)"></div>
+      <div id="brr" class="abs" style="left:0;top:0;width:1140px;height:430px;background:url(logo_garrafas.png) 0 0/1140px 430px;clip-path:inset(0 0 0 50%)"></div>
+    </div>
+    <img id="nome" src="logo_nome.png" style="width:1000px;display:block;margin:-10px auto 0">
+  </div>
+  <div id="apr" class="abs" style="left:0;right:0;top:1420px;text-align:center;font-size:76px;letter-spacing:.5em;color:var(--amb)">APRESENTA</div>
+  <!-- cena 2: polaroid -->
+  <div id="sun" class="abs" style="left:140px;top:420px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,#f6c45a,#ebab30 60%,#b9770e)"></div>
+  <div id="pol" class="abs" style="left:0;top:560px">${singersHTML('sg',1080,outline(6,'#f1e8d0'))}</div>
+  <div id="fadeb" class="abs" style="left:0;right:0;top:980px;height:260px;background:linear-gradient(transparent,var(--bg) 70%)"></div>
+  <div id="rs" class="script abs" style="left:0;right:0;top:1150px;text-align:center;font-size:96px;color:var(--amb)">roda de samba ao vivo!</div>
+  <div id="chip" class="chip abs" style="top:250px;right:90px;font-size:64px">AO VIVO</div>
+  <div id="bn" class="abs anton" style="left:0;right:0;top:1290px;text-align:center;font-size:210px">${S.banda}</div>
+  <!-- cena 3: ingresso -->
+  <div id="tk" class="abs" style="left:110px;right:110px;top:520px">
+    <div class="ticket" style="text-align:center">
+      <div style="font-size:52px;letter-spacing:.35em">${S.semana}</div>
+      <div class="anton" style="font-size:300px;line-height:.95">${S.dia}</div>
+      <div class="dash"></div>
+      <div style="font-size:60px;letter-spacing:.14em">${S.hora}</div>
+      <div class="anton" style="font-size:80px;margin-top:18px;color:#b9770e">${S.bar}</div>
+      <div style="font-size:46px;letter-spacing:.3em;margin-top:10px">${S.cidade}</div>
+    </div>
+  </div>
+  <!-- cena 4: vem pra big -->
+  <div id="s4" class="abs" style="left:0;right:0;top:300px;text-align:center">
+    <div id="vem" class="script" style="font-size:230px;color:var(--amb);line-height:.9">Vem pra Big!</div>
+    <div id="sub" style="font-size:58px;letter-spacing:.14em;margin-top:30px">${S.banda} • ${S.sem} ${S.dia}</div>
+    <img id="lg" src="logo.png" style="width:560px;margin-top:70px">
+    <div id="ig" class="anton" style="font-size:84px;color:var(--amb);text-transform:none;margin-top:50px">${S.insta}</div>
+    <div id="mq" style="font-size:46px;letter-spacing:.16em;margin-top:16px">Marca quem vai com você</div>
+  </div>
+  <div class="grain"></div>`;
+}
+window.render=function(t){
+  if(mode==='post'){animSingers('sp',t,0.2,beatOf(t));return;}
+  const beat=beatOf(t);
+  T('rays',{o:.6+.4*beat,r:t*8,s:1+.03*beat});
+  // cena 1 (0-2.6): garrafas entram dos lados e brindam
+  const o1=1-seg(t,2.4,2.6);
+  const gb=eo(seg(t,.1,.7)), clink=Math.sin(Math.PI*seg(t,.7,.95));
+  T('bl',{o:gb*o1,x:-500*(1-gb)+12*clink,r:-14*(1-gb)});
+  T('brr',{o:gb*o1,x:500*(1-gb)-12*clink,r:14*(1-gb)});
+  T('nome',{o:eo(seg(t,.9,1.1))*o1,s:.7+.3*eb(seg(t,.9,1.35))});
+  T('g1',{o:1,s:1+.04*seg(t,0,2.6)});
+  T('apr',{o:eo(seg(t,1.5,1.8))*o1,y:40*(1-eo(seg(t,1.5,1.9)))});
+  // cena 2 (2.6-6)
+  const in2=eb(seg(t,2.6,3.2));
+  T('sun',{o:win(t,2.6,6,.1,.2),s:(.2+.8*in2)*(1+.03*beat)});
+  T('pol',{o:win(t,2.6,6,.05,.2),s:1+.04*seg(t,2.6,6)});animSingers('sg',t,2.7,beat);
+  T('fadeb',{o:win(t,2.6,6,.05,.2)});T('rs',{o:win(t,3.3,6,.2,.2),r:-4,y:40*(1-eo(seg(t,3.3,3.8)))});
+  T('chip',{o:win(t,3.2,6,.1,.2),s:2-1*eb(seg(t,3.2,3.6)),r:6});
+  T('bn',{o:win(t,3.5,6,.15,.2),y:80*(1-eo(seg(t,3.5,4))),s:1+.03*beat});
+  // cena 3 (6-8.8)
+  const in3=eb(seg(t,6,6.55));
+  T('tk',{o:win(t,6,8.8,.1,.2),x:-1200*(1-in3),r:-10*(1-in3)-2});
+  // cena 4 (8.8-12)
+  const on4=t>8.8?1:0;
+  T('vem',{o:on4*eo(seg(t,8.85,9.1)),s:1.6-.6*eb(seg(t,8.85,9.35)),r:-5});
+  T('sub',{o:on4*eo(seg(t,9.3,9.6))});
+  T('lg',{o:on4*eo(seg(t,9.5,9.8)),s:.85+.15*eo(seg(t,9.5,10))});
+  T('ig',{o:on4*eo(seg(t,9.9,10.2)),y:40*(1-eo(seg(t,9.9,10.3)))});
+  T('mq',{o:on4*eo(seg(t,10.1,10.4))});
+};
+boot();
+</script></body></html>

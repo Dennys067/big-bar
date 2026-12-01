@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Bar e Prosa — Conveniência · Deodápolis-MS</title>
+<meta name="description" content="Bar e conveniência em Deodápolis-MS. Chopp, cerveja gelada, porções, espetos e música ao vivo. Terça a domingo, a partir das 17h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#F7F2E6;
+    --tinta:#0B0B0B;
+    --cinza:#5E5A52;
+    --linha:#D9D1BE;
+    --ambar:#F5A51B;
+    --marca:rgba(245,165,27,.55);
+    --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --mono:"Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--papel); color:var(--tinta);
+    font:400 17px/1.5 var(--sans);
+    font-feature-settings:"kern";
+  }
+  a{color:var(--tinta); text-decoration:underline; text-decoration-color:var(--ambar); text-decoration-thickness:2px; text-underline-offset:3px; transition:background-color .15s}
+  a:hover{background:var(--marca); text-decoration-color:var(--tinta)}
+  a:focus-visible{outline:2px solid var(--tinta); outline-offset:2px}
+  mark{background:linear-gradient(transparent 12%, var(--marca) 12%, var(--marca) 88%, transparent 88%); color:inherit; padding:0 .12em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+  .num, .preco, .mono{font-family:var(--mono); font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+
+  .pagina{max-width:1120px; margin:0 auto; padding:20px 20px 0}
+
+  /* topo */
+  .topo{display:flex; align-items:center; gap:14px; padding-bottom:18px; border-bottom:1px solid var(--tinta)}
+  .topo img{width:56px; height:56px; display:block; flex:none}
+  .topo .nome{font-weight:700; font-size:17px; line-height:1.2}
+  .topo .nome span{display:block; font-weight:400; color:var(--cinza); font-size:14px}
+  .topo .ig{margin-left:auto; font-size:14px; white-space:nowrap}
+
+  /* abertura */
+  .abertura{padding:36px 0 32px; border-bottom:1px solid var(--linha)}
+  .abertura h1{font-weight:500; font-size:clamp(28px, 7.4vw, 56px); line-height:1.08; letter-spacing:-.022em; margin:0; max-width:17em}
+  .abertura p{margin:22px 0 0; max-width:34em; color:var(--tinta)}
+  .acoes{margin-top:22px; display:flex; flex-wrap:wrap; gap:10px 22px; font-weight:500}
+
+  /* índice */
+  .indice{padding:24px 0 28px; border-bottom:1px solid var(--tinta)}
+  .indice h2{font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--cinza); margin:0 0 10px}
+  .indice ol{list-style:none; margin:0; padding:0; columns:1}
+  .indice li{padding:5px 0; break-inside:avoid}
+  .indice li a{text-decoration:none; display:inline-flex; gap:14px}
+  .indice li a .t{text-decoration:underline; text-decoration-color:var(--ambar); text-decoration-thickness:2px; text-underline-offset:3px}
+  .indice .num{color:var(--cinza); font-size:14px; padding-top:2px}
+
+  /* seções */
+  .secao{padding:34px 0 38px; border-bottom:1px solid var(--tinta); scroll-margin-top:10px}
+  .secao > header{margin-bottom:20px}
+  .secao > header .num{display:block; font-size:14px; color:var(--cinza); margin-bottom:4px}
+  .secao h2{font-size:28px; line-height:1.1; font-weight:700; letter-spacing:-.015em; margin:0}
+  .secao .corpo{max-width:720px}
+  .secao p{margin:0 0 14px}
+  .nota{color:var(--cinza); font-size:15px}
+
+  /* rótulo + valor */
+  dl.ficha{margin:0; display:grid; grid-template-columns:1fr; gap:0}
+  dl.ficha > div{display:grid; grid-template-columns:7.5em 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--linha)}
+  dl.ficha > div:last-child{border-bottom:1px solid var(--linha)}
+  dl.ficha dt{font-weight:700}
+  dl.ficha dd{margin:0}
+
+  /* horário */
+  table{border-collapse:collapse; width:100%}
+  .horario td{padding:9px 0; border-top:1px solid var(--linha); vertical-align:baseline}
+  .horario tr:last-child td{border-bottom:1px solid var(--linha)}
+  .horario td:first-child{font-weight:700; width:7.5em}
+  .horario td.mono{font-size:15px}
+  .horario td.hoje{font-size:13px; color:var(--cinza); text-align:right; white-space:nowrap}
+  .horario tr.e-hoje td:nth-child(2) span{background:linear-gradient(transparent 10%, var(--marca) 10%, var(--marca) 90%, transparent 90%)}
+  .fechado{color:var(--cinza)}
+
+  /* cardápio */
+  .grupo{margin-top:30px}
+  .grupo:first-of-type{margin-top:0}
+  .grupo h3{font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; margin:0 0 4px; display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--tinta)}
+  .grupo h3 small{font-size:13px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--cinza)}
+  ul.itens{list-style:none; margin:0; padding:0}
+  ul.itens li{display:grid; grid-template-columns:1fr auto; column-gap:16px; padding:10px 0; border-bottom:1px solid var(--linha); align-items:baseline}
+  ul.itens .n{font-weight:500}
+  ul.itens .g{color:var(--cinza); font-family:var(--mono); font-size:13px; white-space:nowrap; margin-left:.4em}
+  ul.itens .d{grid-column:1; color:var(--cinza); font-size:15px; line-height:1.4; margin-top:2px}
+  ul.itens .preco{grid-column:2; grid-row:1; text-align:right; font-size:15px; white-space:nowrap; min-width:6.5ch}
+  ul.itens .preco.c{font-family:var(--sans); font-size:14px; color:var(--cinza)}
+  .rs{color:var(--cinza); font-size:12px; margin-right:.25em}
+  .adicionais{margin:14px 0 0; font-size:15px}
+  .adicionais b{font-weight:700}
+
+  .so-desktop-vazio{display:none !important}
+  /* música */
+  .agenda li{grid-template-columns:auto 1fr !important}
+  .agenda .quando{font-family:var(--mono); font-size:14px; min-width:12ch}
+
+  /* rodapé seco */
+  .rodape{padding:34px 0 40px; display:grid; grid-template-columns:1fr; gap:22px; font-size:15px}
+  .rodape h4{font-size:15px; font-weight:700; margin:0 0 2px}
+  .rodape p{margin:0}
+  .rodape .seco{font-weight:700}
+  .rodape .fim{color:var(--cinza); font-size:13px; padding-top:18px; border-top:1px solid var(--linha); grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 20px}
+
+  /* desktop */
+  @media (min-width:760px){
+    body{font-size:18px}
+    .pagina{padding:28px 40px 0}
+    .topo img{width:64px; height:64px}
+    .abertura{padding:64px 0 52px}
+    .indice ol{columns:2; column-gap:40px; max-width:620px}
+    .secao{display:grid; grid-template-columns:240px minmax(0,1fr); gap:0 40px; padding:48px 0 54px}
+    .secao > header{margin:0; position:sticky; top:24px; align-self:start}
+    .secao h2{font-size:30px}
+    .cardapio-colunas{display:grid; grid-template-columns:1fr 1fr; gap:0 40px}
+    .cardapio-colunas .grupo{margin-top:0}
+    .so-desktop-vazio{display:flex !important; visibility:hidden}
+    .cardapio-colunas .grupo:nth-child(n+3){margin-top:44px}
+    .grupo.largo{grid-column:1/-1; margin-top:44px !important}
+    .rodape{grid-template-columns:240px repeat(3, minmax(0,1fr)); gap:24px 40px; padding:44px 0 48px}
+    .rodape .marca{grid-row:span 1}
+  }
+  @media (min-width:1100px){
+    .secao .corpo{max-width:none}
+    .secao .corpo.estreito{max-width:640px}
+  }
+  @media (prefers-reduced-motion:reduce){ a{transition:none} }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="topo">
+    <img src="data:image/jpeg;base64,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" alt="Logo Big Bar e Prosa" width="64" height="64">
+    <div class="nome">Big Bar e Prosa — Conveniência<span>Deodápolis-MS</span></div>
+    <a class="ig" href="https://instagram.com/bigbareprosa">@bigbareprosa</a>
+  </header>
+
+  <section class="abertura">
+    <h1>Bar e conveniência em Deodápolis. Chopp, <mark>cerveja gelada</mark>, porção, espeto e música ao vivo.</h1>
+    <p>Fica na antiga Adegas Beers, ao lado do Pet Shop Kaminara. Abre de terça a domingo, a partir das 17h. Não fazemos delivery: o negócio é sentar e prosear.</p>
+    <div class="acoes">
+      <!-- TROCAR: colocar o número com DDI+DDD, só dígitos. Ex.: https://wa.me/5567999999999 -->
+      <a href="https://wa.me/">Chamar no WhatsApp [WhatsApp]</a>
+      <a href="#cardapio">Ver o cardápio</a>
+    </div>
+  </section>
+
+  <nav class="indice" aria-label="Índice">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#onde-fica"><span class="num">01</span><span class="t">Onde fica</span></a></li>
+      <li><a href="#horario"><span class="num">02</span><span class="t">Horário</span></a></li>
+      <li><a href="#cardapio"><span class="num">03</span><span class="t">Cardápio</span></a></li>
+      <li><a href="#musica"><span class="num">04</span><span class="t">Música ao vivo</span></a></li>
+      <li><a href="#contato"><span class="num">05</span><span class="t">Contato</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 01 -->
+  <section class="secao" id="onde-fica">
+    <header><span class="num">01</span><h2>Onde fica</h2></header>
+    <div class="corpo estreito">
+      <dl class="ficha">
+        <div><dt>Endereço</dt><dd>[rua e número], Deodápolis-MS</dd></div>
+        <div><dt>Referência</dt><dd>Na antiga Adegas Beers, ao lado do Pet Shop Kaminara.</dd></div>
+        <div><dt>Mapa</dt><dd><!-- TROCAR: colar o link do Google Maps com o endereço certo --><a href="https://www.google.com/maps/search/?api=1&query=Big+Bar+e+Prosa+Deod%C3%A1polis+MS">Abrir no Google Maps</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="secao" id="horario">
+    <header><span class="num">02</span><h2>Horário</h2></header>
+    <div class="corpo estreito">
+      <table class="horario" aria-label="Horário de funcionamento">
+        <tbody>
+          <tr data-dias="2"><td>Terça</td><td class="mono"><span>17h – 0h</span></td><td class="hoje"></td></tr>
+          <tr data-dias="3"><td>Quarta</td><td class="mono"><span>17h – 0h</span></td><td class="hoje"></td></tr>
+          <tr data-dias="4"><td>Quinta</td><td class="mono"><span>17h – 0h</span></td><td class="hoje"></td></tr>
+          <tr data-dias="5"><td>Sexta</td><td class="mono"><span>17h – 2h</span></td><td class="hoje"></td></tr>
+          <tr data-dias="6"><td>Sábado</td><td class="mono"><span>17h – 2h</span></td><td class="hoje"></td></tr>
+          <tr data-dias="0"><td>Domingo</td><td class="mono"><span>17h – 0h</span></td><td class="hoje"></td></tr>
+          <tr data-dias="1"><td>Segunda</td><td class="fechado"><span>Fechado</span></td><td class="hoje"></td></tr>
+        </tbody>
+      </table>
+      <p class="nota" style="margin-top:12px">Ter a qui 17h à meia-noite · Sex e sáb 17h às 2h · Dom 17h à meia-noite · Seg fechado.</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="secao" id="cardapio">
+    <header><span class="num">03</span><h2>Cardápio</h2></header>
+    <div class="corpo">
+      <div class="cardapio-colunas">
+
+        <div class="grupo">
+          <h3>Porções <small>peso aproximado</small></h3>
+          <ul class="itens">
+            <li><span><span class="n">Anéis de cebola empanados</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>35,00</span></li>
+            <li><span><span class="n">Batata frita</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>35,00</span></li>
+            <li><span><span class="n">Batata rica</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>50,00</span><span class="d">Bacon, mussarela e cheddar</span></li>
+            <li><span><span class="n">Calabresa acebolada</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>40,00</span></li>
+            <li><span><span class="n">Polenta frita</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>30,00</span></li>
+            <li><span><span class="n">Mandioca frita</span><span class="g">350 g</span></span><span class="preco"><span class="rs">R$</span>25,00</span></li>
+            <li><span><span class="n">Mandioca frita cremosa empanada</span><span class="g">350 g</span></span><span class="preco"><span class="rs">R$</span>30,00</span></li>
+            <li><span><span class="n">Lambari frito</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>36,00</span></li>
+            <li><span><span class="n">Bolinho de bacalhau</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>60,00</span></li>
+          </ul>
+        </div>
+
+        <div class="grupo">
+          <h3 class="so-desktop-vazio" aria-hidden="true">Porções</h3>
+          <ul class="itens">
+            <li><span><span class="n">Coxinha de costela</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>45,00</span></li>
+            <li><span><span class="n">Kibe recheado</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>45,00</span></li>
+            <li><span><span class="n">Costelinha de pacu sem espinho</span><span class="g">450 g</span></span><span class="preco"><span class="rs">R$</span>50,00</span></li>
+            <li><span><span class="n">Filé de tilápia</span><span class="g">450 g</span></span><span class="preco"><span class="rs">R$</span>50,00</span></li>
+            <li><span><span class="n">Filé de carne com acompanhamento</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>70,00</span><span class="d">Escolha entre mandioca frita ou batata frita</span></li>
+            <li><span><span class="n">Frango a passarinho</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>35,00</span></li>
+            <li><span><span class="n">Frango crocante empanado na farinha panko</span><span class="g">400 g</span></span><span class="preco"><span class="rs">R$</span>45,00</span></li>
+            <li><span><span class="n">Panceta de rolo</span><span class="g">400 a 450 g</span></span><span class="preco"><span class="rs">R$</span>55,00</span></li>
+            <li><span><span class="n">Tábua de frios</span></span><span class="preco"><span class="rs">R$</span>65,00</span><span class="d">Salame, azeitona, queijo prato, mussarela, mortadela, ovo de codorna e pimenta-biquinho</span></li>
+          </ul>
+        </div>
+
+        <div class="grupo">
+          <h3>Espetos <small>sabores, preço avulso</small></h3>
+          <ul class="itens">
+            <li><span class="n">Carne</span><span class="preco"><span class="rs">R$</span>10,00</span></li>
+            <li><span class="n">Kafta</span><span class="preco"><span class="rs">R$</span>10,00</span></li>
+            <li><span class="n">Frango</span><span class="preco"><span class="rs">R$</span>10,00</span><span class="d">Coxa sobre coxa desossada</span></li>
+            <li><span class="n">Medalhão de frango</span><span class="preco"><span class="rs">R$</span>12,00</span><span class="d">Frango e bacon</span></li>
+            <li><span class="n">Linguiça</span><span class="preco"><span class="rs">R$</span>10,00</span><span class="d">Pimenta biquinho ou queijo</span></li>
+          </ul>
+        </div>
+
+        <div class="grupo">
+          <h3>Espetos <small>como pedir</small></h3>
+          <ul class="itens">
+            <li><span class="n">Avulso</span><span class="preco"><span class="rs">R$</span>10,00</span><span class="d">Somente o espeto (exceto medalhão)</span></li>
+            <li><span class="n">Espeto simples</span><span class="preco"><span class="rs">R$</span>15,00</span><span class="d">Acompanha mandioca e molho de alho</span></li>
+            <li><span class="n">Espeto completo</span><span class="preco"><span class="rs">R$</span>25,00</span><span class="d">Arroz, mandioca, vinagrete, farofa e molho</span></li>
+          </ul>
+          <p class="adicionais"><b>Adicionais</b> — arroz, farofa, vinagrete ou salada, <span class="mono" style="white-space:nowrap">R$ 6,00</span> cada.</p>
+        </div>
+
+        <div class="grupo largo">
+          <h3>Bebidas <small>não temos drinks nem caipirinha</small></h3>
+          <div class="cardapio-colunas">
+            <ul class="itens">
+              <li><span class="n">Chopp caneca <span class="g">330 ml</span></span><span class="preco c">consulte</span></li>
+              <li><span class="n">Long neck <span class="g">diversas marcas</span></span><span class="preco"><span class="rs">R$</span>10,00</span></li>
+              <li><span class="n">Corona long neck</span><span class="preco"><span class="rs">R$</span>12,00</span></li>
+              <li><span class="n">Cerveja lata</span><span class="preco"><span class="rs">R$</span>5,00</span></li>
+              <li><span class="n">Dose de whisky</span><span class="preco c">consulte</span></li>
+            </ul>
+            <ul class="itens">
+              <li><span class="n">Cerveja 600 ml</span><span class="preco"><span class="rs">R$</span>10,00</span><span class="d">Skol, Brahma, Antarctica ou Conti</span></li>
+              <li><span class="n">Spaten ou Original <span class="g">600 ml</span></span><span class="preco"><span class="rs">R$</span>13,00</span></li>
+              <li><span class="n">Heineken <span class="g">600 ml</span></span><span class="preco"><span class="rs">R$</span>15,00</span></li>
+              <li><span class="n">Sem álcool</span><span class="preco c">consulte</span><span class="d">Refrigerante, água, suco, energético</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+      <p class="nota" style="margin-top:18px">Preços podem mudar sem aviso. Na dúvida, pergunte no balcão.</p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="secao" id="musica">
+    <header><span class="num">04</span><h2>Música ao vivo</h2></header>
+    <div class="corpo estreito">
+      <p>Sertanejo, pagode e voz e violão. A programação sai no Instagram <a href="https://instagram.com/bigbareprosa">@bigbareprosa</a>.</p>
+      <!-- TROCAR: preencher com as datas reais ou apagar as linhas -->
+      <ul class="itens agenda">
+        <li><span class="quando">[SEX 00/00 · 20h30]</span><span>[Nome do artista]</span></li>
+        <li><span class="quando">[SÁB 00/00 · 20h30]</span><span>[Nome do artista]</span></li>
+        <li><span class="quando">[DOM 00/00 · 19h]</span><span>[Nome do artista]</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="secao" id="contato">
+    <header><span class="num">05</span><h2>Contato</h2></header>
+    <div class="corpo estreito">
+      <dl class="ficha">
+        <!-- TROCAR: https://wa.me/55 + DDD + número, só dígitos -->
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/">[WhatsApp]</a> — reservas e informações</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/bigbareprosa">@bigbareprosa</a></dd></div>
+        <div><dt>Delivery</dt><dd>Não fazemos. Só no balcão e na mesa.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <div class="marca">
+      <h4>Big Bar e Prosa</h4>
+      <p>Conveniência<br>Bebidas, amigos e boas histórias.</p>
+    </div>
+    <div>
+      <h4>Endereço</h4>
+      <p>[rua e número]<br>Antiga Adegas Beers, ao lado do Pet Shop Kaminara<br>Deodápolis-MS</p>
+    </div>
+    <div>
+      <h4>Horário</h4>
+      <p><b>Ter a qui</b> 17h à meia-noite<br><b>Sex e sáb</b> 17h às 2h<br><b>Dom</b> 17h à meia-noite<br><b>Seg</b> fechado</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <p><a href="https://wa.me/">[WhatsApp]</a><br><a href="https://instagram.com/bigbareprosa">@bigbareprosa</a></p>
+      <p class="seco" style="margin-top:8px">Sem delivery.</p>
+    </div>
+    <div class="fim"><span>Vem pra Big!</span><span>Venda de bebida alcoólica proibida para menores de 18 anos.</span></div>
+  </footer>
+
+</div>
+<script>
+  // Marca o dia de hoje na tabela de horário (fuso de MS). Sem JS, a tabela continua completa.
+  (function(){
+    try{
+      var d = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Campo_Grande'}));
+      var dia = d.getDay(), h = d.getHours();
+      if (h < 2) dia = (dia + 6) % 7; // madrugada ainda conta como a noite anterior
+      var tr = document.querySelector('.horario tr[data-dias="'+dia+'"]');
+      if (!tr) return;
+      tr.classList.add('e-hoje');
+      tr.querySelector('.hoje').textContent = 'hoje';
+    }catch(e){}
+  })();
+</script>
+<a href="index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#0B0B0B;color:#F5A51B;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border:2px solid #F5A51B;text-decoration:none;border-radius:4px">← Ver as outras opções</a>
+</body>
+</html>

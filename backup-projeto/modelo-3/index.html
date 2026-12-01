@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Bar e Prosa · Cardápio digital</title>
+<meta name="description" content="Cardápio digital do Big Bar e Prosa, Deodápolis-MS. Porções, espetos, chopp e cerveja gelada. ">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kaushan+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== IDENTIDADE VISUAL — trocar aqui ===== */
+:root{
+  --preto:#0B0B0B;
+  --card:#161512;
+  --card-2:#1E1C18;
+  --linha:#2A2722;
+  --ambar:#F5A51B;
+  --ambar-escuro:#C9820A;
+  --creme:#F1E8CF;
+  --texto-suave:#A9A291;
+  --whats:#25D366;
+  --f-titulo:"Bebas Neue", Impact, sans-serif;
+  --f-script:"Kaushan Script", cursive;
+  --f-texto:"Montserrat", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{background:var(--preto);color:var(--creme);font-family:var(--f-texto);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* Topo */
+.hero{text-align:center;padding:20px 16px 8px;background:radial-gradient(ellipse at 50% 0%, rgba(245,165,27,.16), transparent 65%)}
+.hero img{width:190px;height:190px;margin:0 auto;border-radius:50%;object-fit:cover}
+.hero .frase{font-family:var(--f-script);color:var(--ambar);font-size:22px;margin-top:4px;transform:rotate(-2deg)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 14px;border:1px solid var(--linha);border-radius:999px;font-size:12.5px;color:var(--texto-suave)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ambar);box-shadow:0 0 0 4px rgba(245,165,27,.18)}
+.infos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.infos a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--linha);color:var(--creme);text-decoration:none;font-size:13px;font-weight:600}
+.infos a svg{width:16px;height:16px;fill:var(--ambar)}
+
+/* Barra fixa: busca + abas */
+.barra{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);padding-top:10px}
+.busca{position:relative}
+.busca input{width:100%;padding:11px 14px 11px 40px;border-radius:12px;border:1px solid var(--linha);background:var(--card);color:var(--creme);font:inherit;font-size:14px;outline:none}
+.busca input:focus{border-color:var(--ambar)}
+.busca input::placeholder{color:var(--texto-suave)}
+.busca svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;fill:var(--texto-suave)}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:0 0 auto;text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid var(--linha);background:var(--card);font-family:var(--f-titulo);font-size:19px;letter-spacing:.06em;color:var(--creme);line-height:1}
+.aba.ativa{background:var(--ambar);color:var(--preto);border-color:var(--ambar)}
+
+/* Seções */
+section{padding-top:26px}
+.sec-titulo{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.sec-titulo h2{font-family:var(--f-titulo);font-weight:400;font-size:38px;letter-spacing:.03em;line-height:1;color:var(--creme)}
+.sec-titulo span{font-family:var(--f-script);color:var(--ambar);font-size:18px}
+.sec-sub{color:var(--texto-suave);font-size:13px;margin-bottom:14px}
+.lista{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--linha);border-radius:14px}
+.item .info{flex:1;min-width:0}
+.item h3{font-size:15px;font-weight:700;line-height:1.25;color:var(--creme)}
+.item .peso{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--ambar);background:rgba(245,165,27,.1);padding:2px 8px;border-radius:6px}
+.item p{font-size:12.5px;color:var(--texto-suave);margin-top:4px}
+.item select{margin-top:8px;width:100%;max-width:260px;padding:7px 10px;border-radius:8px;background:var(--card-2);color:var(--creme);border:1px solid var(--linha);font:inherit;font-size:13px}
+.item .lado{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.preco{font-family:var(--f-titulo);font-size:24px;line-height:1;color:var(--ambar);white-space:nowrap}
+.preco small{font-size:15px;margin-right:2px}
+.preco.consulte{font-family:var(--f-texto);font-size:12px;font-weight:600;color:var(--texto-suave)}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grade .item{flex-direction:column;align-items:stretch;text-align:left}
+.grade .item .lado{flex-direction:row;justify-content:space-between;align-items:center}
+.vazio{display:none;text-align:center;color:var(--texto-suave);padding:40px 0}
+
+.faixa{margin:34px 0 0;padding:22px 18px;border-radius:16px;background:linear-gradient(135deg, var(--ambar), var(--ambar-escuro));color:var(--preto);text-align:center}
+.faixa strong{display:block;font-family:var(--f-titulo);font-size:32px;line-height:1;letter-spacing:.02em}
+.faixa em{font-family:var(--f-script);font-style:normal;font-size:20px}
+
+footer{text-align:center;color:var(--texto-suave);font-size:12.5px;padding:34px 16px 10px}
+footer .script{font-family:var(--f-script);color:var(--ambar);font-size:20px;margin-bottom:6px}
+footer a{color:var(--creme)}
+
+@media (min-width:720px){
+  .hero img{width:220px;height:220px}
+  .lista{grid-template-columns:1fr 1fr}
+  .grade{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="logo.jpg" alt="Big Bar e Prosa — Conveniência. Bebidas, amigos e boas histórias.">
+  <div class="frase">Vem pra Big!</div>
+  <div class="status"><i></i> Deodápolis - MS · [horário de funcionamento]</div>
+  <div class="infos">
+    <a href="https://www.instagram.com/bigbareprosa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zM19.8 18a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.2 18c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.1 4.3c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg>@bigbareprosa</a>
+    <a href="#" id="linkWhats" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.4z"/></svg>WhatsApp</a>
+    <a href="#" id="linkMapa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Como chegar</a>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="wrap">
+    <label class="busca"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg><input id="busca" type="search" placeholder="Buscar no cardápio (ex: batata, chopp)" aria-label="Buscar no cardápio"></label>
+    <nav class="abas" id="abas" aria-label="Categorias"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="cardapio"></div>
+  <p class="vazio" id="vazio">Nada encontrado. Tenta outra palavra 😉</p>
+
+  <div class="faixa">
+    <em>Porções deliciosas,</em>
+    <strong>cerveja gelada e aquele chopp trincando!</strong>
+  </div>
+</main>
+
+<footer>
+  <div class="script">Bebidas, amigos e boas histórias.</div>
+  Big Bar e Prosa · Conveniência · Deodápolis - MS<br>
+  [Endereço completo] · <a href="https://www.instagram.com/bigbareprosa" target="_blank" rel="noopener">@bigbareprosa</a><br>
+  <small>Preços sujeitos a alteração sem aviso prévio. Beba com moderação. Venda proibida para menores de 18 anos.</small>
+</footer>
+
+
+
+<script>
+/* ===== DADOS DO BAR — trocar aqui ===== */
+const WHATSAPP = "5567900000000"; // [WhatsApp do bar com DDI+DDD, só números — botão de contato do topo]
+const MAPA = "https://www.google.com/maps/search/?api=1&query=Big+Bar+e+Prosa+Deod%C3%A1polis+MS";
+
+/* ===== CARDÁPIO (preços do cardápio impresso) ===== */
+const CARDAPIO = [
+  {id:"porcoes", nome:"Porções", script:"pra dividir", sub:"Porções generosas pra mesa toda.", itens:[
+    {n:"Anéis de cebola empanados", g:"400 g", p:35},
+    {n:"Batata frita", g:"400 g", p:35},
+    {n:"Batata rica", g:"400 g", d:"Bacon, mussarela e cheddar", p:50},
+    {n:"Calabresa acebolada", g:"400 g", p:40},
+    {n:"Polenta frita", g:"400 g", p:30},
+    {n:"Mandioca frita", g:"350 g", p:25},
+    {n:"Mandioca frita cremosa empanada", g:"350 g", p:30},
+    {n:"Lambari frito", g:"400 g", p:36},
+    {n:"Bolinho de bacalhau", g:"400 g", p:60},
+    {n:"Coxinha de costela", g:"400 g", p:45},
+    {n:"Kibe recheado", g:"400 g", p:45},
+    {n:"Costelinha de pacu sem espinho", g:"450 g", p:50},
+    {n:"Filé de tilápia", g:"450 g", p:50},
+    {n:"Filé de carne com acompanhamento", g:"400 g", d:"Escolha entre mandioca frita ou batata frita", p:70},
+    {n:"Frango a passarinho", g:"400 g", p:35},
+    {n:"Frango crocante empanado na farinha panko", g:"400 g", p:45},
+    {n:"Panceta de rolo", g:"400 a 450 g", p:55},
+    {n:"Tábua de frios", d:"Salame, azeitona, queijo prato, mussarela, mortadela, ovo de codorna e pimenta-biquinho", p:65},
+  ]},
+  {id:"espetos", nome:"Espetos", script:"na brasa", sub:"Preço do espeto avulso. Combos com acompanhamento logo abaixo.", grade:true, itens:[
+    {n:"Espeto de carne", p:10},
+    {n:"Espeto de kafta", p:10},
+    {n:"Espeto de frango", d:"Coxa sobre coxa desossada", p:10},
+    {n:"Medalhão de frango", d:"Frango e bacon", p:12},
+    {n:"Espeto de linguiça", d:"Pimenta biquinho ou queijo", p:10},
+  ]},
+  {id:"combos", nome:"Combos de espeto", script:"completo", sub:"Com o sabor que você preferir (medalhão só no avulso).", itens:[
+    {n:"Espeto simples", d:"Acompanha mandioca e molho de alho", p:15},
+    {n:"Espeto completo", d:"Arroz, mandioca, vinagrete, farofa e molho", p:25},
+  ]},
+  {id:"adicionais", nome:"Adicionais", script:"pra turbinar", sub:"Acompanhamentos extras.", grade:true, itens:[
+    {n:"Arroz", p:6},{n:"Farofa", p:6},{n:"Vinagrete", p:6},{n:"Salada", p:6},
+  ]},
+  {id:"bebidas", nome:"Bebidas", script:"trincando", sub:"Preços no balcão. [Dono: preencher valores]", itens:[
+    {n:"Chopp", d:"Copo / caneca", p:null},
+    {n:"Cerveja long neck", d:"Pergunte as marcas geladas do dia", p:null},
+    {n:"Cerveja litrão", d:"600 ml / 1 L", p:null},
+    {n:"Caipirinha", d:"Limão, morango ou maracujá", p:null},
+    {n:"Drinks da casa", d:"Pergunte ao garçom", p:null},
+    {n:"Refrigerante", d:"Lata / 2 L", p:null},
+    {n:"Água / água com gás", p:null},
+    {n:"Energético", p:null},
+  ]},
+];
+
+/* ===== Lógica ===== */
+const $ = s => document.querySelector(s);
+let idx = 0;
+CARDAPIO.forEach(c => c.itens.forEach(i => i.id = "i" + (idx++)));
+
+function render(){
+  $("#abas").innerHTML = CARDAPIO.map((c,k) => `<a class="aba${k?"":" ativa"}" href="#${c.id}" data-id="${c.id}">${c.nome}</a>`).join("");
+  $("#cardapio").innerHTML = CARDAPIO.map(c => `
+    <section id="${c.id}">
+      <div class="sec-titulo"><h2>${c.nome}</h2><span>${c.script}</span></div>
+      <p class="sec-sub">${c.sub}</p>
+      <div class="${c.grade ? "grade" : "lista"}">
+        ${c.itens.map(i => `
+        <article class="item" data-busca="${(i.n+" "+(i.d||"")+" "+c.nome).toLowerCase()}">
+          <div class="info">
+            <h3>${i.n}</h3>
+            ${i.g ? `<span class="peso">${i.g}</span>` : ""}
+            ${i.d ? `<p>${i.d}</p>` : ""}
+          </div>
+          <div class="lado">
+            ${i.p != null ? `<div class="preco"><small>R$</small>${i.p.toFixed(2).replace(".",",")}</div>` : `<div class="preco consulte">Consulte</div>`}
+          </div>
+        </article>`).join("")}
+      </div>
+    </section>`).join("");
+}
+
+/* Busca */
+$("#busca").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  let algum = false;
+  document.querySelectorAll("section").forEach(sec => {
+    let vis = 0;
+    sec.querySelectorAll(".item").forEach(a => { const ok = !q || a.dataset.busca.includes(q); a.style.display = ok ? "" : "none"; if (ok) vis++; });
+    sec.style.display = vis ? "" : "none"; if (vis) algum = true;
+  });
+  $("#vazio").style.display = algum ? "none" : "block";
+});
+
+/* Aba ativa conforme a rolagem */
+function observar(){
+  const abas = [...document.querySelectorAll(".aba")];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    abas.forEach(a => { const on = a.dataset.id === e.target.id; a.classList.toggle("ativa", on); if (on) a.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"}); });
+  }), {rootMargin:"-140px 0px -60% 0px"});
+  document.querySelectorAll("section").forEach(s => io.observe(s));
+}
+
+$("#linkWhats").href = `https://wa.me/${WHATSAPP}`;
+$("#linkMapa").href = MAPA;
+render(); observar();
+</script>
+</body>
+</html>

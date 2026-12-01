@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orçamento · Mensalidade do site · Big Bar e Prosa</title>
+<style>
+/*FONTS*/
+:root{
+  --preto:#0B0B0B; --parede:#14110E; --ambar:#F5A51B; --ambar-gasto:#E29B2C; --ambar-tinta:#8E5508;
+  --creme:#F1E8CF; --papel:#EADFC1; --tinta:#1B1713;
+  --f-letreiro:"Alfa Slab One","Rockwell Extra Bold",serif;
+  --f-pincel:"Yellowtail",cursive;
+  --f-placa:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-texto:"Barlow Semi Condensed","Arial Narrow",sans-serif;
+  /*TEX*/
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#2a241e var(--grao-claro);background-size:240px;color:var(--tinta);font:400 15px/1.45 var(--f-texto)}
+.ajuda{max-width:210mm;margin:22px auto 0;color:var(--creme);font:600 14px/1.4 var(--f-placa);letter-spacing:.06em;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ajuda b{color:var(--ambar)}
+.ajuda button{appearance:none;background:var(--ambar);color:var(--preto);border:0;font:800 14px/1 var(--f-placa);text-transform:uppercase;letter-spacing:.14em;padding:11px 16px;cursor:pointer;box-shadow:4px 4px 0 #000}
+.folha{position:relative;width:210mm;min-height:297mm;margin:22px auto;background:var(--papel);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.folha::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grao-escuro);background-size:240px;opacity:.5;mix-blend-mode:multiply}
+.folha.escura{background:var(--parede) var(--grao-claro);background-size:240px;color:var(--creme)}
+.folha.escura::after{display:none}
+.miolo{padding:10mm 14mm 10mm}
+
+/* faixa preta */
+.topo{background:var(--preto);color:var(--creme);display:flex;justify-content:space-between;align-items:center;padding:4mm 14mm;font:600 12px/1 var(--f-placa);text-transform:uppercase;letter-spacing:.16em}
+.topo .marca{font:400 15px/1 var(--f-letreiro);letter-spacing:.04em}
+.topo .marca em{font:400 19px/1 var(--f-pincel);text-transform:none;letter-spacing:0;color:var(--ambar);margin-left:.15em;font-style:normal}
+.topo .pag{color:var(--ambar-gasto)}
+
+/* placa */
+.placa{position:relative;background:var(--parede) var(--grao-claro);background-size:240px;color:var(--creme);padding:10mm 11mm 8mm;box-shadow:6px 7px 0 rgba(27,23,19,.2)}
+.placa::before{content:"";position:absolute;inset:9px;border:2px solid rgba(241,232,207,.75)}
+.placa::after{content:"";position:absolute;inset:15px;border:1px solid rgba(226,155,44,.7)}
+.parafuso{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9b9387,#4a453e 70%)}
+.parafuso.a{top:3px;left:3px}.parafuso.b{top:3px;right:3px}.parafuso.c{bottom:3px;left:3px}.parafuso.d{bottom:3px;right:3px}
+.placa-topo{display:flex;align-items:center;gap:12px;margin:0 0 4mm;font:700 12px/1 var(--f-placa);text-transform:uppercase;letter-spacing:.32em;color:var(--ambar-gasto)}
+.placa-topo .linha{flex:1;height:2px;background:currentColor;opacity:.6}
+.placa h1{margin:0;font-weight:400;line-height:1}
+.placa h1 .big{display:block;font:400 66px/.9 var(--f-letreiro);text-transform:uppercase;color:var(--creme);text-shadow:.045em .05em 0 var(--ambar-gasto);-webkit-mask-image:var(--gasto);mask-image:var(--gasto);-webkit-mask-size:360px;mask-size:360px}
+.placa h1 .prosa{display:block;font:400 50px/1 var(--f-pincel);color:var(--ambar);margin:-6px 0 0 34%;transform:rotate(-5deg);transform-origin:left center;text-shadow:.03em .035em 0 #000}
+.placa-pe{display:flex;justify-content:space-between;gap:10px;margin-top:6mm;padding-top:3mm;border-top:2px solid rgba(241,232,207,.5);font:600 13px/1.2 var(--f-placa);text-transform:uppercase;letter-spacing:.2em}
+.placa-pe .cid{color:var(--ambar-gasto)}
+
+/* ficha */
+.ficha{position:relative;margin-top:6mm;background:var(--creme);border:3px solid var(--tinta);box-shadow:inset 0 0 0 5px var(--creme),inset 0 0 0 7px var(--tinta);padding:12px}
+.ficha h2{margin:0;background:var(--tinta);color:var(--creme);font:400 21px/1 var(--f-letreiro);text-transform:uppercase;letter-spacing:.03em;padding:9px 12px 8px}
+.ficha h2 span{color:var(--ambar-gasto)}
+.ficha dl{margin:0;padding:2px 10px 4px}
+.ficha .l{display:grid;grid-template-columns:31mm 1fr;gap:10px;padding:5px 0;border-bottom:2px dotted rgba(27,23,19,.4)}
+.ficha .l:last-child{border-bottom:0}
+.ficha dt{font:700 11.5px/1.7 var(--f-placa);text-transform:uppercase;letter-spacing:.18em;color:var(--ambar-tinta)}
+.ficha dd{margin:0;font:700 16px/1.2 var(--f-placa);text-transform:uppercase;letter-spacing:.02em}
+.ficha dd small{display:block;font:500 13px/1.35 var(--f-texto);text-transform:none;letter-spacing:0;color:#4a4036;margin-top:2px}
+[contenteditable]{outline:none;border-bottom:2px dashed rgba(142,85,8,.5)}
+[contenteditable]:focus{background:rgba(245,165,27,.18)}
+
+/* partes */
+.rot{display:block;font:400 30px/1 var(--f-pincel);color:var(--ambar-tinta);margin:5mm 0 2mm;transform:rotate(-1.5deg);transform-origin:left}
+.partes{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin:0;padding:0;list-style:none}
+.partes li{padding:8px 0 9px;border-bottom:1px solid rgba(27,23,19,.22)}
+.partes b{display:block;font:800 16px/1.1 var(--f-placa);text-transform:uppercase;letter-spacing:.05em}
+.partes b i{font-style:normal;color:var(--ambar-tinta);margin-right:6px}
+.partes span{font-size:13.5px;color:#3d342b}
+
+/* campo do serviço */
+.servico{margin-top:5mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;border:3px solid var(--tinta);padding:5mm 6mm;background:rgba(245,165,27,.16);position:relative}
+.servico h3{margin:0;font:400 22px/1.05 var(--f-letreiro);text-transform:uppercase}
+.servico p{margin:3px 0 0;font-size:13px;color:#3d342b;max-width:62ch}
+.campo{display:flex;align-items:baseline;gap:6px;background:var(--creme);border:2px solid var(--tinta);padding:6px 10px;font:800 26px/1 var(--f-placa)}
+.campo small{font-size:15px;color:var(--ambar-tinta)}
+.campo input{width:120px;border:0;background:transparent;font:800 30px/1 var(--f-placa);color:var(--tinta);text-align:right;padding:0;border-bottom:2px dashed var(--ambar-tinta)}
+.campo input:focus{outline:none;background:rgba(245,165,27,.2)}
+.campo .mes{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4a4036}
+
+/* carimbo */
+.carimbo{display:inline-block;color:var(--ambar-tinta);font:800 13px/1.15 var(--f-placa);text-transform:uppercase;letter-spacing:.16em;text-align:center;padding:.55em .9em .5em;border:3px solid currentColor;box-shadow:inset 0 0 0 3px var(--papel),inset 0 0 0 5px currentColor;transform:rotate(-7deg);-webkit-mask-image:var(--gasto);mask-image:var(--gasto);-webkit-mask-size:220px;mask-size:220px;background:var(--papel)}
+.carimbo small{display:block;font-size:.72em;letter-spacing:.24em;font-weight:600}
+
+/* ===== página escura: pacotes ===== */
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;border-bottom:3px solid var(--creme);padding-bottom:4mm;margin-bottom:3mm}
+.cab h2{margin:0;font:400 46px/.86 var(--f-letreiro);text-transform:uppercase;text-shadow:.04em .045em 0 var(--ambar-gasto);-webkit-mask-image:var(--gasto);mask-image:var(--gasto);-webkit-mask-size:360px;mask-size:360px}
+.cab p{margin:0;max-width:40ch;font-size:13px;line-height:1.35;color:rgba(241,232,207,.8)}
+.faixa{display:inline-block;margin:0;background:var(--ambar-gasto);color:var(--preto);font:400 16px/1 var(--f-letreiro);text-transform:uppercase;letter-spacing:.02em;padding:.32em .7em .27em .55em;clip-path:polygon(0 8%,3% 0,40% 5%,72% 0,100% 6%,98% 50%,100% 94%,64% 100%,30% 95%,2% 100%,0 60%)}
+.pac{position:relative;display:grid;grid-template-columns:1fr 46mm;gap:6mm;padding:2.2mm 0 2.4mm;border-bottom:1px solid rgba(241,232,207,.2)}
+.pac:last-of-type{border-bottom:0}
+.pac .num{font:400 22px/1 var(--f-pincel);color:var(--ambar);margin-right:6px}
+.pac .comp{margin:4px 0 0;padding:0;list-style:none;font:600 12.5px/1.28 var(--f-placa);text-transform:uppercase;letter-spacing:.06em}
+.pac .comp li{display:grid;grid-template-columns:max-content 1fr auto;gap:6px;align-items:baseline}
+.pac .comp .pt{border-bottom:2px dotted rgba(241,232,207,.32);margin-bottom:.3em}
+.pac .comp .v{color:rgba(241,232,207,.92);font-variant-numeric:tabular-nums}
+.pac .obs{margin:2px 0 0;font-size:12px;line-height:1.3;color:rgba(241,232,207,.68)}
+.pac .tot{align-self:center;text-align:right;border-left:2px solid rgba(241,232,207,.25);padding-left:5mm}
+.pac .tot .t1{font:700 11px/1.3 var(--f-placa);text-transform:uppercase;letter-spacing:.18em;color:rgba(241,232,207,.66)}
+.pac .tot .t2{font:800 31px/1 var(--f-placa);color:var(--ambar);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pac .tot .t2 small{font-size:.5em;margin-right:3px;color:rgba(245,165,27,.85)}
+.pac .tot .t3{font:600 11.5px/1.3 var(--f-placa);text-transform:uppercase;letter-spacing:.12em;color:rgba(241,232,207,.6);margin-top:3px}
+.pac.ind{background:rgba(245,165,27,.08);margin:0 -4mm;padding-left:4mm;padding-right:4mm;outline:2px dashed rgba(245,165,27,.55);outline-offset:-2px}
+.pac .selo{position:absolute;left:76mm;top:1.2mm;font-size:11px;transform:rotate(4deg);color:var(--ambar);background:var(--parede);box-shadow:inset 0 0 0 3px var(--parede),inset 0 0 0 5px currentColor}
+.legenda{margin-top:2mm;padding:2mm 4mm;line-height:1.35;border:2px dashed rgba(241,232,207,.4);font-size:12.5px;color:rgba(241,232,207,.8)}
+.legenda b{color:var(--ambar)}
+
+/* ===== tabelas detalhadas ===== */
+.sec{display:flex;align-items:flex-end;gap:5mm;margin:0 0 2mm}
+.sec h2{margin:0;font:400 30px/1 var(--f-letreiro);text-transform:uppercase}
+.sec span{font:600 12px/1.3 var(--f-placa);text-transform:uppercase;letter-spacing:.16em;color:var(--ambar-tinta);padding-bottom:4px}
+.lista{list-style:none;margin:0 0 7mm;padding:0}
+.it{display:grid;grid-template-columns:max-content minmax(8mm,1fr) auto;column-gap:6px;align-items:baseline;padding:6px 0 7px;border-bottom:1px solid rgba(27,23,19,.2)}
+.it .n{font:800 15.5px/1.15 var(--f-placa);text-transform:uppercase;letter-spacing:.04em}
+.it .n em{font-style:normal;font-weight:600;font-size:12px;letter-spacing:.12em;color:var(--ambar-tinta);margin-left:5px}
+.it .pt{border-bottom:3px dotted rgba(27,23,19,.35);margin-bottom:.32em}
+.it .p{font:800 17px/1 var(--f-placa);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.it .p small{font-size:.65em;color:var(--ambar-tinta);margin-right:2px}
+.it .p .us{display:block;font:600 11px/1.3 var(--f-placa);letter-spacing:.08em;color:#6a5d4f;margin-top:2px}
+.it .g{grid-column:1/-1;margin-top:2px;font-size:12.8px;line-height:1.35;color:#3d342b}
+.it.esc .n::after{content:"escolhido";margin-left:7px;font:700 10px/1 var(--f-placa);letter-spacing:.16em;text-transform:uppercase;background:var(--ambar);color:var(--tinta);padding:3px 6px 2px;vertical-align:2px}
+.it.atual .n::after{content:"usado hoje";margin-left:7px;font:700 10px/1 var(--f-placa);letter-spacing:.16em;text-transform:uppercase;background:var(--tinta);color:var(--ambar);padding:3px 6px 2px;vertical-align:2px}
+
+.obsl{margin:0;padding:0 0 0 0;list-style:none;counter-reset:o}
+.obsl li{counter-increment:o;position:relative;padding:0 0 6px 24px;font-size:13px;line-height:1.4}
+.obsl li::before{content:counter(o);position:absolute;left:0;top:1px;width:17px;height:17px;background:var(--tinta);color:var(--ambar);font:800 11px/17px var(--f-placa);text-align:center}
+.fontes{margin-top:4mm;font-size:11px;line-height:1.4;color:#5a4e42;word-break:break-word}
+.fontes b{font:700 11px var(--f-placa);letter-spacing:.14em;text-transform:uppercase;color:var(--ambar-tinta)}
+.assin{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:10mm}
+.assin div{border-top:2px solid var(--tinta);padding-top:5px;font:700 12px/1.3 var(--f-placa);text-transform:uppercase;letter-spacing:.16em}
+.rodape{position:absolute;left:0;right:0;bottom:0;background:var(--preto);color:var(--creme);display:flex;align-items:center;gap:6mm;padding:4mm 14mm}
+.rodape img{width:17mm;height:17mm}
+.rodape .ob{font:400 25px/1 var(--f-pincel);color:var(--ambar)}
+.rodape p{margin:2px 0 0;font:600 11px/1.3 var(--f-placa);letter-spacing:.14em;text-transform:uppercase;color:rgba(241,232,207,.7)}
+
+
+.aparte{margin:3mm 0 0;font-size:13px;color:#3d342b}
+.aparte b{color:var(--ambar-tinta)}
+.it .p .h{font-size:.8em}
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:2mm 0 6mm}
+.nivel{border:2px solid var(--tinta);padding:3.5mm 4mm 3mm;background:var(--creme);position:relative}
+.nivel .t{font:700 11px/1.2 var(--f-placa);text-transform:uppercase;letter-spacing:.18em;color:var(--ambar-tinta)}
+.nivel .h{font:800 15px/1.2 var(--f-placa);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.nivel .v{font:800 34px/1 var(--f-placa);font-variant-numeric:tabular-nums;margin-top:6px;white-space:nowrap}
+.nivel .v small{font-size:.5em;color:var(--ambar-tinta);margin-right:2px}
+.nivel .d{font-size:12px;line-height:1.3;color:#3d342b;margin-top:4px}
+.nivel.sug{background:var(--tinta);color:var(--creme);border-color:var(--tinta)}
+.nivel.sug .t{color:var(--ambar)}
+.nivel.sug .v{color:var(--ambar)}
+.nivel.sug .v small{color:var(--ambar)}
+.nivel.sug .d{color:rgba(241,232,207,.75)}
+.servico.criacao{grid-template-columns:1fr auto}
+.pagto{margin-top:3mm;font:700 13.5px/1.3 var(--f-placa);text-transform:uppercase;letter-spacing:.06em}
+.pagto span[contenteditable]{text-transform:none;font:600 14px var(--f-texto);letter-spacing:0}
+.desc{margin:3mm 0 0;font:700 17px/1.2 var(--f-placa);text-transform:uppercase;letter-spacing:.04em}
+.desc s{color:#6a5d4f;text-decoration-thickness:2px}
+.desc b{font-weight:800;color:var(--ambar-tinta);font-size:1.15em}
+.selo-desc{display:inline-block;margin-left:8px;background:var(--tinta);color:var(--ambar);font:800 11px/1 var(--f-placa);letter-spacing:.14em;padding:5px 7px 4px;vertical-align:3px}
+@page{size:A4;margin:0}
+@media print{
+  body{background:none}
+  .ajuda{display:none}
+  .folha::after{display:none}
+  .folha{margin:0;box-shadow:none;page-break-after:always;break-after:page;height:297mm}
+  .folha:last-child{page-break-after:auto;break-after:auto}
+  [contenteditable]{border-bottom-color:transparent}
+  .campo input{border-bottom-color:transparent}
+  .campo input.vazio{border-bottom:2px solid var(--tinta)}
+}
+@media screen and (max-width:820px){
+  .folha{width:100%;min-height:0}
+}
+</style>
+</head>
+<body>
+
+<div class="ajuda">
+  <span>✎ Digite o <b>valor da manutenção</b> (página 1) e o <b>valor da criação</b> (página 2). Os totais se atualizam sozinhos.</span>
+  <button type="button" onclick="window.print()">Salvar em PDF / Imprimir</button>
+</div>
+
+<!-- ================= PÁGINA 1 ================= -->
+<section class="folha">
+  <div class="topo"><span class="marca">BIG BAR<em>e Prosa</em></span><span>Orçamento nº <span contenteditable="true" spellcheck="false">001/2026</span></span><span class="pag">1 / 5</span></div>
+  <div class="miolo">
+    <div class="placa">
+      <i class="parafuso a"></i><i class="parafuso b"></i><i class="parafuso c"></i><i class="parafuso d"></i>
+      <p class="placa-topo"><span>Proposta de mensalidade</span><span class="linha"></span><span>Site + painel</span></p>
+      <h1><span class="big">Orçamento</span><span class="prosa">pro site ficar no ar</span></h1>
+      <p class="placa-pe"><span class="cid">Deodápolis · MS</span><span>19 de novembro de 2026</span></p>
+    </div>
+
+    <div class="ficha">
+      <h2>Ficha do <span>orçamento</span></h2>
+      <dl>
+        <div class="l"><dt>Cliente</dt><dd>Big Bar e Prosa · Conveniência<small>Deodápolis, Mato Grosso do Sul</small></dd></div>
+        <div class="l"><dt>O que é</dt><dd>Site “Letreiro” + painel do bar<small>Página pública com cardápio, horários e shows, e o painel com mesas, caixa, financeiro e cardápio editável.</small></dd></div>
+        <div class="l"><dt>Endereço hoje</dt><dd>dennys067.github.io/big-bar/letreiro<small>Endereço provisório de teste. Com um domínio próprio pode virar, por exemplo, bigbareprosa.com.br (se estiver livre).</small></dd></div>
+        <div class="l"><dt>Responsável</dt><dd><span contenteditable="true" spellcheck="false">Adenilson</span><small>Criação, publicação e manutenção do site</small></dd></div>
+        <div class="l"><dt>Validade</dt><dd>15 dias<small>Vários serviços cobram em dólar, então o valor em reais muda com o câmbio.</small></dd></div>
+      </dl>
+    </div>
+
+    <span class="rot">O que a mensalidade paga</span>
+    <ul class="partes">
+      <li><b><i>1</i>Hospedagem</b><span>O “ponto” onde o site fica guardado e abre para quem visita.</span></li>
+      <li><b><i>2</i>Banco de dados</b><span>Onde o painel guarda mesas, comandas, caixa, financeiro e o cardápio.</span></li>
+      <li><b><i>3</i>Domínio <em style="font-style:normal;color:var(--ambar-tinta)">(opcional)</em></b><span>O endereço próprio, tipo .com.br. É pago por ano.</span></li>
+      <li><b><i>4</i>Manutenção</b><span>Atualizar preços, shows, corrigir problemas e dar suporte.</span></li>
+    </ul>
+    <p class="aparte">A <b>criação do site</b> é cobrada uma vez só e está na página 2.</p>
+
+    <div class="servico">
+      <div>
+        <h3>Manutenção e suporte</h3>
+        <p>Valor mensal do serviço do responsável. Ele entra em todos os pacotes da página 3, somado ao custo dos serviços.</p>
+      </div>
+      <label class="campo"><small>R$</small><input id="manut" type="text" inputmode="decimal" placeholder="" aria-label="Valor mensal da manutenção em reais"><span class="mes">/mês</span></label>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PÁGINA 2: CRIAÇÃO ================= -->
+<section class="folha">
+  <div class="topo"><span class="marca">BIG BAR<em>e Prosa</em></span><span>Criação do site</span><span class="pag">2 / 5</span></div>
+  <div class="miolo">
+    <div class="sec"><h2>Criação do site</h2><span>pagamento único · o que foi feito</span></div>
+    <p class="aparte" style="margin:0 0 3mm">O site e o painel foram feitos sob medida para o Big, sem modelo pronto. As horas abaixo são uma estimativa do trabalho de cada parte.</p>
+    <ul class="lista" id="cria"></ul>
+
+    <div class="niveis" id="niveis" style="grid-template-columns:1fr"></div>
+
+    <div class="servico criacao">
+      <div>
+        <h3>Valor da criação</h3>
+        <p>Valor para criar o site e o painel, pago uma vez só. A manutenção mensal fica à parte (página 3).</p>
+        <p class="desc">De <s>R$ <span id="cheio"></span></s> por <b>R$ <span id="porv"></span></b> <span class="selo-desc">Desconto de R$ <span id="descv"></span></span></p>
+        <p class="pagto">Pagamento: <span contenteditable="true" spellcheck="false">50% na aprovação e 50% na entrega</span></p>
+      </div>
+      <label class="campo" style="flex-direction:column;align-items:flex-end;gap:4px"><span class="mes">a pagar</span><span style="display:flex;align-items:baseline;gap:6px"><small>R$</small><input id="criacao" type="text" inputmode="decimal" aria-label="Valor da criação do site em reais" style="width:150px"></span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA 3 ================= -->
+<section class="folha escura">
+  <div class="topo"><span class="marca">BIG BAR<em>e Prosa</em></span><span>Pacotes mensais</span><span class="pag">3 / 5</span></div>
+  <div class="miolo">
+    <div class="cab">
+      <h2>Pacotes</h2>
+      <p>Do mais caro para o mais barato. Cada pacote junta uma hospedagem, um banco de dados e, se quiser, o domínio. Os detalhes de cada serviço estão nas páginas 4 e 5.</p>
+    </div>
+    <div id="pacotes"></div>
+    <div class="legenda">
+      <b>Por que o pacote 4 é o indicado:</b> o Render Starter deixa o site e o painel num servidor pago e sempre ligado, sem as limitações dos planos grátis. O banco escolhido é o Supabase, e o plano grátis dele aguenta com folga o movimento de um bar. O ponto fraco do banco grátis é não ter backup automático, então a manutenção inclui exportar uma cópia dos dados toda semana. Se a dona quiser backup diário automático, é só subir para o pacote 3, sem mudar nada no site.
+</div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA 3 ================= -->
+<section class="folha">
+  <div class="topo"><span class="marca">BIG BAR<em>e Prosa</em></span><span>Opções em detalhe</span><span class="pag">4 / 5</span></div>
+  <div class="miolo">
+    <div class="sec"><h2>Hospedagem</h2><span>do mais caro ao mais barato · por mês</span></div>
+    <ul class="lista" id="hosp"></ul>
+
+    <div class="sec"><h2>Banco de dados</h2><span>do mais caro ao mais barato · por mês</span></div>
+    <ul class="lista" id="banco"></ul>
+
+
+  </div>
+</section>
+
+<!-- ================= PÁGINA 4 ================= -->
+<section class="folha">
+  <div class="topo"><span class="marca">BIG BAR<em>e Prosa</em></span><span>Domínio e observações</span><span class="pag">5 / 5</span></div>
+  <div class="miolo" style="padding-bottom:30mm">
+
+    <div class="sec"><h2>Domínio</h2><span>opcional · pago uma vez por ano</span></div>
+    <ul class="lista" id="dom"></ul>
+
+    <span class="rot" style="margin-top:2mm">Bom saber</span>
+    <ol class="obsl">
+      <li>Preços em dólar convertidos a <b>R$ 5,75 por US$ 1</b>: dólar comercial de R$ 5,56 (11/11/2026) mais 3,5% de IOF do cartão internacional. Se o dólar subir, a conta sobe junto.</li>
+      <li>O painel está passando do Firebase (usado na semana de teste) para o Supabase. O Firebase segue na lista só para comparação.</li>
+      <li>Hospedagens grátis (GitHub Pages, Cloudflare Pages, Render grátis) ficaram de fora: o orçamento começa no Render Starter, de US$ 7 por mês, para ter servidor pago e sempre ligado.</li>
+      <li>O domínio fica no nome (CPF ou CNPJ) da dona do bar. Se a renovação anual não for paga, o site sai do ar nesse endereço.</li>
+    </ol>
+    <p class="fontes"><b>Fontes dos preços (consultadas em 19/11/2026):</b> vercel.com/docs/plans/pro-plan · render.com/pricing · netlify.com/pricing · firebase.google.com/pricing · supabase.com/pricing (resumo em toolradar.com) · registro.br (valor oficial de R$ 40/ano) · cotação do dólar em brasil61.com · IOF 3,5% (Decreto 12.499/2025).</p>
+
+    <div class="assin"><div>Responsável</div><div>Big Bar e Prosa</div></div>
+  </div>
+  <div class="rodape">
+    <img src="{{LOGO}}" alt="Logo do Big Bar e Prosa">
+    <div><div class="ob">Vem pra Big!</div><p>Bebidas, amigos e boas histórias · Deodápolis-MS</p></div>
+  </div>
+</section>
+
+<script>
+const D = 5.75; // R$ por US$ (5,56 + IOF 3,5%)
+const brl = v => v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const HOSP = [
+  {n:"Render Pro", usd:32, g:"Plano Pro do Render (US$ 25) mais o servidor Starter (US$ 7). Equipe, 25 GB de tráfego e recursos extras. Mais do que o bar precisa hoje."},
+  {n:"Vercel Pro", usd:20, g:"Plano profissional: 1 TB de tráfego e 1 milhão de acessos por mês. Muito mais do que um bar precisa."},
+  {n:"Netlify Pro", usd:20, g:"3.000 créditos por mês e equipe ilimitada. Também é exagero para o tamanho do site."},
+  {n:"Netlify Personal", usd:9, g:"1.000 créditos por mês. Meio-termo entre o Render Starter e os planos profissionais."},
+  {n:"Render Starter", usd:7, esc:true, g:"Servidor próprio sempre ligado (512 MB, meia CPU), sem “dormir” como os planos grátis. É o ponto de partida do orçamento."}
+];
+const BANCO = [
+  {n:"Supabase Pro", usd:25, esc:true, g:"8 GB de dados, backup automático todo dia e suporte por e-mail. Nunca pausa. É o mesmo Supabase escolhido, só que no plano pago."},
+  {n:"Render Postgres", usd:6, g:"Banco Postgres do Render no menor plano pago (256 MB). O grátis dele é só para teste e expira. Exige adaptar o painel."},
+  {n:"Firebase Blaze", faixa:[0,15], tag:"pague pelo uso", g:"Firebase com a mesma cota grátis por dia, cobrando só o que passar dela. Pede cartão. Alternativa caso não use o Supabase."},
+  {n:"Supabase Free", brl:0, esc:true, g:"500 MB de dados e até 50 mil usuários por mês, bem mais do que o bar precisa. Pausa se ficar 7 dias sem nenhum uso (o painel é usado todo dia, então não pausa) e não faz backup automático."},
+  {n:"Firebase Spark", brl:0, g:"Grátis: 1 GB guardado, 50 mil leituras e 20 mil gravações por dia. Foi usado na semana de teste do painel."}
+];
+const DOM = [
+  {n:"Domínio .com.br (Registro.br)", anual:40, g:"R$ 40,00 por ano no Registro.br, que é o órgão oficial. Dá cerca de R$ 3,33 por mês. Opcional em todos os pacotes."}
+];
+const PAC = [
+  {nome:"Completo", h:1, b:0, dom:true, obs:"Tudo em plano profissional pago. Muita sobra para o tamanho do bar."},
+  {nome:"Profissional", h:3, b:0, dom:true, obs:"Hospedagem paga intermediária e banco com backup diário."},
+  {nome:"Render com backup", h:4, b:0, dom:true, obs:"Render Starter com o banco pago, que faz backup automático do caixa e do financeiro todo dia."},
+  {nome:"Render + domínio", h:4, b:3, dom:true, ind:true, obs:"Servidor sempre ligado, Supabase grátis e endereço próprio .com.br."},
+  {nome:"Render básico", h:4, b:3, dom:false, obs:"Mesmo servidor, sem domínio próprio: o site fica no endereço gratuito do Render."}
+];
+const custo = x => x.usd!=null ? x.usd*D : x.faixa ? x.faixa[1] : x.brl;
+const precoHTML = x => {
+  if (x.faixa) return `<small>R$</small>${x.faixa[0]} a ${x.faixa[1]}<span class="us">estimativa</span>`;
+  if (x.anual) return `<small>R$</small>${brl(x.anual)}<span class="us">por ano · ≈ R$ ${brl(x.anual/12)}/mês</span>`;
+  const v = custo(x);
+  if (v===0) return `GRÁTIS`;
+  return `<small>R$</small>${brl(v)}` + (x.usd!=null ? `<span class="us">US$ ${x.usd} /mês</span>` : (x.tag==='a partir de' ? `<span class="us">a partir de</span>` : ''));
+};
+const itens = (arr,id) => document.getElementById(id).innerHTML = arr.map(x =>
+  `<li class="it${x.atual?' atual':''}${x.esc?' esc':''}"><span class="n">${x.n}${x.tag && x.tag!=='a partir de' ?`<em>${x.tag}</em>`:''}</span><span class="pt"></span><span class="p">${precoHTML(x)}</span><span class="g">${x.g}</span></li>`).join('');
+itens(HOSP,'hosp'); itens(BANCO,'banco'); itens(DOM,'dom');
+
+const input = document.getElementById('manut');
+function lerManut(){ const v = parseFloat((input.value||'').replace(/\./g,'').replace(',','.')); return isNaN(v)?null:v; }
+function render(){
+  const m = lerManut();
+  input.classList.toggle('vazio', m===null);
+  const domMes = DOM[0].anual/12;
+  document.getElementById('pacotes').innerHTML = PAC.map((p,i) => {
+    const h = HOSP[p.h], b = BANCO[p.b];
+    const ch = custo(h), cb = custo(b), cd = p.dom?domMes:0;
+    const infra = ch+cb+cd;
+    const linha = (rot, nome, v) => `<li><span>${rot}: ${nome}</span><span class="pt"></span><span class="v">${v}</span></li>`;
+    const val = v => v===0 ? 'grátis' : 'R$ '+brl(v);
+    const vb = b.faixa ? `até R$ ${brl(b.faixa[1])}` : val(cb);
+    return `<div class="pac${p.ind?' ind':''}">
+      ${p.ind?'<span class="carimbo selo">Indicado<small>pro Big</small></span>':''}
+      <div>
+        <span class="num">${i+1}</span><h3 class="faixa">${p.nome}</h3>
+        <ul class="comp">
+          ${linha('Hospedagem', h.n, val(ch))}
+          ${linha('Banco', b.n, vb)}
+          ${linha('Domínio', p.dom?'.com.br':'sem domínio próprio', p.dom?'R$ '+brl(cd):'—')}
+          ${linha('Manutenção', 'serviço do responsável', m===null?'R$ ______':'R$ '+brl(m))}
+        </ul>
+        <p class="obs">${p.obs}</p>
+      </div>
+      <div class="tot">
+        <div class="t1">Total por mês</div>
+        <div class="t2"><small>R$</small>${m===null ? brl(infra)+'<span style="font-size:.55em"> + manut.</span>' : brl(infra+m)}</div>
+        <div class="t3">Serviços: R$ ${brl(infra)}${b.faixa?' (teto)':''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+const CRIA = [
+  {n:"Site público “Letreiro”", h:16, g:"Visual exclusivo no estilo do bar, cardápio com preços, horários, shows, localização e botão do WhatsApp. Funciona no celular e no computador."},
+  {n:"Painel do conteúdo", h:7, g:"A dona muda cardápio, preços, horários, shows e informações sozinha, sem precisar de programador."},
+  {n:"PDV: mesas, comandas e caixa", h:20, g:"Abrir mesa, lançar pedidos, fechar conta com pagamentos mistos e troco, sangria e fechamento do caixa. Perfis de dono, caixa e garçom."},
+  {n:"Financeiro e estoque", h:18, g:"Contas a pagar e a receber, fluxo de caixa, DRE com custo por item, acerto da equipe e estoque de bebidas."},
+  {n:"Banco de dados, logins e publicação", h:11, g:"Banco Supabase, contas de acesso protegidas, testes e colocar tudo no ar."}
+];
+const NIV = [
+  {t:"Valor da hora", h:25, d:"Horas estimadas × valor da hora.", sug:true}
+];
+const HORAS = CRIA.reduce((a,x)=>a+x.h,0);
+document.getElementById('cria').innerHTML = CRIA.map(x=>`<li class="it"><span class="n">${x.n}</span><span class="pt"></span><span class="p">${x.h}<span class="h"> h</span></span><span class="g">${x.g}</span></li>`).join('')
+ + `<li class="it"><span class="n">Total estimado</span><span class="pt"></span><span class="p">${HORAS}<span class="h"> horas</span></span></li>`;
+document.getElementById('niveis').innerHTML = NIV.map(v=>`<div class="nivel${v.sug?' sug':''}"><div class="t">${v.t}</div><div class="h">R$ ${v.h}/hora × ${HORAS} h</div><div class="v"><small>R$</small>${(v.h*HORAS).toLocaleString('pt-BR')}</div><div class="d">${v.d}</div></div>`).join('');
+const inCria = document.getElementById('criacao');
+const CHEIO = NIV[0].h*HORAS;
+inCria.value = '550';
+function desc(){
+  const v = parseFloat((inCria.value||'').replace(/\./g,'').replace(',','.'));
+  const ok = !isNaN(v) && v < CHEIO;
+  document.querySelector('.desc').style.display = ok ? '' : 'none';
+  if (!ok) return;
+  document.getElementById('cheio').textContent = CHEIO.toLocaleString('pt-BR');
+  document.getElementById('porv').textContent = v.toLocaleString('pt-BR');
+  document.getElementById('descv').textContent = (CHEIO - v).toLocaleString('pt-BR');
+}
+inCria.addEventListener('input', desc);
+const qc = new URLSearchParams(location.search).get('criacao'); if (qc) inCria.value = qc;
+inCria.addEventListener('input',()=>inCria.classList.toggle('vazio',!inCria.value.trim()));
+inCria.classList.toggle('vazio',!inCria.value.trim());
+desc();
+input.addEventListener('input', render);
+const q = new URLSearchParams(location.search).get('manut'); if (q) input.value = q;
+render();
+</script>
+</body>
+</html>

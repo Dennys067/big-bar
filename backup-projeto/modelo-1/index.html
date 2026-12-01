@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Bar e Prosa · Modelo 1 Boteco</title>
+<meta name="description" content="Big Bar e Prosa, conveniência em Deodápolis-MS. Cerveja gelada, chopp trincando, porções e espetos. Bebidas, amigos e boas histórias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kaushan+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== IDENTIDADE VISUAL — trocar aqui ===== */
+:root{
+  --preto:#0B0B0B;
+  --ambar:#F5A51B;
+  --ambar-esc:#C97F0A;
+  --creme:#F1E8CF;
+  --madeira-1:#3a2414;
+  --madeira-2:#2a190d;
+  --madeira-3:#4a2e19;
+  --lousa:#1c1f1d;
+  --giz:#ece6d6;
+  --f-titulo:"Bebas Neue", Impact, sans-serif;
+  --f-script:"Kaushan Script", cursive;
+  --f-texto:"Montserrat", system-ui, sans-serif;
+  /* contato: trocar pelos dados reais */
+  --whats:"[WhatsApp]";
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--creme);font-family:var(--f-texto);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+
+/* textura de madeira (só CSS) */
+.madeira{
+  background-color:var(--madeira-2);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 140px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 3px, transparent 3px 23px),
+    linear-gradient(180deg, var(--madeira-3), var(--madeira-1) 40%, var(--madeira-2));
+}
+/* textura de lousa */
+.lousa{
+  background-color:var(--lousa);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.06), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(255,255,255,.04), transparent 55%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.012) 0 2px, transparent 2px 5px);
+}
+
+.wrap{width:min(1120px, 92vw);margin:0 auto}
+.pincel{
+  display:inline-block;background:var(--ambar);color:var(--preto);
+  font-family:var(--f-titulo);letter-spacing:.04em;padding:.1em .6em .02em;
+  clip-path:polygon(2% 8%, 98% 0, 100% 55%, 97% 100%, 3% 94%, 0 45%);
+}
+.script{font-family:var(--f-script);color:var(--ambar)}
+h2.sec{font-family:var(--f-titulo);font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;letter-spacing:.03em;color:var(--creme)}
+.sec-kicker{font-family:var(--f-script);color:var(--ambar);font-size:1.5rem;display:block;margin-bottom:.2rem;transform:rotate(-2deg)}
+
+/* ===== NAV ===== */
+header.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s}
+header.nav.solid{background:rgba(11,11,11,.94);box-shadow:0 2px 0 var(--ambar)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav .marca{font-family:var(--f-titulo);font-size:1.7rem;letter-spacing:.05em;text-decoration:none}
+.nav .marca span{font-family:var(--f-script);color:var(--ambar);font-size:1.2rem;margin-left:.3rem}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.nav ul a:hover{color:var(--ambar)}
+.menu-btn{display:none;background:none;border:2px solid var(--ambar);color:var(--ambar);font-family:var(--f-titulo);font-size:1.1rem;padding:.15rem .6rem;border-radius:4px;cursor:pointer}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;padding:110px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 35%, rgba(245,165,27,.22), transparent 60%),
+             linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.2) 40%, rgba(0,0,0,.85));}
+.hero > *{position:relative}
+.hero .placa{
+  width:min(420px,80vw);margin:0 auto;padding:14px;border-radius:10px;
+  background:var(--preto);
+  box-shadow:0 0 0 6px var(--madeira-3), 0 0 0 9px #1a0f07, 0 25px 60px rgba(0,0,0,.7);
+  transform:rotate(-1.5deg);
+}
+.hero .placa img{border-radius:4px}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .frase{font-family:var(--f-script);font-size:clamp(1.5rem,3.5vw,2.3rem);color:var(--creme);margin-top:2.2rem}
+.hero .frase b{color:var(--ambar);font-weight:400}
+.hero .local{margin-top:.6rem;font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ambar)}
+.ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.btn{font-family:var(--f-titulo);font-size:1.35rem;letter-spacing:.06em;text-decoration:none;padding:.55em 1.5em .45em;border-radius:4px;transition:transform .15s, box-shadow .15s;display:inline-flex;align-items:center;gap:.5rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-ambar{background:var(--ambar);color:var(--preto);box-shadow:0 5px 0 var(--ambar-esc)}
+.btn-ambar:hover{box-shadow:0 7px 0 var(--ambar-esc)}
+.btn-linha{border:2px solid var(--creme);color:var(--creme)}
+.btn-linha:hover{background:var(--creme);color:var(--preto)}
+
+/* faixa de destaques */
+.faixa{background:var(--ambar);color:var(--preto);overflow:hidden;border-block:4px solid var(--preto)}
+.faixa .trilho{display:flex;gap:2.5rem;white-space:nowrap;padding:.6rem 0;font-family:var(--f-titulo);font-size:1.6rem;letter-spacing:.06em;animation:corre 28s linear infinite;width:max-content}
+.faixa .trilho span::after{content:"★";margin-left:2.5rem;font-size:1rem;vertical-align:middle}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ===== A CASA ===== */
+.casa{padding:6rem 0}
+.casa .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+.casa p{color:#d9cfb6;margin-top:1rem;max-width:52ch}
+.casa .selos{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.selo{background:rgba(0,0,0,.45);border:2px dashed rgba(245,165,27,.55);border-radius:8px;padding:1.4rem 1rem;text-align:center}
+.selo .ico{font-size:2.2rem;line-height:1}
+.selo strong{display:block;font-family:var(--f-titulo);font-size:1.6rem;letter-spacing:.04em;margin-top:.4rem;color:var(--ambar)}
+.selo small{font-size:.8rem;color:#cbbf9f}
+
+/* ===== CARDÁPIO ===== */
+.cardapio{padding:6rem 0;position:relative}
+.cardapio .topo{text-align:center;margin-bottom:2.5rem}
+.quadro{
+  border-radius:6px;padding:clamp(1.4rem,4vw,3rem);
+  box-shadow:0 0 0 14px var(--madeira-3), 0 0 0 18px #1a0f07, 0 30px 70px rgba(0,0,0,.6);
+  margin:18px;
+}
+.abas{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.aba{font-family:var(--f-titulo);font-size:1.4rem;letter-spacing:.06em;background:transparent;color:var(--giz);border:2px solid rgba(236,230,214,.35);padding:.25em 1.1em .15em;border-radius:3px;cursor:pointer}
+.aba[aria-selected="true"]{background:var(--ambar);color:var(--preto);border-color:var(--ambar)}
+.painel{display:none}
+.painel.on{display:block;animation:surge .35s ease}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}}
+.painel h3{text-align:center;margin-bottom:1.8rem}
+.painel h3 .pincel{font-size:clamp(1.8rem,4vw,2.6rem)}
+.itens{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 3rem}
+.item{padding:.75rem 0;border-bottom:1px dashed rgba(236,230,214,.14)}
+.item .linha{display:flex;align-items:baseline;gap:.5rem}
+.item .nome{font-family:var(--f-titulo);font-size:1.35rem;letter-spacing:.04em;color:var(--giz)}
+.item .pont{flex:1;border-bottom:2px dotted rgba(236,230,214,.35);transform:translateY(-.3em);min-width:1rem}
+.item .preco{font-family:var(--f-titulo);font-size:1.45rem;color:var(--ambar);white-space:nowrap}
+.item .preco small{font-size:.8em;margin-right:.15em}
+.item .desc{font-size:.82rem;color:#bdb6a2}
+.item .peso{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#a49d8a;margin-right:.4rem}
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
+.combo{border:2px solid var(--ambar);border-radius:6px;padding:1.3rem;text-align:center;background:rgba(0,0,0,.25)}
+.combo h4{font-family:var(--f-titulo);font-size:1.6rem;letter-spacing:.05em;color:var(--ambar)}
+.combo p{font-size:.85rem;color:#cfc8b4;min-height:2.8em}
+.combo .preco{font-family:var(--f-titulo);font-size:2.2rem;color:var(--giz);margin-top:.4rem}
+.adicionais{margin-top:2rem;text-align:center;font-size:.95rem;color:#cfc8b4}
+.adicionais b{font-family:var(--f-titulo);font-weight:400;font-size:1.3rem;color:var(--ambar);letter-spacing:.05em;margin-right:.4rem}
+.nota-giz{font-family:var(--f-script);color:var(--ambar);text-align:center;margin-top:2rem;font-size:1.3rem;transform:rotate(-1deg)}
+.aviso{font-size:.75rem;color:#8f8977;text-align:center;margin-top:.8rem}
+
+/* ===== AGENDA ===== */
+.agenda{padding:6rem 0;background:var(--preto)}
+.agenda .topo{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.agenda .topo p{max-width:40ch;color:#cbbf9f}
+.cartazes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.cartaz{position:relative;padding:1.6rem 1.2rem 1.4rem;border-radius:4px;background:var(--creme);color:var(--preto);box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .2s}
+.cartaz:nth-child(odd){transform:rotate(-1.4deg)}
+.cartaz:nth-child(even){transform:rotate(1.2deg)}
+.cartaz:hover{transform:rotate(0) translateY(-4px)}
+.cartaz::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ambar);box-shadow:inset -3px -3px 0 var(--ambar-esc), 0 3px 4px rgba(0,0,0,.4)}
+.cartaz .dia{font-family:var(--f-titulo);font-size:2.6rem;line-height:.9;color:var(--preto)}
+.cartaz .hora{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ambar-esc)}
+.cartaz h4{font-family:var(--f-script);font-weight:400;font-size:1.45rem;margin-top:.8rem;line-height:1.2}
+.cartaz p{font-size:.85rem;margin-top:.4rem;color:#3d3528}
+
+/* ===== VISITE ===== */
+.visite{padding:6rem 0}
+.visite .grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:stretch}
+.info{background:rgba(0,0,0,.55);border-radius:8px;padding:2.2rem;border-left:6px solid var(--ambar)}
+.info dl{margin-top:1.4rem;display:grid;gap:1.1rem}
+.info dt{font-family:var(--f-titulo);font-size:1.3rem;letter-spacing:.06em;color:var(--ambar)}
+.info dd{color:#e2d8bf}
+.horarios{width:100%;border-collapse:collapse;font-size:.92rem}
+.horarios td{padding:.15rem 0}
+.horarios td:last-child{text-align:right;color:var(--creme)}
+.mapa{border-radius:8px;overflow:hidden;min-height:340px;display:grid;place-items:center;text-align:center;padding:2rem;
+  background:
+    linear-gradient(rgba(11,11,11,.72), rgba(11,11,11,.72)),
+    repeating-linear-gradient(35deg, transparent 0 38px, rgba(245,165,27,.35) 38px 41px),
+    repeating-linear-gradient(-55deg, transparent 0 60px, rgba(241,232,207,.18) 60px 62px),
+    #222;
+  border:2px solid rgba(245,165,27,.4)}
+.mapa .pino{font-size:3rem;line-height:1}
+.mapa strong{display:block;font-family:var(--f-titulo);font-size:2rem;letter-spacing:.04em;margin:.4rem 0 1rem}
+
+/* ===== RODAPÉ ===== */
+footer{background:var(--preto);border-top:4px solid var(--ambar);padding:3rem 0 6rem;text-align:center}
+footer img{width:150px;margin:0 auto 1rem;border-radius:6px}
+footer .script{font-size:1.4rem}
+footer .redes{display:flex;justify-content:center;gap:1rem;margin:1.4rem 0}
+footer .redes a{text-decoration:none;border:2px solid var(--creme);padding:.4rem 1rem;border-radius:999px;font-size:.85rem;font-weight:600}
+footer .redes a:hover{border-color:var(--ambar);color:var(--ambar)}
+footer small{color:#8f8977;font-size:.75rem;display:block}
+
+/* WhatsApp flutuante */
+.zap{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:.5rem;background:#25D366;color:#06210f;text-decoration:none;font-weight:700;font-size:.9rem;padding:.75rem 1.1rem;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.zap svg{width:24px;height:24px}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 900px){
+  .casa .grid,.visite .grid{grid-template-columns:1fr}
+  .cartazes{grid-template-columns:1fr 1fr}
+  .combos{grid-template-columns:1fr}
+}
+@media (max-width: 720px){
+  .menu-btn{display:block}
+  .nav ul{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,11,11,.97);border-bottom:3px solid var(--ambar);display:none}
+  .nav ul.aberto{display:flex}
+  .nav ul a{display:block;padding:1rem 4vw}
+  header.nav{background:rgba(11,11,11,.94)}
+  .itens{grid-template-columns:1fr}
+  .quadro{margin:12px 6px;box-shadow:0 0 0 8px var(--madeira-3), 0 0 0 11px #1a0f07, 0 20px 50px rgba(0,0,0,.6)}
+  .zap span{display:none}
+  .zap{padding:.85rem}
+}
+@media (max-width: 480px){ .cartazes{grid-template-columns:1fr} }
+@media (prefers-reduced-motion: reduce){ .faixa .trilho{animation:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio">BIG BAR<span>e Prosa</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">MENU</button>
+    <ul id="menu">
+      <li><a href="#casa">A casa</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#visite">Visite</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero madeira" id="inicio">
+  <div>
+    <div class="placa"><img src="logo.jpg" alt="Logo Big Bar e Prosa, Conveniência: bebidas, amigos e boas histórias" width="600" height="600"></div>
+    <h1>Big Bar e Prosa, conveniência em Deodápolis-MS</h1>
+    <p class="frase">Aqui tem boa comida, boa bebida<br>e <b>aquela prosa garantida!</b></p>
+    <p class="local">Deodápolis · MS</p>
+    <div class="ctas">
+      <a class="btn btn-ambar" href="#cardapio">Ver cardápio</a>
+      <a class="btn btn-linha" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Chamar no Whats</a>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true">
+  <div class="trilho">
+    <span>Cerveja gelada</span><span>Chopp trincando</span><span>Porções</span><span>Espetos</span><span>Vem pra Big!</span>
+    <span>Cerveja gelada</span><span>Chopp trincando</span><span>Porções</span><span>Espetos</span><span>Vem pra Big!</span>
+  </div>
+</div>
+
+<section class="casa madeira" id="casa">
+  <div class="wrap grid">
+    <div>
+      <span class="sec-kicker">Bebidas, amigos e boas histórias</span>
+      <h2 class="sec">O boteco da turma<br>em Deodápolis</h2>
+      <p>A Big Bar e Prosa é conveniência e bar ao mesmo tempo: passa pra levar a gelada pra casa ou puxa uma cadeira e fica pra prosa. Cerveja no ponto, chopp trincando, porção caprichada e espeto saindo da brasa.</p>
+      <p>Sem frescura, com sabor e qualidade. É chegar, pedir a primeira e deixar a conversa render.</p>
+    </div>
+    <div class="selos">
+      <div class="selo"><div class="ico">🍺</div><strong>Chopp</strong><small>trincando de gelado</small></div>
+      <div class="selo"><div class="ico">🧊</div><strong>Cerveja</strong><small>long neck, lata e litrão</small></div>
+      <div class="selo"><div class="ico">🍟</div><strong>Porções</strong><small>18 opções caprichadas</small></div>
+      <div class="selo"><div class="ico">🔥</div><strong>Espetos</strong><small>a partir de R$ 10</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="cardapio madeira" id="cardapio">
+  <div class="wrap">
+    <div class="topo">
+      <span class="sec-kicker">Sabor, qualidade e aquela prosa boa!</span>
+      <h2 class="sec">Cardápio</h2>
+    </div>
+
+    <div class="quadro lousa">
+      <div class="abas" role="tablist">
+        <button class="aba" role="tab" aria-selected="true" data-p="porcoes">Porções</button>
+        <button class="aba" role="tab" aria-selected="false" data-p="espetos">Espetos</button>
+        <button class="aba" role="tab" aria-selected="false" data-p="bebidas">Bebidas</button>
+      </div>
+
+      <!-- PORÇÕES -->
+      <div class="painel on" id="porcoes" role="tabpanel">
+        <h3><span class="pincel">Cardápio de Porções</span></h3>
+        <div class="itens" id="listaPorcoes"></div>
+        <p class="nota-giz">Porções deliciosas, cerveja gelada e aquele chopp trincando!</p>
+      </div>
+
+      <!-- ESPETOS -->
+      <div class="painel" id="espetos" role="tabpanel">
+        <h3><span class="pincel">Cardápio de Espetos</span></h3>
+        <div class="itens" id="listaEspetos"></div>
+        <div class="combos">
+          <div class="combo"><h4>Espeto simples</h4><p>Acompanha mandioca e molho de alho</p><div class="preco">R$ 15,00</div></div>
+          <div class="combo"><h4>Avulso</h4><p>Somente o espeto (exceto medalhão)</p><div class="preco">R$ 10,00</div></div>
+          <div class="combo"><h4>Espeto completo</h4><p>Arroz, mandioca, vinagrete, farofa e molho</p><div class="preco">R$ 25,00</div></div>
+        </div>
+        <p class="adicionais"><b>Adicionais</b> Arroz · Farofa · Vinagrete · Salada — R$ 6,00 cada</p>
+        <p class="nota-giz">Aquele chopp gelado combina demais!</p>
+      </div>
+
+      <!-- BEBIDAS -->
+      <div class="painel" id="bebidas" role="tabpanel">
+        <h3><span class="pincel">Bebidas</span></h3>
+        <div class="itens" id="listaBebidas"></div>
+        <p class="aviso">Preços das bebidas a confirmar com a casa. Consulte no balcão ou no WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="agenda" id="agenda">
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <span class="sec-kicker">Tem programação, tem prosa</span>
+        <h2 class="sec">Agenda da semana</h2>
+      </div>
+      <p>Fique de olho no Instagram <b>@bigbareprosa</b> pra saber das atrações e promoções do dia.</p>
+    </div>
+    <!-- AGENDA — exemplos, trocar pela programação real -->
+    <div class="cartazes">
+      <article class="cartaz"><div class="dia">QUI</div><div class="hora">a partir das 18h</div><h4>Quinta do Espeto</h4><p>Espeto completo + chopp. [promoção a definir]</p></article>
+      <article class="cartaz"><div class="dia">SEX</div><div class="hora">a partir das 20h</div><h4>Sextou com música ao vivo</h4><p>[nome do artista]</p></article>
+      <article class="cartaz"><div class="dia">SÁB</div><div class="hora">a partir das 19h</div><h4>Sábado de prosa</h4><p>Porções pra dividir e cerveja estupidamente gelada.</p></article>
+      <article class="cartaz"><div class="dia">DOM</div><div class="hora">a partir das 16h</div><h4>Domingão na Big</h4><p>Futebol no telão e balde de cerveja. [a confirmar]</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="visite madeira" id="visite">
+  <div class="wrap grid">
+    <div class="info">
+      <span class="sec-kicker">Vem pra Big!</span>
+      <h2 class="sec">Visite a gente</h2>
+      <dl>
+        <div><dt>Endereço</dt><dd>[Rua, número, bairro]<br>Deodápolis · MS</dd></div>
+        <div><dt>Horário</dt><dd>
+          <table class="horarios">
+            <tr><td>Segunda a quinta</td><td>[--h às --h]</td></tr>
+            <tr><td>Sexta e sábado</td><td>[--h às --h]</td></tr>
+            <tr><td>Domingo</td><td>[--h às --h]</td></tr>
+          </table>
+        </dd></div>
+        <div><dt>WhatsApp</dt><dd>[(67) 9XXXX-XXXX] · reservas e informações</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/bigbareprosa" target="_blank" rel="noopener">@bigbareprosa</a></dd></div>
+      </dl>
+    </div>
+    <div class="mapa">
+      <div>
+        <div class="pino">📍</div>
+        <strong>Deodápolis · MS</strong>
+        <a class="btn btn-ambar" href="https://www.google.com/maps/search/?api=1&query=Big+Bar+e+Prosa+Deod%C3%A1polis+MS" target="_blank" rel="noopener">Abrir no mapa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo.jpg" alt="" width="150" height="150">
+  <p class="script">Bebidas, amigos e boas histórias.</p>
+  <div class="redes">
+    <a href="https://www.instagram.com/bigbareprosa" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <small>Big Bar e Prosa · Conveniência · Deodápolis-MS</small>
+  <small>Venda de bebidas alcoólicas proibida para menores de 18 anos. Se beber, não dirija.</small>
+</footer>
+
+<a class="zap" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+  <span>Fale com a gente</span>
+</a>
+
+<script>
+/* ===== CARDÁPIO — dados reais da casa (editar aqui) ===== */
+const porcoes = [
+  ["Anéis de cebola empanados","400 g","",35],
+  ["Coxinha de costela","400 g","",45],
+  ["Batata frita","400 g","",35],
+  ["Kibe recheado","400 g","",45],
+  ["Batata rica","400 g","Bacon, mussarela e cheddar",50],
+  ["Costelinha de pacu sem espinho","450 g","",50],
+  ["Calabresa acebolada","400 g","",40],
+  ["Filé de tilápia","450 g","",50],
+  ["Polenta frita","400 g","",30],
+  ["Filé de carne com acompanhamento","400 g","Escolha entre mandioca frita ou batata frita",70],
+  ["Mandioca frita","350 g","",25],
+  ["Frango a passarinho","400 g","",35],
+  ["Mandioca frita cremosa empanada","350 g","",30],
+  ["Frango crocante empanado na farinha panko","400 g","",45],
+  ["Lambari frito","400 g","",36],
+  ["Panceta de rolo","400 a 450 g","",55],
+  ["Bolinho de bacalhau","400 g","",60],
+  ["Tábua de frios","","Salame, azeitona, queijo prato, mussarela, mortadela, ovo de codorna e pimenta-biquinho",65],
+];
+const espetos = [
+  ["Carne","","",10],
+  ["Kafta","","",10],
+  ["Frango","","Coxa sobre coxa desossada",10],
+  ["Medalhão de frango","","Frango e bacon",12],
+  ["Linguiça","","Pimenta-biquinho ou queijo",10],
+];
+/* Bebidas: sem cardápio enviado — preços null = "consulte" */
+const bebidas = [
+  ["Chopp","Copo / caneca","Pilsen trincando",null],
+  ["Cerveja litrão","1 L","Consulte as marcas do dia",null],
+  ["Cerveja long neck","330 ml","",null],
+  ["Cerveja lata","350 ml","",null],
+  ["Balde de cerveja","","Long necks no gelo",null],
+  ["Caipirinha","","Limão, morango ou maracujá",null],
+  ["Drinks da casa","","Pergunte as opções",null],
+  ["Refrigerante","Lata / 2 L","",null],
+  ["Água","Com ou sem gás","",null],
+  ["Energético","","",null],
+];
+const brl = v => v==null ? '<span class="preco">consulte</span>' :
+  `<span class="preco"><small>R$</small>${v.toFixed(2).replace('.',',')}</span>`;
+function monta(id, lista){
+  document.getElementById(id).innerHTML = lista.map(([n,p,d,v]) => `
+    <div class="item">
+      <div class="linha"><span class="nome">${n}</span><span class="pont"></span>${brl(v)}</div>
+      ${(p||d) ? `<div class="desc">${p?`<span class="peso">${p}</span>`:''}${d}</div>` : ''}
+    </div>`).join('');
+}
+monta('listaPorcoes', porcoes);
+monta('listaEspetos', espetos);
+monta('listaBebidas', bebidas);
+
+/* abas */
+document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.aba').forEach(x => x.setAttribute('aria-selected', x===b));
+  document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id===b.dataset.p));
+}));
+/* nav sólida ao rolar */
+const nav = document.getElementById('nav');
+const solid = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', solid, {passive:true}); solid();
+/* menu mobile */
+const mb = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+mb.addEventListener('click', () => { const a = menu.classList.toggle('aberto'); mb.setAttribute('aria-expanded', a); });
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('aberto')));
+</script>
+</body>
+</html>

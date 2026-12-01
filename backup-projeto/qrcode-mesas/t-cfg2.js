@@ -1,0 +1,13 @@
+const H=require('./lib-h.js');const {ok}=H;const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await H.chromium.launch();
+H.USERS['u-ze'].perms={mesas:2,qrmesas:1};require('child_process').execFileSync('psql',['-d','t','-qc',`update equipe_acesso set perms='{"mesas":2,"qrmesas":1}' where nome='Zé'`]);
+const Z=await H.abre(await b.newContext({viewport:{width:1280,height:900}}),'u-ze');
+const t=await Z.locator('#abas-lista').innerText();ok(/COMANDAS/.test(t)&&/MESAS/.test(t),'garçom com permissão Mesas vê a aba: '+t.replace(/\n/g,'|'));
+await Z.evaluate(()=>location.hash='#cfgmesas');await W(1500);
+ok(await Z.locator('#qr-grade li').count()===20,'vê os 20 QR');ok(await Z.locator('[data-qr-troca]').count()===0,'só ver: sem Trocar código');
+ok(await Z.locator('#qr-qtd-form button').isHidden(),'só ver: sem Salvar');
+const D=await H.abre(await b.newContext({viewport:{width:1280,height:900}}),'u-dono');
+await D.evaluate(()=>location.hash='#equipe');await W(1500);
+const lista=await D.evaluate(()=>document.body.innerText);console.log(/Abrir comanda e lançar pedidos/.test(lista),/Quantas mesas e QR Codes/.test(lista));
+require('child_process').execFileSync('psql',['-d','t','-qc',`update equipe_acesso set perms='{"mesas":2}' where nome='Zé'`]);
+console.log(Z.errs,D.errs);await b.close();})().catch(e=>{console.error(e);process.exit(1);});
