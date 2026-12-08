@@ -69,7 +69,7 @@ const ok=(c,m)=>console.log((c?'OK   ':'FALHA')+' '+m);
 const dec=require('./esc.js');
 (async()=>{
   const b=await chromium.launch();const cA=await b.newContext({viewport:{width:1400,height:900},deviceScaleFactor:2});
-  const A=await abre(cA,'u-dono','dono');await A.click('[data-perfil="dono"]');await A.waitForTimeout(800);
+  const A=await abre(cA,'u-dono','dono');await A.waitForTimeout(800);
   const res=await A.evaluate(()=>{
     const T=window.__bigImp._t,L=(n,p,q,o)=>({id:'l'+Math.random(),iid:'',nome:n,preco:p,qtd:q,obs:o&&o.obs||'',adic:o&&o.adic||[],sabor:o&&o.sabor||'',env:true,hora:'20:56',por:'Zé'});
     const base={id:'4',nome:'',garcom:'Zé',abertaEm:'19:42',servico:true,desc:{t:'pct',v:'5'},pessoas:3,pags:[{f:'pix',valor:10000,rec:10000}]};
@@ -79,17 +79,17 @@ const dec=require('./esc.js');
     const bar=[L('Chopp caneca 330 ml',900,3),L('Corona long neck',1200,1),L('Refrigerante',600,2),L('Água sem gás',400,1),L('Spaten ou Original 600 ml',1500,2),L('Dose de whisky',1800,1)];
     const muitos=[];for(let i=1;i<=18;i++)muitos.push(L('Item número '+i+' da porção',1000+i*100,(i%3)+1));
     const out={};
-    [80,58].forEach(p=>{T.cfg.papel=p;
+    [80,42,58].forEach(p=>{T.cfg.papel=p;
       const m={...base,itens:coz.concat(bar)};
       out[p]={coz:T.ticketSetor(m,'cozinha',coz),bar:T.ticketSetor(m,'bar',bar),conta:T.ticketConta(m),muitos:T.ticketConta({...base,servico:false,desc:{t:'rs',v:''},pessoas:1,pags:[],itens:muitos}),
         reimp:T.ticketSetor({...base,id:'balcao',itens:bar},'bar',bar.slice(0,2),true)};
       Object.keys(out[p]).forEach(k=>{out[p][k]=btoa(String.fromCharCode.apply(null,out[p][k]));});});
     T.cfg.papel=80;return out;});
   const now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),dd=now.toLocaleDateString('pt-BR');
-  for(const p of [80,58]){const W=p===80?48:32;
+  for(const p of [80,42,58]){const W=p===80?48:p===42?42:32;
     for(const k of Object.keys(res[p])){const d=dec(res[p][k],W);
       ok(!d.over.length,`${p}mm ${k}: nenhuma linha passa de ${W} colunas`+(d.over.length?' -> '+d.over.join(' | '):''));
-      ok(d.raster&&d.raster.wb===(p===80?72:48)&&d.raster.h>60&&d.raster.h<260,`${p}mm ${k}: logo em bitmap ${d.raster.wb*8}x${d.raster.h} pontos`);
+      ok(d.raster&&d.raster.wb===(p===80?72:p===42?64:48)&&d.raster.h>60&&d.raster.h<260,`${p}mm ${k}: logo em bitmap ${d.raster.wb*8}x${d.raster.h} pontos`);
       ok(d.cut===1&&d.cp===3&&d.chinOff,`${p}mm ${k}: corte, página CP860 e modo chinês desligado`);
       ok(d.txt.includes('Impresso em: '+dd)&&/às \d\d:\d\d/.test(d.txt)&&d.txt.includes('Obrigado pela preferência!'),`${p}mm ${k}: rodapé com data/hora da impressão`);
       if(k==='coz'||k==='bar')ok(!/R\$/.test(d.txt),`${p}mm ${k}: sem preço`);
@@ -100,7 +100,7 @@ const dec=require('./esc.js');
     ok(!/CHOPP|CORONA/.test(c)&&!/PANCETA|ESPETO/.test(bb),`${p}mm: cozinha sem bebida, bar sem comida`);
     ok(c.replace(/\s+/g,' ').includes('FILÉ DE CARNE COM ACOMPANHAMENTO DE MANDIOCA FRITA E MOLHO ESPECIAL DA CASA'),`${p}mm: nome grande quebrado sem cortar palavra`);
     ok(/Acréscimo: serviço/.test(ct)&&/Desconto \(5%\)/.test(ct)&&/TOTAL/.test(ct)&&/PAGAMENTOS/.test(ct)&&/Falta pagar/.test(ct),`${p}mm: conta com acréscimo, desconto, total e pagamentos`);
-    if(p===58)console.log(ct);
+    
   }
   const dc=dec(res[80].muitos,48).txt;ok((dc.match(/R\$/g)||[]).length>=19,'conta com 18 itens');
   // prévia: desenha cada papel com o mesmo motor do painel

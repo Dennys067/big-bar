@@ -2646,7 +2646,7 @@ window.__bigEquipeSync=function(lista){var mudou=false,low=function(x){return St
 var IMP=(function(){
   var K='painelBig.imp.cfg',KF='painelBig.imp.feitos',QZ_URL='https://cdn.jsdelivr.net/npm/qz-tray@2.2.4/qz-tray.js';
   var cfg={};try{cfg=JSON.parse(localStorage.getItem(K))||{};}catch(e){cfg={};}
-  if(cfg.papel!==58)cfg.papel=80;if(!cfg.setor)cfg.setor={};if(!/^(860|850|asc)$/.test(cfg.cp||''))cfg.cp='860';if(cfg.logo!==false)cfg.logo=true;if(cfg.modelo!=='1')cfg.modelo='2';
+  if(cfg.papel!==58&&cfg.papel!==42)cfg.papel=80;if(!cfg.setor)cfg.setor={};if(!/^(860|850|asc)$/.test(cfg.cp||''))cfg.cp='860';if(cfg.logo!==false)cfg.logo=true;if(cfg.modelo!=='1')cfg.modelo='2';
   var feitos={};try{feitos=JSON.parse(localStorage.getItem(KF))||{};}catch(e){feitos={};}
   var st={qz:'',lista:[],erro:'',ocupado:false,falhouEm:0,carregando:null,prev:false,procurando:false};
   function salvaCfg(){try{localStorage.setItem(K,JSON.stringify(cfg));}catch(e){}}
@@ -2658,8 +2658,9 @@ var IMP=(function(){
   function setorLinha(l){var r=l.iid&&infoItem(l.iid);if(r)return setorCat(r.c.id);return RE_BEB.test(l.nome)?'bar':'cozinha';}
   function impDe(s){return s==='bar'?(cfg.impBar||cfg.impCozinha||''):(cfg.impCozinha||cfg.impBar||'');}
 
-  /* ---- papel: 80 mm = 576 pontos (48 colunas), 58 mm = 384 pontos (32 colunas); fonte A = 12x24 pontos ---- */
-  function PAP(){return cfg.papel===58?{mm:58,dots:384,W:32}:{mm:80,dots:576,W:48};}
+  /* ---- papel: 80 mm = 576 pontos (48 colunas), 58 mm = 384 pontos (32 colunas); fonte A = 12x24 pontos.
+     Muitas térmicas de 80 mm imprimem só 512 pontos (42 colunas): cfg.papel 42 = "80 mm, 42 colunas" ---- */
+  function PAP(){return cfg.papel===58?{mm:58,dots:384,W:32}:cfg.papel===42?{mm:80,dots:512,W:42}:{mm:80,dots:576,W:48};}
 
   /* ---- páginas de códigos: CP860 (português) e CP850 (multilíngue). ESC t n: 3 = PC860, 2 = PC850 ---- */
   var CP={
@@ -2980,8 +2981,9 @@ var IMP=(function(){
       '<div class="duo"><label class="campo"><span>Impressora do bar</span><select data-imp="impBar">'+opcoes(cfg.impBar)+'</select></label>'+
       '<label class="campo"><span>Impressora da cozinha</span><select data-imp="impCozinha">'+opcoes(cfg.impCozinha)+'</select></label></div>'+
       '<p class="vazio-txt">Só tem uma impressora? Escolha a mesma nas duas: sai um papel para cada setor.</p>'+
+      '<p class="vazio-txt">Papel de 80 mm com as faixas pretas ou os tracinhos quebrando pra linha de baixo? Escolha <b>80 mm estreito</b>.</p>'+
       '<div class="imp-bts"><button class="btn" type="button" data-imp-acao="procurar">Procurar impressoras</button>'+
-      '<span class="seg" role="group" aria-label="Largura do papel"><button type="button" data-imp-acao="papel" data-p="80" aria-pressed="'+(cfg.papel===80)+'">80 mm</button><button type="button" data-imp-acao="papel" data-p="58" aria-pressed="'+(cfg.papel===58)+'">58 mm</button></span></div>'+
+      '<span class="seg" role="group" aria-label="Largura do papel"><button type="button" data-imp-acao="papel" data-p="80" aria-pressed="'+(cfg.papel===80)+'">80 mm</button><button type="button" data-imp-acao="papel" data-p="42" aria-pressed="'+(cfg.papel===42)+'">80 mm estreito</button><button type="button" data-imp-acao="papel" data-p="58" aria-pressed="'+(cfg.papel===58)+'">58 mm</button></span></div>'+
       '<label class="campo"><span>Modelo do papel</span><select data-imp="modelo">'+
         [['2','Modelo 2 · com logo, faixas e colunas (atual)'],['1','Modelo 1 · simples, só texto']].map(function(o){return '<option value="'+o[0]+'"'+(cfg.modelo===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
       '<div class="duo"><label class="campo"><span>Acentos (página de códigos)</span><select data-imp="cp">'+
