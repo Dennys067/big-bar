@@ -1011,19 +1011,6 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
     <div class="conta-grade">
       <div class="recibo" id="conta-recibo"></div>
       <div>
-        <div class="parede" id="conta-ajustes">
-          <h3>Ajustes</h3>
-          <div class="ajuste"><label class="chave"><input type="checkbox" role="switch" id="c-servico"><span class="trilho" aria-hidden="true"></span><span>10% de serviço</span></label></div>
-          <div class="ajuste">
-            <label class="rot" for="c-desc">Desconto</label>
-            <div class="desc-linha"><input type="text" inputmode="decimal" id="c-desc" placeholder="0,00" autocomplete="off">
-              <span class="seg" role="group" aria-label="Tipo de desconto"><button type="button" data-acao="c-desct" data-t="rs" aria-pressed="true">R$</button><button type="button" data-acao="c-desct" data-t="pct" aria-pressed="false">%</button></span></div>
-          </div>
-          <div class="ajuste">
-            <span class="rot" id="c-div-rot">Dividir a conta</span>
-            <div class="div-linha"><span class="passo" role="group" aria-labelledby="c-div-rot"><button type="button" data-acao="c-menos" aria-label="Menos uma pessoa">−</button><output id="c-pessoas" aria-live="polite">1</output><button type="button" data-acao="c-mais" aria-label="Mais uma pessoa">+</button></span><span class="pp" id="c-pp"></span></div>
-          </div>
-        </div>
         <div class="parede" id="conta-pagar">
           <h3>Pagamento</h3>
           <label class="campo"><span>Valor a receber agora</span><input type="text" inputmode="decimal" class="valor-in" id="c-valor" autocomplete="off"><small>Deixe vazio pra cobrar tudo o que falta.</small></label>
@@ -1041,6 +1028,19 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
             <button type="button" class="btn" data-acao="c-pagar" data-f="credito">Crédito</button>
           </div>
           <div id="c-status" aria-live="polite"></div>
+        </div>
+        <div class="parede" id="conta-ajustes">
+          <h3>Ajustes</h3>
+          <div class="ajuste"><label class="chave"><input type="checkbox" role="switch" id="c-servico"><span class="trilho" aria-hidden="true"></span><span>10% de serviço</span></label></div>
+          <div class="ajuste">
+            <label class="rot" for="c-desc">Desconto</label>
+            <div class="desc-linha"><input type="text" inputmode="decimal" id="c-desc" placeholder="0,00" autocomplete="off">
+              <span class="seg" role="group" aria-label="Tipo de desconto"><button type="button" data-acao="c-desct" data-t="rs" aria-pressed="true">R$</button><button type="button" data-acao="c-desct" data-t="pct" aria-pressed="false">%</button></span></div>
+          </div>
+          <div class="ajuste">
+            <span class="rot" id="c-div-rot">Dividir a conta</span>
+            <div class="div-linha"><span class="passo" role="group" aria-labelledby="c-div-rot"><button type="button" data-acao="c-menos" aria-label="Menos uma pessoa">−</button><output id="c-pessoas" aria-live="polite">1</output><button type="button" data-acao="c-mais" aria-label="Mais uma pessoa">+</button></span><span class="pp" id="c-pp"></span></div>
+          </div>
         </div>
       </div>
     </div>
