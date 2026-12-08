@@ -2895,13 +2895,26 @@ var IMP=(function(){
     if(window.qz)return Promise.resolve();if(st.carregando)return st.carregando;
     st.carregando=new Promise(function(ok,nao){var s=document.createElement('script');s.src=QZ_URL;s.onload=function(){ok();};s.onerror=function(){st.carregando=null;nao(new Error('Não deu pra baixar o QZ Tray. Confira a internet.'));};document.head.appendChild(s);});
     return st.carregando;}
-  var assinaturaPronta=false;
+  var assinaturaPronta=false,chaveP=null;
   function assinatura(){
     if(assinaturaPronta)return;assinaturaPronta=true;
-    var fn=window.BIG_SYNC&&BIG_SYNC.qz;/* opcional: função qz-assina no Supabase tira o aviso de "site não assinado" */
-    qz.security.setCertificatePromise(function(ok){if(!fn){ok();return;}fn({cert:true}).then(function(r){ok(r&&r.cert||undefined);},function(){ok();});});
+    /* certificado do Big: o arquivo override.crt vai na pasta do QZ Tray e o certificado-big-qz.txt (certificado + chave)
+       é carregado uma vez em Caixa > Impressora térmica (fica só neste computador, nunca no site). Assim o QZ confia no
+       painel e o "Allow" com "Remember this decision" passa a valer. Sem o arquivo carregado, segue como antes (anônimo). */
+    function chave(){if(!chaveP){var b=atob(cfg.qzChave),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+      chaveP=crypto.subtle.importKey('pkcs8',u.buffer,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-512'},false,['sign']);}return chaveP;}
+    qz.security.setCertificatePromise(function(ok){ok(cfg.qzCert&&cfg.qzChave?cfg.qzCert:undefined);});
     qz.security.setSignatureAlgorithm('SHA512');
-    qz.security.setSignaturePromise(function(txt){return function(ok){if(!fn){ok();return;}fn({assinar:txt}).then(function(r){ok(r&&r.assinatura||undefined);},function(){ok();});};});
+    qz.security.setSignaturePromise(function(txt){return function(ok){if(!(cfg.qzCert&&cfg.qzChave)){ok();return;}
+      chave().then(function(k){return crypto.subtle.sign('RSASSA-PKCS1-v1_5',k,new TextEncoder().encode(txt));})
+      .then(function(sig){var a=new Uint8Array(sig),t='';for(var i=0;i<a.length;i++)t+=String.fromCharCode(a[i]);ok(btoa(t));},function(){ok();});};});
+  }
+  /* lê o certificado-big-qz.txt: guarda o certificado (PEM) e a chave (PKCS8 em base64) na config deste computador */
+  function carregaCert(txt){
+    var c=/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/.exec(txt),k=/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/.exec(txt);
+    if(!c||!k)throw new Error('Esse arquivo não é o certificado-big-qz.txt.');
+    cfg.qzCert=c[0];cfg.qzChave=k[1].replace(/\s+/g,'');chaveP=null;salvaCfg();
+    try{if(window.qz&&qz.websocket.isActive())return qz.websocket.disconnect();}catch(e){}return Promise.resolve();
   }
   function conecta(){
     return carregaQZ().then(function(){
@@ -2993,6 +3006,9 @@ var IMP=(function(){
       '<h4 class="imp-h4">Cada categoria vai para</h4><div class="imp-cats">'+cats+'</div>'+
       '<div class="imp-bts"><button class="btn ambar" type="button" data-imp-acao="teste">Imprimir teste</button><button class="btn" type="button" data-imp-acao="ver" aria-expanded="'+st.prev+'">'+(st.prev?'Fechar prévia':'Ver como sai')+'</button></div>'+
       (st.prev?'<div class="imp-prevs" id="imp-prevs"></div>':'')+
+      '<h4 class="imp-h4">Parar o aviso do QZ Tray</h4>'+
+      '<p class="vazio-txt">'+(cfg.qzCert&&cfg.qzChave?'<b>Certificado do Big carregado neste computador.</b> Se o QZ perguntar mais uma vez, marque “Remember this decision” e clique em Allow.':'Carregue aqui o arquivo <b>certificado-big-qz.txt</b> (uma vez só). O <b>override.crt</b> vai na pasta do QZ Tray.')+'</p>'+
+      '<label class="btn" style="display:inline-block;cursor:pointer">'+(cfg.qzCert?'Trocar certificado':'Carregar certificado')+'<input type="file" accept=".txt,.pem" data-imp-cert="1" hidden></label>'+
       '</div></details>';}
   function poePrevias(){var box=document.getElementById('imp-prevs');if(!box)return;box.innerHTML='';
     testes(true).forEach(function(j){box.appendChild(papelEl(j.txt,j.setor==='bar'?'Bar':j.setor==='cozinha'?'Cozinha':'Conta'));});}
@@ -3002,6 +3018,8 @@ var IMP=(function(){
   var cx=document.getElementById('caixa-corpo');
   cx.addEventListener('toggle',function(e){if(e.target.id==='imp-card')window.__impAberto=e.target.open;},true);
   cx.addEventListener('change',function(e){var t=e.target;
+    if(t.dataset.impCert){var f=t.files&&t.files[0];if(!f)return;f.text().then(function(txt){return carregaCert(txt);})
+      .then(function(){toast('Certificado carregado','Agora o QZ pode lembrar o “Allow”.');redesenhaCard();if(cfg.ligada)procurar();},function(er){toast('Não carregou',er.message||String(er),true);});return;}
     if(t.dataset.imp==='ligada'){cfg.ligada=t.checked;salvaCfg();if(cfg.ligada){marcaTudoFeito();procurar();toast('Estação de impressão ligada','Os próximos pedidos saem aqui.');}else{st.erro='';aviso();toast('Estação de impressão desligada');}}
     else if(t.dataset.imp==='logo'){cfg.logo=t.checked;salvaCfg();redesenhaCard();}
     else if(t.dataset.imp){cfg[t.dataset.imp]=t.value;salvaCfg();if(t.dataset.imp==='cp'||t.dataset.imp==='modelo'){t.blur();redesenhaCard();}}
