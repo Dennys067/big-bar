@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(Bebas.ttf)}
+@font-face{font-family:Caveat;src:url(Caveat.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#0b0907;color:#f1e8d0;font-family:Bebas}
+.v{position:absolute;inset:0;display:none}
+.logo{position:absolute;mix-blend-mode:screen}
+.tag{font-family:Bebas;letter-spacing:6px;color:#ebab30}
+/* 1 fachada */
+#v1 .bg{position:absolute;inset:0;background:url(../../fotos-reais/fachada-noite.jpg) center/cover;filter:saturate(1.05) brightness(.9)}
+#v1 .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,7,.55) 0%,rgba(11,9,7,.15) 30%,rgba(11,9,7,.55) 55%,rgba(11,9,7,.96) 72%,#0b0907 100%)}
+#v1 .logo{width:600px;right:90px;top:170px}
+#v1 .t{position:absolute;right:90px;width:600px;top:790px;text-align:center}
+#v1 .t .a{font-size:64px;color:#f1e8d0;letter-spacing:3px}
+#v1 .t .b{font-family:Caveat;font-size:46px;color:#ebab30;margin-top:4px}
+/* 2 escuro */
+#v2{background:radial-gradient(ellipse at 70% 45%,#2a1d0c 0%,#120d07 45%,#080605 100%)}
+#v2 .line{position:absolute;left:0;right:0;height:300px;top:-40px}
+#v2 .logo{width:720px;right:150px;top:150px}
+#v2 .t{position:absolute;right:150px;width:720px;top:840px;text-align:center;font-size:58px;letter-spacing:8px;color:#ebab30}
+#v2 .grain{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+/* 3 petiscos */
+#v3{background:#0b0907}
+#v3 .grid{position:absolute;right:0;top:0;width:1000px;height:1080px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10px}
+#v3 .grid div{background-size:cover;background-position:center;border-radius:6px}
+#v3 .fade{position:absolute;right:0;top:0;width:1000px;height:1080px;background:linear-gradient(90deg,#0b0907 0%,rgba(11,9,7,.0) 22%),linear-gradient(0deg,rgba(11,9,7,.85) 0%,rgba(11,9,7,0) 30%)}
+#v3 .box{position:absolute;right:560px;top:0;width:0}
+#v3 .logo{width:520px;left:560px;top:120px}
+#v3 .panel{position:absolute;left:1180px;top:290px;width:620px;height:500px;background:rgba(11,9,7,.95);border:2px solid #ebab30;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#v3 .panel .logo{width:440px;left:90px;top:-10px}
+#v3 .panel .t{position:absolute;bottom:34px;width:100%;text-align:center;font-family:Caveat;font-size:50px;color:#ebab30}
+.bulb{position:absolute;width:14px;height:14px;border-radius:50%;background:#ffd47a;box-shadow:0 0 18px 8px rgba(255,190,80,.55),0 0 50px 20px rgba(235,171,48,.2)}
+</style></head><body>
+<div class="v" id="v1"><div class="bg"></div><div class="sh"></div>
+<img class="logo" src="../../identidade/logo.jpeg">
+<div class="t"><div class="a">VEM PRA BIG!</div><div class="b">Deodápolis · MS</div></div></div>
+
+<div class="v" id="v2"><svg class="line" viewBox="0 0 1920 300" preserveAspectRatio="none"><path d="M-20,60 Q480,230 960,90 T1940,80" stroke="#3a2e1e" stroke-width="3" fill="none"/></svg>
+<div id="bulbs"></div><div class="grain"></div>
+<img class="logo" src="../../identidade/logo.jpeg">
+<div class="t">VEM PRA BIG!</div></div>
+
+<div class="v" id="v3"><div class="grid">
+<div style="background-image:url(../../fotos-reais/chopp-caneca.jpg)"></div>
+<div style="background-image:url(../../fotos-reais/espeto-completo.jpg)"></div>
+<div style="background-image:url(../../fotos-reais/panceta-de-rolo-tabua.jpg)"></div>
+<div style="background-image:url(../../fotos-reais/porcao-frango-tilapia-fritas.jpg)"></div></div>
+<div class="fade"></div>
+<div class="panel"><img class="logo" src="../../identidade/logo.jpeg"><div class="t">Vem pra Big!</div></div></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'1';document.getElementById('v'+v).style.display='block';
+// bulbs along quadratic path for v2
+const b=document.getElementById('bulbs');
+function q(t,p0,p1,p2){return (1-t)*(1-t)*p0+2*(1-t)*t*p1+t*t*p2}
+for(let i=0;i<=26;i++){let x,y,t;if(i<=13){t=i/13;x=q(t,-20,480,960);y=q(t,60,230,90)}else{t=(i-13)/13;x=q(t,960,1440,1940);y=q(t,90,-50,80)}
+const d=document.createElement('div');d.className='bulb';d.style.left=(x-7)+'px';d.style.top=(y-40+8)+'px';d.style.opacity=.55+.45*Math.random();b.appendChild(d)}
+</script></body></html>
