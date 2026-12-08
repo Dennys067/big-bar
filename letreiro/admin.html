@@ -644,7 +644,7 @@ select:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--am
 .imp-papel{margin:0;background:#fff;box-sizing:border-box;padding:4mm 0 6mm;display:flex;flex-direction:column;align-items:center;box-shadow:0 1px 0 #ddd,3px 4px 0 rgba(0,0,0,.35);max-width:100%;overflow:hidden}
 .imp-papel figcaption{align-self:stretch;margin:-4mm 0 3mm;padding:.35rem .6rem;background:#efe9da;color:#1b1713;font:700 .8rem/1.2 var(--f-texto);text-transform:uppercase;letter-spacing:.08em}
 .imp-papel canvas{display:block;max-width:100%;image-rendering:auto}
-.imp-conta-box{margin-top:.6rem}.imp-conta-box #imp-conta-prev .imp-papel{margin-top:.6rem}
+.imp-conta-box{margin-top:1.3rem}.imp-conta-box summary{cursor:pointer;font:700 1rem/1.2 var(--f-placa);text-transform:uppercase;letter-spacing:.06em;color:var(--ambar)}.imp-conta-box .imp-bts{margin-top:.8rem}.imp-conta-box #imp-conta-prev .imp-papel{margin-top:.6rem}
 @media print{
   @page{margin:12mm}
   body{background:#fff;padding:0;color:#000}
@@ -3051,9 +3051,10 @@ var contaPrevAberta=false;
 var atualizaContaSemImp=atualizaConta;
 atualizaConta=function(){atualizaContaSemImp();var r=document.getElementById('conta-recibo');if(!r)return;var m=P.mesas[contaAtual];
   var box=document.getElementById('imp-conta-box');
-  if(!box){box=document.createElement('div');box.id='imp-conta-box';box.className='nao-imprime imp-conta-box';
-    box.innerHTML='<div class="imp-bts"><button type="button" class="btn claro" id="imp-conta">Imprimir conta na térmica</button><button type="button" class="btn claro" id="imp-conta-ver" aria-expanded="false">Ver como sai no papel</button></div><div id="imp-conta-prev"></div>';
-    r.parentNode.insertBefore(box,r.nextSibling);
+  if(!box){box=document.createElement('details');box.id='imp-conta-box';box.className='nao-imprime imp-conta-box parede';
+    box.innerHTML='<summary>Imprimir conta pro cliente</summary><div class="imp-bts"><button type="button" class="btn" id="imp-conta">Imprimir conta na térmica</button><button type="button" class="btn" id="imp-conta-ver" aria-expanded="false">Ver como sai no papel</button></div><div id="imp-conta-prev"></div>';
+    /* fica escondido (abre ao tocar) no fim da coluna do pagamento, pra conta e pagamento ficarem lado a lado */
+    var col=document.getElementById('conta-pagar');(col?col.parentNode:r.parentNode).appendChild(box);
     box.querySelector('#imp-conta').addEventListener('click',function(){var mm=P.mesas[contaAtual];if(!mm||!enviados(mm).length){toast('Nada pra imprimir','',true);return;}mm.impConta=Date.now();gp();toast('Conta mandada para a impressora');});
     box.querySelector('#imp-conta-ver').addEventListener('click',function(){contaPrevAberta=!contaPrevAberta;this.setAttribute('aria-expanded',String(contaPrevAberta));this.textContent=contaPrevAberta?'Fechar prévia':'Ver como sai no papel';atualizaConta();});}
   box.hidden=!(m&&enviados(m).length);
