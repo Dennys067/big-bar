@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="utf-8"><style>
+@page{size:A4;margin:16mm 15mm}
+body{font-family:Arial,Helvetica,sans-serif;font-size:11.5pt;color:#111;line-height:1.45}
+h1{background:#0B0B0B;color:#F5A51B;padding:14px 16px;margin:0 0 6px;font-size:22pt}
+.sub{color:#555;margin-bottom:14px}
+h2{border-left:8px solid #F5A51B;padding-left:10px;margin:22px 0 8px;font-size:15pt;page-break-after:avoid}
+ol li,ul li{margin:4px 0}
+code,.c{background:#f3ecd8;border:1px solid #e0d3ac;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:10.5pt}
+.box{border:2px solid #F5A51B;background:#fff8e6;padding:9px 12px;border-radius:6px;margin:10px 0;page-break-inside:avoid}
+.alerta{border-color:#c0392b;background:#fdeceb}
+table{border-collapse:collapse;width:100%;margin:8px 0;page-break-inside:avoid}
+td,th{border:1px solid #bbb;padding:6px 8px;text-align:left;font-size:10.5pt}th{background:#0B0B0B;color:#F5A51B}
+.fluxo{display:flex;gap:6px;align-items:center;margin:10px 0;font-size:10pt}
+.fluxo div{background:#0B0B0B;color:#F1E8CF;padding:8px 10px;border-radius:5px;text-align:center;flex:1}
+.fluxo span{font-weight:bold;color:#F5A51B;font-size:16pt}
+.ck li{list-style:none}.ck li:before{content:"☐  ";font-size:13pt}
+.pb{page-break-before:always}
+</style></head><body>
+<h1>Big Bar: mudar para o Render + domínio</h1>
+<div class="sub">Guia rápido · dezembro/2026 · Hoje o site está em <code>dennys067.github.io/big-bar/letreiro/</code></div>
+
+<div class="fluxo"><div>1. Render<br>(site no ar)</div><span>›</span><div>2. Ajustar painel<br>e Supabase</div><span>›</span><div>3. Comprar<br>domínio</div><span>›</span><div>4. Apontar DNS<br>+ HTTPS</div><span>›</span><div>5. QR Codes<br>e GitHub Pages</div></div>
+
+<div class="box"><b>Bom saber antes:</b> o site é só arquivos (HTML/JS) e o banco é o Supabase. Por isso o tipo certo no Render é <b>Static Site</b>. Atenção: no Render o Static Site é <b>grátis</b>; o plano de US$ 7 (Starter) é para "Web Service", que este site não precisa. Se quiser mesmo pagar US$ 7 (máquina sempre ligada), dá, mas não muda nada para o bar. Faça tudo com o GitHub Pages ainda ligado: o bar não para.</div>
+
+<h2>1. Colocar o site no Render (15 min)</h2>
+<ol>
+<li>Entre em <code>dashboard.render.com</code> e clique <b>Sign in with GitHub</b> (conta Dennys067).</li>
+<li>Clique <b>+ New</b> → <b>Static Site</b>.</li>
+<li>Em "Connect a repository", libere o acesso ao repositório <code>Dennys067/big-bar</code> e escolha ele.</li>
+<li>Preencha:
+<table><tr><th>Campo</th><th>O que colocar</th></tr>
+<tr><td>Name</td><td><code>bigbar</code> (vira <code>bigbar.onrender.com</code>; se estiver ocupado, use outro)</td></tr>
+<tr><td>Branch</td><td><code>main</code></td></tr>
+<tr><td>Root Directory</td><td>deixe <b>vazio</b></td></tr>
+<tr><td>Build Command</td><td>deixe <b>vazio</b> (ou <code>echo ok</code> se ele exigir)</td></tr>
+<tr><td>Publish Directory</td><td><code>.</code> (um ponto)</td></tr></table></li>
+<li>Clique <b>Deploy Static Site</b>. Espere aparecer <b>Live</b> (1 a 3 min).</li>
+<li>Vá em <b>Redirects/Rewrites</b> → <b>Add Rule</b>: Source <code>/</code> · Destination <code>/letreiro/</code> · Action <b>Redirect</b>. Salve. Assim quem abrir só o domínio cai no site do bar.</li>
+<li><b>Teste:</b> abra <code>https://bigbar.onrender.com/letreiro/</code> e <code>.../letreiro/admin.html</code>. Faça login e veja se mesas/cardápio aparecem.</li>
+</ol>
+<div class="box">Toda vez que algo for enviado para a branch <code>main</code> no GitHub, o Render atualiza sozinho (Auto-Deploy fica ligado).</div>
+
+<h2>2. Comprar o domínio no registro.br (10 min)</h2>
+<ol>
+<li>Entre em <code>registro.br</code>, pesquise <code>bigbareprosa.com.br</code> (ou o nome que a dona quiser).</li>
+<li>Se estiver livre: <b>Registrar</b>. O titular deve ser a <b>dona do bar (CPF ou CNPJ dela)</b>, não você. Ela pode criar a conta e te dar acesso, ou você cria no nome dela.</li>
+<li>Pague (cerca de R$ 40/ano; Pix libera rápido). Espere o status ficar <b>Publicado</b>.</li>
+</ol>
+
+<h2 class="pb">3. Ligar o domínio no Render</h2>
+<ol>
+<li>No Render, no Static Site → <b>Settings</b> → <b>Custom Domains</b> → <b>Add Custom Domain</b>.</li>
+<li>Adicione <code>bigbareprosa.com.br</code>. O Render adiciona sozinho o <code>www.bigbareprosa.com.br</code> também.</li>
+<li>Ele mostra os registros que você deve criar. Normalmente são estes:</li></ol>
+<table><tr><th>Tipo</th><th>Nome (no registro.br)</th><th>Valor</th></tr>
+<tr><td>A</td><td><i>(vazio)</i> = o próprio bigbareprosa.com.br</td><td><code>216.24.57.1</code></td></tr>
+<tr><td>CNAME</td><td><code>www</code></td><td><code>bigbar.onrender.com</code> (o seu endereço do Render)</td></tr></table>
+<p style="font-size:10pt;color:#555">Se o Render mostrar valores diferentes, use os dele. Não crie registro AAAA.</p>
+
+<h2>4. Apontar o DNS no registro.br</h2>
+<ol>
+<li>No registro.br, clique no domínio → seção <b>DNS</b> → <b>Configurar zona DNS</b>.</li>
+<li>Se perguntar, escolha <b>"Utilizar os servidores DNS do Registro.br"</b> e confirme (pode levar alguns minutos para liberar a edição).</li>
+<li>Clique <b>Nova entrada</b> e crie os dois registros da tabela acima (A e CNAME). <b>Salvar alterações</b>.</li>
+<li>Volte ao Render → Custom Domains → <b>Verify</b>. Pode levar de 10 min a algumas horas. Quando ficar <b>Verified</b>, o Render cria o <b>HTTPS (cadeado)</b> sozinho, sem fazer nada.</li>
+<li><b>Teste:</b> <code>https://bigbareprosa.com.br</code> deve abrir o site do bar.</li>
+</ol>
+
+<h2>5. Ajustes obrigatórios depois do domínio</h2>
+<p><b>a) Supabase (senão o login por link e o "esqueci a senha" voltam pro endereço antigo)</b></p>
+<ol>
+<li><code>supabase.com</code> → projeto <b>big-bar-e-prosa</b> → <b>Authentication</b> → <b>URL Configuration</b>.</li>
+<li><b>Site URL</b>: <code>https://bigbareprosa.com.br/letreiro/admin.html</code></li>
+<li><b>Redirect URLs</b> → Add URL: <code>https://bigbareprosa.com.br/**</code> e <code>https://www.bigbareprosa.com.br/**</code>. Deixe o github.io lá até desligar o Pages. Save.</li>
+<li>CORS: não precisa mexer (a chave pública do Supabase aceita qualquer site).</li>
+</ol>
+<p><b>b) Dois endereços escritos no código</b> (links de convite e "nova senha" da tela Equipe):</p>
+<table><tr><th>Onde</th><th>Trocar</th></tr>
+<tr><td>GitHub: <code>letreiro/big-sync.js</code> (linha ~694, <code>PAINEL_URL</code>)</td><td rowspan="2"><code>https://dennys067.github.io/big-bar/letreiro/admin.html</code><br>por<br><code>https://bigbareprosa.com.br/letreiro/admin.html</code></td></tr>
+<tr><td>Supabase: <b>Edge Functions</b> → <b>equipe</b> → Code (linha 12, <code>PAINEL</code>) → <b>Deploy</b></td></tr>
+<tr><td>GitHub: <code>letreiro/index.html</code> linha 16 (<code>og:image</code>, foto que aparece no WhatsApp)</td><td>mesma troca do começo do endereço</td></tr></table>
+<p style="font-size:10pt">No GitHub: abra o arquivo → lápis (Edit) → troque → <b>Commit changes</b> na main. Em <code>letreiro/admin.html</code> procure <code>big-sync.js?v=</code> e mude o número (ex.: <code>?v=dominio1</code>) para os celulares pegarem a versão nova.</p>
+
+<p><b>c) QR Codes das mesas</b> — o QR é gerado com o endereço de onde o painel está aberto. Os QR já impressos apontam para o <b>github.io</b>.</p>
+<ol><li>Abra o painel <b>pelo domínio novo</b> (<code>bigbareprosa.com.br/letreiro/admin.html</code>), gere e imprima os QR de novo, e troque nas mesas.</li>
+<li>Até trocar todos, <b>não desligue o GitHub Pages</b> (os QR antigos continuam funcionando).</li></ol>
+
+<p><b>d) Impressora (QZ Tray)</b> — o certificado não depende do endereço. Mas no computador do caixa, na 1ª impressão pelo domínio novo, o QZ Tray pode perguntar se confia no site: marque <b>Remember</b> e <b>Allow</b>. Troque também o favorito/atalho do navegador do caixa e dos garçons para o endereço novo (o login é por site: <b>todos vão precisar entrar de novo</b> uma vez).</p>
+
+<h2 class="pb">6. E o GitHub Pages?</h2>
+<ul>
+<li>Deixe ligado <b>1 a 2 semanas</b>, até todos os QR e atalhos estarem no domínio novo.</li>
+<li>Depois: GitHub → repositório big-bar → <b>Settings</b> → <b>Pages</b> → <b>Unpublish site</b> (ou Source = None).</li>
+<li>Por último, tire o <code>dennys067.github.io/**</code> das Redirect URLs do Supabase.</li>
+<li>O repositório continua: é dele que o Render puxa o site. <b>Não apague.</b></li>
+</ul>
+
+<h2>Checklist final</h2>
+<ul class="ck">
+<li>Site abre em <code>https://bigbareprosa.com.br</code> com cadeado (e com www também)</li>
+<li>Painel abre e o login funciona em <code>/letreiro/admin.html</code></li>
+<li>Mesa aberta no celular do garçom aparece no caixa (sincronizando)</li>
+<li>URL Configuration do Supabase com o domínio novo</li>
+<li><code>PAINEL_URL</code> (GitHub) e <code>PAINEL</code> (função equipe) trocados</li>
+<li>Gerar link de convite em Equipe → link abre no domínio novo</li>
+<li>Impressora térmica imprimiu um pedido teste</li>
+<li>QR Codes novos impressos e testados com o celular</li>
+<li>Atalhos/favoritos do caixa e garçons trocados</li>
+<li>GitHub Pages desligado só depois de tudo isso</li>
+</ul>
+
+<h2>Deu problema?</h2>
+<table><tr><th>Sintoma</th><th>O que fazer</th></tr>
+<tr><td>Render: "Deploy failed"</td><td>Confira Publish Directory = <code>.</code> e Build Command vazio ou <code>echo ok</code>. Clique Manual Deploy → Deploy latest commit.</td></tr>
+<tr><td>Página 404 no Render</td><td>Lembre do <code>/letreiro/</code> no endereço. Confira a regra de Redirect do passo 1.</td></tr>
+<tr><td>Domínio não verifica</td><td>Espere (até 24 h no pior caso). Confira no registro.br: A = 216.24.57.1, CNAME www = seu .onrender.com, sem AAAA. Teste em <code>dnschecker.org</code>.</td></tr>
+<tr><td>Sem cadeado / "não seguro"</td><td>O HTTPS só sai depois do "Verified". Espere uns minutos após verificar.</td></tr>
+<tr><td>Painel abre mas não carrega dados</td><td>Saia e entre de novo. Ctrl+Shift+R para limpar a versão velha. Veja se o Supabase está no ar (painel do Supabase).</td></tr>
+<tr><td>Link de convite/senha abre o github.io</td><td>Faltou trocar <code>PAINEL</code> na função equipe (Deploy) ou o <code>PAINEL_URL</code> no big-sync.js.</td></tr>
+<tr><td>"Esqueci a senha" dá erro de redirect</td><td>Falta o domínio nas Redirect URLs do Supabase.</td></tr>
+<tr><td>QR abre site antigo</td><td>QR foi gerado pelo github.io: gere de novo abrindo o painel pelo domínio novo.</td></tr>
+<tr><td>Deu tudo errado no dia</td><td>Nada se perde: o GitHub Pages continua no ar com o mesmo banco. Use o endereço antigo e tente depois.</td></tr></table>
+</body></html>
