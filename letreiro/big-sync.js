@@ -136,7 +136,9 @@ function juntaCaixa(meu,banco){
   if(!gm){
     if(banco.data&&meu.data&&banco.data>meu.data)return banco; /* aparelho com caixa velho não volta o caixa do banco pra trás */
     if(banco.data!==meu.data)return meu;}
-  j=JSON.parse(JSON.stringify(meu));var ids2={};(j.vendas||[]).forEach(function(v){ids2[v.id]=1;});
+  j=JSON.parse(JSON.stringify(meu));
+  if((+banco.contadoTs||0)>(+meu.contadoTs||0))['contado','contadoEm','contadoPor','contadoTs'].forEach(function(k){j[k]=banco[k];}); /* contagem da gaveta: vale a mais recente */
+  var ids2={};(j.vendas||[]).forEach(function(v){ids2[v.id]=1;});
   (banco.vendas||[]).forEach(function(v){if(!ids2[v.id])j.vendas.push(v);});
   var ms2={};(j.movs||[]).forEach(function(m){ms2[canon(m)]=1;});(banco.movs||[]).forEach(function(m){if(!ms2[canon(m)])j.movs.push(m);});
   return j;}

@@ -471,6 +471,10 @@ select:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--am
 .top5{list-style:none;margin:0;padding:0;counter-reset:t}
 .top5 li{counter-increment:t}
 .top5 li .rl span:first-child::before{content:counter(t) ". ";font-weight:800;color:var(--ambar-tinta)}
+.fech-contar{max-width:560px;margin:0 0 1rem}
+.fech-res{margin:.2rem 0 .8rem;font:600 1.1rem/1.3 var(--f-texto)}
+.fech-res b{color:var(--ambar);text-transform:uppercase;font-family:var(--f-placa);letter-spacing:.03em}
+.fech-res.falta b{color:#ff8a7a}
 .imprimir-nota{margin:.6rem 0 0;font:500 1rem/1.35 var(--f-texto);color:#5a4e42;max-width:560px}
 
 /* ---------- equipe ---------- */
@@ -1126,7 +1130,7 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
 <div id="qr-imprimir" aria-hidden="true"></div>
 
 <script src="sb/supabase.js?v=cfaa3cbd"></script>
-<script src="big-sync.js?v=3d968c6f"></script>
+<script src="big-sync.js?v=cb012fb5"></script>
 <script>
 window.__bigApp=function(){
 'use strict';
@@ -1828,7 +1832,7 @@ function renderCaixa(){
     h+='<form class="parede" id="cx-abrir" novalidate><h3>Abrir o caixa</h3><p class="vazio-txt" style="margin-top:0">Conte o dinheiro da gaveta antes de começar.</p>'+
       '<label class="campo"><span>Troco inicial (R$)</span><input type="text" inputmode="decimal" id="cx-troco" class="valor-in" placeholder="0,00" autocomplete="off"></label>'+
       '<button class="btn ambar" type="submit" style="width:100%">Abrir caixa</button>'+
-      (P.historico.length?'<p class="vazio-txt">Último fechamento: '+esc(P.historico[0].data)+' · '+R(P.historico[0].total)+' em '+plural(P.historico[0].n,'conta','contas')+'.</p>':'')+'</form>';
+      (P.historico.length?'<p class="vazio-txt">Último fechamento: '+esc(P.historico[0].data)+' · '+R(P.historico[0].total)+' em '+plural(P.historico[0].n,'conta','contas')+(P.historico[0].contado!=null?' · caixa contado '+R(P.historico[0].contado)+' ('+difTxt(P.historico[0].dif)+')':'')+'.</p>':'')+'</form>';
   }else{
     h+='<p class="cx-status"><span>Caixa aberto às <b>'+esc(c.abertoEm)+'</b> por '+esc(c.abertoPor)+'</span><span>Vendido hoje <b>'+R(t.tot)+'</b></span><span><b>'+t.n+'</b> contas</span></p>';
   }
@@ -1966,20 +1970,36 @@ function renderFechamento(){
     '<div class="rl"><span>+ Suprimentos</span><span class="v">'+R(t.sup)+'</span></div>'+
     '<div class="rl neg"><span>− Sangrias</span><span class="v">− '+R(t.sang)+'</span></div>'+
     '<div class="rl tot"><span>Esperado na gaveta</span><span class="v">'+R(t.gaveta)+'</span></div>'+
+    linhasContado(c,t)+
     (c.movs.length?'<h4>Sangrias e suprimentos</h4>'+c.movs.map(function(m){return '<div class="rl'+(m.tipo==='sangria'?' neg':'')+'"><span>'+esc(m.hora)+' · '+(m.tipo==='sangria'?'Sangria':'Suprimento')+(m.motivo?' · '+esc(m.motivo):'')+'</span><span class="v">'+(m.tipo==='sangria'?'− ':'+ ')+R(m.valor)+'</span></div>';}).join(''):'')+
     '<h4>Top 5 itens vendidos</h4>'+(t5.length?'<ol class="top5">'+t5.map(function(i){return '<li><div class="rl"><span>'+esc(i.n)+'</span><span class="v">'+i.q+' un · '+R(i.v)+'</span></div></li>';}).join('')+'</ol>':'<p class="claro-txt">Nenhuma venda ainda.</p>')+
     '<h4>Vendas por garçom</h4>'+(Object.keys(gs).length?Object.keys(gs).sort(function(a,b){return gs[b]-gs[a];}).map(function(g){return '<div class="rl"><span>'+esc(g)+'</span><span class="v">'+R(gs[g])+'</span></div>';}).join(''):'<p class="claro-txt">—</p>')+
   '</div>';
+  if(c.aberto)h+='<form class="parede fech-contar nao-imprime" id="f-contar" novalidate><h3>Conferir a gaveta</h3><p class="vazio-txt" style="margin-top:0">Conte o dinheiro que tem no caixa agora e digite aqui. O sistema mostra se sobrou ou faltou.</p>'+
+    '<label class="campo"><span>Dinheiro contado no caixa (R$)</span><input type="text" inputmode="decimal" id="f-contado" class="valor-in" placeholder="0,00" autocomplete="off" value="'+(c.contado!=null?numBR(c.contado):'')+'"></label>'+
+    (c.contado!=null?'<p class="fech-res'+(c.contado<t.gaveta?' falta':'')+'" role="status">Esperado '+R(t.gaveta)+' · <b>'+esc(difTxt(c.contado-t.gaveta))+'</b></p>':'')+
+    '<button class="btn ambar" type="submit" style="width:100%">'+(c.contado!=null?'Corrigir contagem':'Conferir')+'</button></form>';
   h+='<div class="fech-acoes nao-imprime">'+(c.aberto?'<button class="btn perigo" type="button" data-acao="f-encerrar" aria-expanded="'+encerrarAberto+'" aria-controls="f-certeza">Encerrar o dia</button>':'<span class="claro-txt">Caixa fechado.</span>')+
     '<a class="lnk" href="#caixa">Voltar ao caixa</a>'+
-    (encerrarAberto?'<div class="certeza" id="f-certeza"><p>Fecha o caixa e zera as vendas de hoje (o resumo fica guardado). Tem certeza?</p><button class="btn perigo" type="button" data-acao="f-encerrar-sim">Sim, encerrar</button><button class="btn claro" type="button" data-acao="f-encerrar">Cancelar</button></div>':'')+'</div>'+
+    (encerrarAberto?'<div class="certeza" id="f-certeza"><p>'+(c.contado==null?'<b>Você ainda não informou o dinheiro contado no caixa.</b> Se encerrar assim, fica sem a conferência. ':'Contado no caixa: <b>'+R(c.contado)+'</b> ('+esc(difTxt(c.contado-t.gaveta))+'). ')+'Fecha o caixa e zera as vendas de hoje (o resumo fica guardado). Tem certeza?</p><button class="btn perigo" type="button" data-acao="f-encerrar-sim">Sim, encerrar</button><button class="btn claro" type="button" data-acao="f-encerrar">Cancelar</button></div>':'')+'</div>'+
     '<p class="imprimir-nota nao-imprime">Pra imprimir, use “Imprimir” do navegador: só o resumo acima sai no papel.</p>';
   document.getElementById('fech-corpo').innerHTML=h;
 }
+function difTxt(d){return d>0?'sobrou '+R(d):d<0?'faltou '+R(-d):'bateu certinho';}
+function linhasContado(c,t){if(c.contado==null)return '';var d=c.contado-t.gaveta;
+  return '<div class="rl forte"><span>Contado no caixa</span><span class="v">'+R(c.contado)+'</span>'+(c.contadoEm?'<span class="d">contado às '+esc(c.contadoEm)+(c.contadoPor?' por '+esc(c.contadoPor):'')+'</span>':'')+'</div>'+
+    '<div class="rl forte'+(d<0?' neg':'')+' dif-gaveta"><span>'+(d>0?'Sobrou':d<0?'Faltou':'Diferença')+'</span><span class="v">'+(d<0?'− ':d>0?'+ ':'')+R(Math.abs(d))+(d===0?' · bateu':'')+'</span></div>';}
+document.getElementById('fech-corpo').addEventListener('submit',function(e){
+  if(e.target.id!=='f-contar')return;e.preventDefault();var inp=document.getElementById('f-contado');
+  if(!inp.value.trim()){toast('Falta o valor','Digite quanto tem de dinheiro no caixa',true);inp.focus();return;}
+  var c=P.caixa,pf=PF();c.contado=cent(inp.value);c.contadoEm=agora();c.contadoPor=pf.nome||pf.tipo||'';c.contadoTs=Date.now();gp();
+  var t=totaisDia(),d=c.contado-t.gaveta;renderFechamento();
+  toast(d===0?'Bateu certinho!':d>0?'Sobrou '+R(d):'Faltou '+R(-d),'Contado '+R(c.contado)+' · esperado '+R(t.gaveta),d<0);
+  var x=document.querySelector('#fechamento-recibo .dif-gaveta');if(x)x.scrollIntoView({block:'center'});});
 document.getElementById('fech-corpo').addEventListener('click',function(e){
   var b=e.target.closest('[data-acao]');if(!b)return;
   if(b.dataset.acao==='f-encerrar'){encerrarAberto=!encerrarAberto;renderFechamento();var x=document.querySelector(encerrarAberto?'[data-acao="f-encerrar-sim"]':'[data-acao="f-encerrar"]');if(x)x.focus();}
-  else if(b.dataset.acao==='f-encerrar-sim'){anotaVendidos();var t=totaisDia();var idDia=window.BIG_SYNC?BIG_SYNC.arquivarDia(JSON.parse(JSON.stringify({caixa:P.caixa,cancelados:P.cancelados||[],fechadoPor:PF().nome||PF().tipo,fechadoEm:new Date().toISOString()}))):null;if(idDia&&BIG_SYNC.podeFin()){F.importados=(F.importados||[]).concat(idDia);}if(typeof finFecharDia==='function'&&(!window.BIG_SYNC||BIG_SYNC.podeFin()))finFecharDia();P.historico.unshift({data:new Date().toLocaleDateString('pt-BR'),total:t.tot,n:t.n,gaveta:t.gaveta});P.historico=P.historico.slice(0,30);
+  else if(b.dataset.acao==='f-encerrar-sim'){anotaVendidos();var t=totaisDia();var idDia=window.BIG_SYNC?BIG_SYNC.arquivarDia(JSON.parse(JSON.stringify({caixa:P.caixa,cancelados:P.cancelados||[],fechadoPor:PF().nome||PF().tipo,fechadoEm:new Date().toISOString()}))):null;if(idDia&&BIG_SYNC.podeFin()){F.importados=(F.importados||[]).concat(idDia);}if(typeof finFecharDia==='function'&&(!window.BIG_SYNC||BIG_SYNC.podeFin()))finFecharDia();var hz={data:new Date().toLocaleDateString('pt-BR'),total:t.tot,n:t.n,gaveta:t.gaveta};if(P.caixa.contado!=null){hz.contado=P.caixa.contado;hz.dif=P.caixa.contado-t.gaveta;}P.historico.unshift(hz);P.historico=P.historico.slice(0,30);
     P.caixa={data:hojeStr(),ger:Date.now(),aberto:false,abertoEm:'',abertoPor:'',troco:0,vendas:[],movs:[]};P.cancelados=[];P.cancGer=Date.now();ultimaVenda=null;encerrarAberto=false;gp();toast('Dia encerrado!','Total '+R(t.tot));location.hash='#caixa';}
 });
 
