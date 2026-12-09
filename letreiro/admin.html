@@ -471,6 +471,16 @@ select:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--am
 .top5{list-style:none;margin:0;padding:0;counter-reset:t}
 .top5 li{counter-increment:t}
 .top5 li .rl span:first-child::before{content:counter(t) ". ";font-weight:800;color:var(--ambar-tinta)}
+.conta-lancar{margin-top:1.3rem}
+.conta-lancar .cl-ja{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem}
+.conta-lancar .cl-ja button{appearance:none;border:2px solid var(--ambar);background:transparent;color:var(--creme);font:700 1rem/1.1 var(--f-texto);padding:.55rem .7rem;cursor:pointer;min-height:44px}
+.conta-lancar .cl-ja button b{color:var(--ambar);margin-right:.25rem}
+.conta-lancar .pick-grade{margin:.5rem 0 .9rem}
+.conta-lancar .cl-avulso{display:grid;grid-template-columns:minmax(0,1fr) 8.5rem;gap:.6rem;align-items:end;border-top:2px dashed rgba(241,232,207,.4);padding-top:.9rem}
+.conta-lancar .cl-avulso .campo{margin:0}
+.conta-lancar .cl-avulso .btn{grid-column:1/-1}
+.conta-lancar .cl-ultimo{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin:0 0 .8rem;font:600 1rem/1.3 var(--f-texto)}
+.conta-lancar .cl-desfaz{appearance:none;background:transparent;border:2px solid var(--creme);color:var(--creme);font:800 .85rem/1 var(--f-placa);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .7rem;min-height:40px;cursor:pointer}
 .fech-contar{max-width:560px;margin:0 0 1rem}
 .fech-res{margin:.2rem 0 .8rem;font:600 1.1rem/1.3 var(--f-texto)}
 .fech-res b{color:var(--ambar);text-transform:uppercase;font-family:var(--f-placa);letter-spacing:.03em}
@@ -1013,7 +1023,7 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
     <div class="tela-cab"><h2 class="faixa" id="h-conta" tabindex="-1">Conta</h2><p class="dica" id="conta-sub"></p></div>
     <div id="conta-aviso"></div>
     <div class="conta-grade">
-      <div class="recibo" id="conta-recibo"></div>
+      <div><div class="recibo" id="conta-recibo"></div><div class="parede conta-lancar" id="conta-lancar"></div></div>
       <div>
         <div class="parede" id="conta-pagar">
           <h3>Pagamento</h3>
@@ -1883,7 +1893,8 @@ function renderConta(idm){
   if(nv.length)av+='<p class="conta-aviso">'+plural(qtdDe(nv),'item novo ainda não foi enviado','itens novos ainda não foram enviados')+' e não '+(qtdDe(nv)>1?'entram':'entra')+' na conta. <a href="#mesa/'+encodeURIComponent(idm)+'">Ver comanda</a></p>';
   if(!P.caixa.aberto)av+='<p class="conta-aviso">O caixa está fechado. <a href="#caixa">Abra o caixa</a> pra poder receber.</p>';
   document.getElementById('conta-aviso').innerHTML=av;
-  atualizaConta();
+  if(clMesa!==idm){clMesa=idm;clBusca='';clUltimo=null;}
+  atualizaConta();renderContaLancar();
 }
 function atualizaConta(){
   var m=P.mesas[contaAtual];if(!m)return;var c=contaCalc(m);
@@ -1941,6 +1952,49 @@ tc.addEventListener('click',function(e){
     toast('Conta fechada!',c.troco?'Troco: '+R(c.troco):venda.mesa+' liberada');location.hash='#caixa';}
 });
 tc.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='c-valor'){e.preventDefault();}});
+
+/* ---------- Caixa: lançar item direto na conta (do cardápio, +1 do que já tem, ou avulso) ---------- */
+var clMesa=null,clBusca='',clUltimo=null;
+function clAchados(){var q=normal(clBusca.trim());if(!q)return [];var r=[];
+  S.cardapio.forEach(function(c){c.grupos.forEach(function(g){g.itens.forEach(function(i){if(i.nome&&normal(i.nome+' '+(g.nome||'')).indexOf(q)>=0)r.push(i);});});});return r.slice(0,12);}
+function clBotoes(lista){return '<div class="pick-grade">'+lista.map(function(i){var pc=cent(i.preco);
+  return '<button type="button" class="pick-it" data-acao="cl-add" data-i="'+i.id+'"'+(i.esgotado?' disabled':'')+'><span class="n">'+esc(i.nome)+'</span>'+(i.esgotado?'<span class="esg">Esgotado hoje</span>':pc?'<span class="p">'+R(pc)+'</span>':'<span class="p sem">sem preço</span>')+'</button>';}).join('')+'</div>';}
+function renderContaLancar(){
+  var box=document.getElementById('conta-lancar'),m=P.mesas[contaAtual];if(!box||!m)return;
+  var ja={},ordem=[];enviados(m).forEach(function(l){if(l.adic&&l.adic.length||l.sabor)return;var k=(l.iid||'')+'|'+l.nome+'|'+l.preco;if(!ja[k]){ja[k]=l;ordem.push(k);}});
+  var h='<h3>Lançar na conta</h3>';
+  if(clUltimo)h+='<p class="cl-ultimo" role="status"><span>Lançado: <b>1× '+esc(clUltimo.nome)+'</b> · '+R(clUltimo.preco)+'</span><button class="cl-desfaz" type="button" data-acao="cl-desfaz">Desfazer</button></p>';
+  if(ordem.length)h+='<p class="pick-sub">Mais um do que já está na conta</p><div class="cl-ja">'+ordem.map(function(k){var l=ja[k];return '<button type="button" data-acao="cl-mais1" data-k="'+esc(k)+'"><b>+1</b>'+esc(l.nome)+'</button>';}).join('')+'</div>';
+  h+='<label class="campo"><span>Buscar no cardápio</span><input type="search" id="cl-busca" placeholder="Ex.: heineken, batata..." autocomplete="off" value="'+esc(clBusca)+'"></label><div id="cl-achados"></div>';
+  h+='<form class="cl-avulso" id="cl-avulso" novalidate><label class="campo"><span>Item avulso (fora do cardápio)</span><input type="text" id="cl-nome" placeholder="Ex.: gelo, taxa da rolha" autocomplete="off"></label>'+
+    '<label class="campo"><span>Preço (R$)</span><input type="text" inputmode="decimal" id="cl-preco" placeholder="0,00" autocomplete="off"></label>'+
+    '<button class="btn ambar" type="submit">Lançar avulso na conta</button></form>';
+  box.innerHTML=h;renderClAchados();}
+function renderClAchados(){var el=document.getElementById('cl-achados');if(!el)return;
+  if(!clBusca.trim()){var r=typeof maisPedidos==='function'?maisPedidos(6):{itens:[]};el.innerHTML=r.itens.length?'<p class="pick-sub">Mais pedidos</p>'+clBotoes(r.itens):'';return;}
+  var a=clAchados();el.innerHTML=a.length?clBotoes(a):'<p class="pick-vazio">Nada com “'+esc(clBusca)+'” no cardápio. Lance como item avulso abaixo.</p>';}
+function clLanca(m,l){var pf=PF();l.env=true;l.hora=agora();l.por=pf.nome||m.garcom||'';l.caixa=1;m.itens.push(l);
+  if(typeof baixaEstoque==='function')baixaEstoque([l]);gp();clUltimo={mesa:m.id,id:l.id,nome:l.nome,preco:l.preco};
+  atualizaConta();renderContaLancar();toast('Lançado na conta','1× '+l.nome+' · '+R(l.preco));}
+var clBox=document.getElementById('conta-lancar');
+clBox.addEventListener('input',function(e){if(e.target.id==='cl-busca'){clBusca=e.target.value;renderClAchados();}});
+clBox.addEventListener('click',function(e){var b=e.target.closest('[data-acao]');if(!b||b.disabled)return;e.stopPropagation();
+  var m=P.mesas[contaAtual];if(!m){toast('Essa conta já foi fechada','',true);return;}if(travado('cl'+b.dataset.acao+(b.dataset.i||b.dataset.k||'')))return;
+  if(b.dataset.acao==='cl-add'){var r=infoItem(b.dataset.i);if(!r)return;if(r.i.esgotado){toast('Esgotado hoje','',true);return;}var pc=cent(r.i.preco);
+    if(!pc){toast('Item sem preço','Lance como item avulso com o preço.',true);var n=document.getElementById('cl-nome');n.value=r.i.nome;document.getElementById('cl-preco').focus();return;}
+    var esp=r.c.id==='espetos'&&!/adicion/i.test(r.g.nome),combo=r.c.id==='espetos'&&/combo/i.test(r.g.nome);
+    clLanca(m,ln(r.i.nome,pc,1,{iid:r.i.id,esp:esp,combo:combo}));}
+  else if(b.dataset.acao==='cl-mais1'){var k=b.dataset.k,o=null;enviados(m).forEach(function(l){if(!o&&(l.iid||'')+'|'+l.nome+'|'+l.preco===k)o=l;});if(!o)return;
+    clLanca(m,ln(o.nome,o.preco,1,{iid:o.iid,esp:o.esp,combo:o.combo}));}
+  else if(b.dataset.acao==='cl-desfaz'){if(!clUltimo||clUltimo.mesa!==m.id)return;var ix=-1;m.itens.forEach(function(l,i){if(l.id===clUltimo.id)ix=i;});
+    if(ix>=0){var tirado=m.itens.splice(ix,1)[0];if(typeof F!=='undefined'&&F.estoque){F.estoque.forEach(function(x){if(normal(x.nome)===normal(tirado.nome))x.qtd+=tirado.qtd;});gf();}gp();toast('Desfeito',tirado.nome+' saiu da conta');}
+    clUltimo=null;atualizaConta();renderContaLancar();}
+});
+clBox.addEventListener('submit',function(e){if(e.target.id!=='cl-avulso')return;e.preventDefault();e.stopPropagation();
+  var m=P.mesas[contaAtual];if(!m)return;var nm=document.getElementById('cl-nome').value.trim(),pc=cent(document.getElementById('cl-preco').value);
+  if(!nm){toast('Falta o nome do item','',true);document.getElementById('cl-nome').focus();return;}
+  if(!pc){toast('Falta o preço','',true);document.getElementById('cl-preco').focus();return;}
+  clLanca(m,ln(nm,pc,1,{}));});
 
 /* ---------- Fechamento ---------- */
 var encerrarAberto=false;
@@ -2335,15 +2389,20 @@ function finAcerto(){
 }
 
 /* 8. Estoque */
+function estOpcoes(){var tem={};F.estoque.forEach(function(e){tem[normal(e.nome)]=1;});
+  var h=F.estoque.length?'<optgroup label="Já no estoque">'+F.estoque.map(function(e){return '<option value="'+e.id+'">'+esc(e.nome)+' ('+e.qtd+' un)</option>';}).join('')+'</optgroup>':'';
+  S.cardapio.forEach(function(c){var o=[];c.grupos.forEach(function(g){g.itens.forEach(function(i){var n=normal(i.nome);if(!i.nome||tem[n])return;tem[n]=1;o.push('<option value="c:'+esc(i.id)+'">'+esc(i.nome)+'</option>');});});
+    if(o.length)h+='<optgroup label="'+esc(c.nome||'Cardápio')+'">'+o.join('')+'</optgroup>';});
+  return h;}
 function finEstoque(){
   var baixos=F.estoque.filter(function(e){return e.qtd<=e.min;});
   var h=baixos.length?'<p class="alerta-est" role="status"><strong>Acabando:</strong> '+baixos.map(function(e){return esc(e.nome)+' ('+e.qtd+')';}).join(', ')+'</p>':'';
-  h+='<div class="fin-grade"><div class="parede"><h3>Bebidas</h3><p class="vazio-txt" style="margin-top:0">Baixa sozinho quando o garçom envia o pedido. Use − e + pra acertar a contagem.</p><ul class="est-lista">'+F.estoque.map(function(e){var bx=e.qtd<=e.min,w=Math.min(100,Math.round(e.qtd/Math.max(1,e.min*2)*100));
+  h+='<div class="fin-grade"><div class="parede"><h3>Bebidas</h3><p class="vazio-txt" style="margin-top:0">Baixa sozinho quando o garçom envia o pedido. Use − e + pra acertar a contagem.</p>'+(F.estoque.length?'':'<p class="vazio-txt">Nada no estoque ainda. Lance a primeira entrada ao lado escolhendo o item do cardápio.</p>')+'<ul class="est-lista">'+F.estoque.map(function(e){var bx=e.qtd<=e.min,w=Math.min(100,Math.round(e.qtd/Math.max(1,e.min*2)*100));
     return '<li class="est'+(bx?' baixo':'')+'" data-e="'+e.id+'"><span class="n">'+esc(e.nome)+(bx?'<span class="tag">Acabando</span>':'')+'</span><span class="m">Mínimo '+e.min+' un</span>'+
       '<span class="passo" role="group" aria-label="Quantidade de '+esc(e.nome)+'"><button type="button" data-acao="es-menos" aria-label="Menos um">−</button><output>'+e.qtd+'</output><button type="button" data-acao="es-mais" aria-label="Mais um">+</button></span><span class="barra" aria-hidden="true"><i style="width:'+w+'%"></i></span></li>';}).join('')+'</ul></div>';
   h+='<form class="parede fin-form" id="es-form" novalidate><h3>Entrada (compra)</h3>'+
-    '<label class="campo"><span>Bebida</span><select id="es-item">'+F.estoque.map(function(e){return '<option value="'+e.id+'">'+esc(e.nome)+'</option>';}).join('')+'<option value="novo">+ Outra bebida…</option></select></label>'+
-    '<label class="campo" id="es-novo-campo" hidden><span>Nome da bebida nova</span><input type="text" id="es-novo"></label>'+
+    '<label class="campo"><span>Item</span><select id="es-item">'+estOpcoes()+'<option value="novo">+ Outro item (digitar o nome)…</option></select><small>Os itens do cardápio aparecem aqui. Ao lançar, ele entra no estoque e baixa sozinho nas vendas.</small></label>'+
+    '<label class="campo" id="es-novo-campo" hidden><span>Nome do item novo</span><input type="text" id="es-novo"></label>'+
     '<div class="duo"><label class="campo"><span>Quantidade (un)</span><input type="text" inputmode="numeric" id="es-qtd" placeholder="24"></label><label class="campo"><span>Custo total (R$)</span><input type="text" inputmode="decimal" id="es-custo" placeholder="0,00"></label></div>'+
     '<label class="chave"><input type="checkbox" role="switch" id="es-cp" checked><span class="trilho" aria-hidden="true"></span><span>Criar conta a pagar</span></label>'+
     '<div class="duo"><label class="campo"><span>Fornecedor</span><input type="text" id="es-forn" placeholder="Distribuidora"></label><label class="campo"><span>Vencimento</span><input type="date" id="es-venc" value="'+addD(hojeStr(),7)+'"></label></div>'+
@@ -2409,7 +2468,10 @@ tf.addEventListener('submit',function(e){
   else if(f.id==='es-form'){var sel=document.getElementById('es-item').value,q=parseInt(document.getElementById('es-qtd').value,10)||0,custo=cent(document.getElementById('es-custo').value),item=null;
     if(!q){toast('Falta a quantidade','',true);document.getElementById('es-qtd').focus();return;}
     if(sel==='novo'){var nn=document.getElementById('es-novo').value.trim();if(!nn){toast('Falta o nome da bebida','',true);return;}item={id:id('e'),nome:nn,qtd:0,min:6};F.estoque.push(item);}
+    else if(sel.indexOf('c:')===0){var ri=infoItem(sel.slice(2));if(!ri){toast('Item não achado no cardápio','',true);return;}
+      item=F.estoque.filter(function(x){return normal(x.nome)===normal(ri.i.nome);})[0];if(!item){item={id:id('e'),nome:ri.i.nome,qtd:0,min:6};F.estoque.push(item);}}
     else item=F.estoque.filter(function(x){return x.id===sel;})[0];
+    if(!item){toast('Escolha o item','',true);return;}
     item.qtd+=q;var criaCp=document.getElementById('es-cp').checked&&custo;
     if(criaCp)F.pagar.push({id:id('cp'),desc:'Compra: '+q+' × '+item.nome,forn:document.getElementById('es-forn').value.trim(),cat:'bebidas',valor:custo,venc:document.getElementById('es-venc').value||hojeStr(),rec:false,serie:'',paga:false,pagaEm:'',conta:''});
     gf();renderFin(finSub);toast('Entrada lançada!',q+' × '+item.nome+(criaCp?' · conta a pagar criada':''));document.getElementById('h-financeiro').focus();}
