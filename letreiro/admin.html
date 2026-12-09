@@ -481,6 +481,12 @@ select:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--am
 .conta-lancar .cl-avulso .btn{grid-column:1/-1}
 .conta-lancar .cl-ultimo{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin:0 0 .8rem;font:600 1rem/1.3 var(--f-texto)}
 .conta-lancar .cl-desfaz{appearance:none;background:transparent;border:2px solid var(--creme);color:var(--creme);font:800 .85rem/1 var(--f-placa);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .7rem;min-height:40px;cursor:pointer}
+.cx-fechadas{margin-top:1.3rem}
+.cxf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(241,232,207,.16)}
+.cxf .n{font:700 1.1rem/1.2 var(--f-placa);text-transform:uppercase;letter-spacing:.03em}
+.cxf .n small{display:block;font:500 .95rem/1.3 var(--f-texto);text-transform:none;letter-spacing:0;color:rgba(241,232,207,.75);margin-top:.15rem}
+.cxf .v{font:800 1.2rem/1 var(--f-placa);color:var(--ambar)}
+.cxf-reabrir{grid-column:1/-1;justify-self:start;appearance:none;background:transparent;border:2px solid var(--creme);color:var(--creme);font:800 .85rem/1 var(--f-placa);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .8rem;min-height:40px;cursor:pointer}
 .fech-contar{max-width:560px;margin:0 0 1rem}
 .fech-res{margin:.2rem 0 .8rem;font:600 1.1rem/1.3 var(--f-texto)}
 .fech-res b{color:var(--ambar);text-transform:uppercase;font-family:var(--f-placa);letter-spacing:.03em}
@@ -1140,7 +1146,7 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
 <div id="qr-imprimir" aria-hidden="true"></div>
 
 <script src="sb/supabase.js?v=cfaa3cbd"></script>
-<script src="big-sync.js?v=cb012fb5"></script>
+<script src="big-sync.js?v=94c17b21"></script>
 <script>
 window.__bigApp=function(){
 'use strict';
@@ -1850,6 +1856,10 @@ function renderCaixa(){
   h+='<div class="caixa-grade"><div>';
   outras=pedindo.concat(outras);
   h+='<div class="parede"><h3>Mesas abertas</h3>'+(outras.length?'<ul class="cx-lista">'+outras.map(linhaCx).join('')+'</ul>':'<p class="vazio-txt">Nenhuma outra mesa com pedido.</p>')+'</div>';
+  if(c.vendas.length||(c.estornos||[]).length)h+='<details class="cx-mais cx-fechadas"'+(window.__cxFechAberto?' open':'')+'><summary>Contas fechadas hoje ('+c.vendas.length+')</summary><div class="parede">'+
+    '<p class="vazio-txt" style="margin-top:0">Fechou uma conta errada? Toque em Reabrir: ela sai do vendido hoje e volta pra mesa, sem os pagamentos.</p>'+
+    (c.vendas.length?'<ul class="cx-lista">'+c.vendas.slice().reverse().map(function(v){return '<li class="cxf"><span class="n">'+esc(v.hora+' · '+v.mesa)+'<small>'+esc(v.itens.map(function(i){return i.qtd+'× '+i.nome;}).join(', '))+' · '+esc(v.pags.map(function(p){return FORMAS[p.f];}).filter(function(x,i,a){return a.indexOf(x)===i;}).join(' + '))+(v.caixa?' · '+esc(v.caixa):'')+'</small></span><span class="v">'+R(v.total)+'</span><button class="cxf-reabrir" type="button" data-acao="cx-reabrir" data-v="'+esc(v.id)+'">Reabrir</button></li>';}).join('')+'</ul>':'<p class="vazio-txt">Nenhuma conta fechada agora.</p>')+
+    ((c.estornos||[]).length?'<p class="pick-sub">Reabertas</p><ul class="mov-lista">'+c.estornos.map(function(x){return '<li><span>'+esc(x.hora+' · '+x.mesa+' · por '+x.por)+'</span><span class="v menos">'+R(x.total)+'</span></li>';}).join('')+'</ul>':'')+'</div></details>';
   h+='</div><div>';
   if(c.aberto){
     h+='<details class="cx-mais"'+(window.__cxMaisAberto?' open':'')+'><summary>Mais opções do caixa</summary><form class="parede cx-mov" id="cx-mov" novalidate><h3>Sangria e suprimento</h3>'+
@@ -1870,6 +1880,18 @@ cxc.addEventListener('submit',function(e){
   else if(e.target.id==='cx-mov'){var v=cent(document.getElementById('cx-mv').value);if(!v){toast('Falta o valor','',true);document.getElementById('cx-mv').focus();return;}
     P.caixa.movs.push({tipo:movTipo,valor:v,motivo:document.getElementById('cx-mm').value.trim(),hora:agora(),por:pf.nome,ts:Date.now()});gp();renderCaixa();toast(movTipo==='sangria'?'Sangria lançada':'Suprimento lançado',R(v));var f=document.getElementById('cx-mv');if(f)f.focus();}
 });
+cxc.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('cx-fechadas'))window.__cxFechAberto=e.target.open;},true);
+function midDaVenda(v){if(v.mid)return v.mid;var r=/^Mesa (\d+)$/.exec(v.mesa||'');if(r)return r[1];if(v.mesa==='Balcão')return 'balcao';return null;}
+function reabreVenda(vid){var c=P.caixa,ix=-1;c.vendas.forEach(function(v,i){if(v.id===vid)ix=i;});if(ix<0){toast('Essa conta não está mais no caixa','',true);return;}
+  var v=c.vendas.splice(ix,1)[0],pf=PF(),mid=midDaVenda(v),m;
+  if(!mid){mid='a-'+Date.now().toString(36);m=pegaMesa(mid);m.nome=v.mesa;}else m=pegaMesa(mid);
+  if(!m.garcom)m.garcom=v.garcom||'';if(!m.itens.length)m.abertaEm=v.hora||agora();
+  v.itens.forEach(function(i){m.itens.push(ln(i.nome,i.unit,i.qtd,{env:true,hora:v.hora,por:i.por||v.garcom||''}));});
+  if(v.desconto&&!cent(m.desc.v)){m.desc={t:'rs',v:numBR(v.desconto)};}if(v.servico)m.servico=true;if(v.pessoas>1)m.pessoas=v.pessoas;
+  c.estornos=c.estornos||[];c.estornos.push({id:v.id,hora:agora(),mesa:v.mesa,total:v.total,por:pf.nome||pf.tipo||'',ts:Date.now()});
+  if(ultimaVenda&&ultimaVenda.id===v.id)ultimaVenda=null;gp();
+  toast(v.mesa+' reaberta','Saiu '+R(v.total)+' do vendido hoje. Ajuste a conta e receba de novo.');location.hash='#conta/'+encodeURIComponent(mid);}
+cxc.addEventListener('click',function(e){var r=e.target.closest('[data-acao="cx-reabrir"]');if(r){reabreVenda(r.dataset.v);return;}});
 cxc.addEventListener('click',function(e){var b=e.target.closest('[data-acao="cx-mt"]');if(!b)return;movTipo=b.dataset.t;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});
 
 /* ---------- Conta ---------- */
@@ -1945,7 +1967,7 @@ tc.addEventListener('click',function(e){
   else if(a==='c-fechar'){
     if(!P.caixa.aberto){toast('Caixa fechado','Abra o caixa antes de receber.',true);return;}
     if(c.falta!==0)return;var pf=PF();
-    var venda={id:id('v'),mesa:mesaNome(m.id,m),garcom:m.garcom,hora:agora(),caixa:pf.nome,
+    var venda={id:id('v'),mid:m.id,mesa:mesaNome(m.id,m),garcom:m.garcom,hora:agora(),caixa:pf.nome,
       itens:c.ev.map(function(l){return {nome:l.nome+(descLinha(l)?' ('+descLinha(l)+')':''),base:l.nome,qtd:l.qtd,unit:unit(l),por:l.por||m.garcom};}),
       subtotal:c.sub,servico:c.serv,desconto:c.desc,total:c.tot,pags:m.pags.slice(),troco:c.troco,pessoas:m.pessoas,ts:Date.now()};
     P.caixa.vendas.push(venda);delete P.mesas[m.id];anotaVendidos();gp();ultimaVenda=venda;
@@ -2665,6 +2687,7 @@ var RISCO={
   'cp-pagar-ok':['Marcar esta conta como paga?','O valor sai da conta escolhida no financeiro.','Sim, está paga'],
   'cp-desfaz':['Desfazer o pagamento?','A conta volta a ficar em aberto.','Sim, desfazer'],
   'tirar-foto':['Tirar a foto do cartaz?','Para voltar, vai ser preciso escolher a foto de novo.','Sim, tirar foto'],
+  'cx-reabrir':['Reabrir esta conta?','Ela sai do vendido hoje e volta pra mesa com os itens, sem os pagamentos. Depois é só ajustar e receber de novo (ou cancelar os itens).','Sim, reabrir'],
   'c-tirar':['Tirar este pagamento da conta?','O valor volta a ficar faltando na conta.','Sim, tirar']
 };
 var certezaOk=null;

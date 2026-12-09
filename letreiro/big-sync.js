@@ -124,7 +124,13 @@ function envia(){
    O que um aparelho atrasado fez depois que a geração nova começou (venda/movimento com ts maior) continua. */
 function ger(x,k){return +(x&&x[k||'ger'])||0;}
 function maisNovos(lista,g){return (lista||[]).filter(function(x){return x&&+x.ts>g;});}
-function juntaCaixa(meu,banco){
+function tiraEstornos(j,a,b){var es=[],vis={};[(a&&a.estornos)||[],(b&&b.estornos)||[],j.estornos||[]].forEach(function(l){l.forEach(function(x){if(x&&x.id&&!vis[x.id]){vis[x.id]=1;es.push(x);}});});
+  if(!es.length)return j;j.estornos=es;j.vendas=(j.vendas||[]).filter(function(v){return !vis[v.id];});return j;}
+function juntaCaixa(meu,banco){var r=juntaCaixa0(meu,banco);if(!r||!banco||!meu)return r;
+  if(ger(meu)===ger(banco))return tiraEstornos(r,meu,banco);
+  var fora={};[meu,banco].forEach(function(x){((x&&x.estornos)||[]).forEach(function(e){if(e&&e.id)fora[e.id]=1;});});
+  r.vendas=(r.vendas||[]).filter(function(v){return !fora[v.id];});return r;}
+function juntaCaixa0(meu,banco){
   if(!banco||!meu)return meu;
   var gm=ger(meu),gb=ger(banco),j;
   if(gm!==gb){var novo=gm>gb?meu:banco,velho=gm>gb?banco:meu,g=Math.max(gm,gb);
