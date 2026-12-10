@@ -691,7 +691,7 @@ function sairTodos(){
 /* sem login: tira do HTML tudo que não é a tela de entrar (o painel só monta depois de entrar) */
 function esvazia(){document.querySelectorAll('.tela:not(#t-entrar)').forEach(function(t){t.innerHTML='';t.hidden=true;});var n=document.querySelector('nav.abas');if(n)n.innerHTML='';}
 function limpaLocal(){[K.pdv,K.fin,K.entrou,K.perfil,K.fila,K.filaDe,K.acesso].forEach(LS.del);}
-var PAINEL_URL='https://dennys067.github.io/big-bar/letreiro/admin.html';
+var PAINEL_URL=location.origin+location.pathname.replace(/[^\/]*$/,'')+'admin.html'; // segue o endereço onde o painel está aberto (domínio próprio ou github.io)
 function linkSeguro(link){try{var u=new URL(link),t=u.searchParams.get('token'),ty=u.searchParams.get('type');
   if(t&&/^[A-Za-z0-9_-]{10,}$/.test(t)&&/^(invite|recovery|magiclink|signup)$/.test(ty))return PAINEL_URL+'#convite='+t+'&tipo='+(ty==='recovery'?'recovery':'invite');}catch(e){}
   return link;}
