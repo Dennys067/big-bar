@@ -303,7 +303,11 @@ function ouvir(){if(ouvindo)return;ouvindo=true;var primeira=true;
     else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED')setTimeout(atualizaTudo,3000);});
   /* o tempo real às vezes cai sem avisar (Wi-Fi que pisca, computador que fica horas ligado): confere o banco a cada 1 minuto
      pra nenhuma comanda ficar sem aparecer nem sem imprimir */
-  setInterval(function(){if(navigator.onLine!==false)atualizaTudo(true);},60e3);
+  /* economia de tráfego: tela escondida (celular no bolso, aba de fundo) confere só a cada 5 min,
+     menos no computador da impressora, que precisa ver pedido novo mesmo minimizado; ao voltar pra tela confere na hora */
+  var ocioso=0;function estacaoImp(){try{return !!JSON.parse(localStorage.getItem('painelBig.imp.cfg')||'{}').ligada;}catch(e){return false;}}
+  setInterval(function(){if(navigator.onLine===false)return;if(document.hidden&&!estacaoImp()&&(++ocioso%5))return;ocioso=0;atualizaTudo(true);},60e3);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){ocioso=0;atualizaTudo(true);}});
 }
 
 /* ---------- abrir o painel ---------- */
