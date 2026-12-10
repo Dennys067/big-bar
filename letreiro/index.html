@@ -455,6 +455,15 @@ a{color:inherit}
       </div>
       <p class="bebidas-nota">Preço de bebida a gente passa no balcão ou pelo WhatsApp.</p>
     </div>
+
+    <!-- avulsos (balas, doces, salgadinhos...): só aparece quando o painel tiver item -->
+    <div class="bloco" aria-labelledby="tit-avulsos" hidden>
+      <div class="bloco-cab">
+        <h3 class="faixa" id="tit-avulsos">Avulsos</h3>
+        <p class="sub">Pra beliscar</p>
+      </div>
+      <div class="colunas"></div>
+    </div>
   </section>
 
   <section class="onde claro" id="onde" aria-labelledby="tit-onde">
@@ -526,6 +535,10 @@ window.BIG_RENDER=function(d,B,doPainel){
   c=cat('bebidas');el=B.$('#tit-bebidas');
   if(c&&el){el.closest('.bloco').querySelector('.colunas').innerHTML=c.grupos.length===1?metade(c.grupos[0].itens):
     c.grupos.map(function(g){return '<div>'+(g.nome?'<p class="subtit">'+e(g.nome)+'</p>':'')+lista(g.itens)+'</div>';}).join('');}
+
+  /* avulsos: aparece só com item */
+  c=cat('avulsos');el=B.$('#tit-avulsos');
+  if(el){var bl=el.closest('.bloco'),its=c?todos(c):[];bl.hidden=!its.length;if(its.length)bl.querySelector('.colunas').innerHTML=metade(its);}
 
   /* horário */
   var gr=B.grupos(d.horarios),ag=B.agora(d);
