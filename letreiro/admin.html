@@ -906,7 +906,7 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
   <section class="tela" id="t-cardapio" aria-labelledby="h-cardapio" hidden>
     <div class="tela-cab"><h2 class="faixa" id="h-cardapio" tabindex="-1">Cardápio</h2><p class="dica">Mude o preço e toque em Salvar.</p></div>
     <nav class="pulos" aria-label="Ir para a categoria">
-      <a href="#cat-porcoes" data-pulo>Porções</a><a href="#cat-espetos" data-pulo>Espetos</a><a href="#cat-bebidas" data-pulo>Bebidas</a>
+      <a href="#cat-porcoes" data-pulo>Porções</a><a href="#cat-espetos" data-pulo>Espetos</a><a href="#cat-bebidas" data-pulo>Bebidas</a><a href="#cat-avulsos" data-pulo>Avulsos</a>
     </nav>
     <div id="cardapio-lista"></div>
     <div class="salvar-barra" data-barra><span class="st" aria-live="polite">Tudo salvo</span><button class="btn ambar" type="button" data-acao="salvar">Salvar</button></div>
@@ -1179,7 +1179,8 @@ function exemplo(){
       {id:'bebidas',nome:'Bebidas',grupos:[
         {id:'g-cervejas',nome:'Chopp e cerveja',itens:[it('Chopp caneca 330 ml','',''),it('Long neck','diversas marcas','10,00'),it('Corona long neck','','12,00'),it('Cerveja 600 ml','Skol, Brahma, Antarctica ou Conti','10,00'),it('Spaten ou Original 600 ml','','13,00'),it('Heineken 600 ml','','15,00'),it('Cerveja lata','','5,00')]},
         {id:'g-outras',nome:'Outras bebidas',itens:[it('Dose de whisky','',''),it('Refrigerante','',''),it('Água','',''),it('Suco','',''),it('Energético','','')]}
-      ]}
+      ]},
+      {id:'avulsos',nome:'Avulsos',grupos:[{id:'g-avulsos',nome:'',itens:[]}]}
     ],
     horarios:[
       {fechado:true,abre:'17:00',fecha:'00:00'},{fechado:false,abre:'17:00',fecha:'00:00'},{fechado:false,abre:'17:00',fecha:'00:00'},
@@ -2766,7 +2767,7 @@ var IMP=(function(){
 
   /* ---- setor de cada item (não mudou) ---- */
   var RE_BEB=/chopp|cerveja|lata|long ?neck|600 ?ml|refri|coca|guaran|[aá]gua|suco|energ|whisky|dose|t[oô]nica|soda|gelo|heineken|brahma|skol|antarctica|budweiser|original|amstel|spaten|corona|stella/i;
-  function setorCat(cid){return cfg.setor[cid]||(cid==='bebidas'?'bar':'cozinha');}
+  function setorCat(cid){return cfg.setor[cid]||((cid==='bebidas'||cid==='avulsos')?'bar':'cozinha');}
   function setorLinha(l){var r=l.iid&&infoItem(l.iid);if(r)return setorCat(r.c.id);return RE_BEB.test(l.nome)?'bar':'cozinha';}
   function impDe(s){return s==='bar'?(cfg.impBar||cfg.impCozinha||''):(cfg.impCozinha||cfg.impBar||'');}
 
