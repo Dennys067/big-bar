@@ -267,14 +267,16 @@ function recebe(tabela,linha,apagou){
   var t=CHAVE_T[tabela];if(!t||pendente(chaveFila(t)))return false;
   if(apagou){if(t!=='caixa'&&t!=='geral')return false;if(ultimo[t]==null)return false;ultimo[t]=null;return true;} /* caixa/geral apagados no banco: o aparelho também zera */
   var dd=t==='site'?limpaSite(linha.dados):limpa(linha.dados);var c2=canon(dd);if(ultimo[t]===c2)return false;ultimo[t]=c2;return true;}
-function buscaTudo(){
-  var q=[sb.from(tabSite()).select('id,dados'),leFin()?sb.from('fin').select('id,dados'):Promise.resolve({data:[]}),
+/* leve=true (conferência de 1 em 1 min): só mesas/caixa/geral; site e financeiro mudam pouco, chegam pelo tempo real
+   e são conferidos por inteiro ao abrir, ao voltar pra tela e ao reconectar (economia de tráfego) */
+function buscaTudo(leve){var nada=Promise.resolve({data:null});
+  var q=[leve?nada:sb.from(tabSite()).select('id,dados'),(leve||!leFin())?(leve?nada:Promise.resolve({data:[]})):sb.from('fin').select('id,dados'),
          sb.from('pdv_geral').select('id,dados'),sb.from('pdv_caixa').select('id,dados'),sb.from('pdv_mesas').select('id,dados')];
   return Promise.all(q).then(function(r){
     r.forEach(function(x){if(x.error)throw x.error;});
     var faltando=[];
     var nomes=[tabSite(),'fin','pdv_geral','pdv_caixa'];
-    nomes.forEach(function(nm,i){var l=r[i].data[0];if(l)recebe(nm,l,false);
+    nomes.forEach(function(nm,i){if(r[i].data===null)return;var l=r[i].data[0];if(l)recebe(nm,l,false);
       else if(!pendente(chaveFila(CHAVE_T[nm])))faltando.push(CHAVE_T[nm]);});
     /* mesas: o que sumiu do banco foi fechado em outro aparelho */
     var noBanco={};r[4].data.forEach(function(l){noBanco[l.id]=1;recebe('pdv_mesas',l,false);});
@@ -284,7 +286,7 @@ function buscaTudo(){
 }
 var atualizando=null;
 function atualizaTudo(leve){if(!iniciou||!usuario||atualizando)return;
-  atualizando=buscaTudo().then(function(){
+  atualizando=buscaTudo(leve===true).then(function(){
     if(ultimo.site)aplicar('site',JSON.parse(ultimo.site));
     if(ultimo.fin&&leFin())aplicar('fin',JSON.parse(ultimo.fin));
     aplicaPDV();if(leve!==true)importaDias();}).catch(function(e){if(window.console)console.warn('[big-sync]',e);}).then(function(){atualizando=null;});}
@@ -304,10 +306,9 @@ function ouvir(){if(ouvindo)return;ouvindo=true;var primeira=true;
   /* o tempo real às vezes cai sem avisar (Wi-Fi que pisca, computador que fica horas ligado): confere o banco a cada 1 minuto
      pra nenhuma comanda ficar sem aparecer nem sem imprimir */
   /* economia de tráfego: tela escondida (celular no bolso, aba de fundo) confere só a cada 5 min,
-     menos no computador da impressora, que precisa ver pedido novo mesmo minimizado; ao voltar pra tela confere na hora */
+     menos no computador da impressora, que precisa ver pedido novo mesmo minimizado; ao voltar pra tela confere tudo na hora (linha do visibilitychange lá em cima) */
   var ocioso=0;function estacaoImp(){try{return !!JSON.parse(localStorage.getItem('painelBig.imp.cfg')||'{}').ligada;}catch(e){return false;}}
   setInterval(function(){if(navigator.onLine===false)return;if(document.hidden&&!estacaoImp()&&(++ocioso%5))return;ocioso=0;atualizaTudo(true);},60e3);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){ocioso=0;atualizaTudo(true);}});
 }
 
 /* ---------- abrir o painel ---------- */
