@@ -1147,7 +1147,7 @@ html.perfil-fixo [data-acao="trocar-perfil"]{display:none!important}
 <div id="qr-imprimir" aria-hidden="true"></div>
 
 <script src="sb/supabase.js?v=cfaa3cbd"></script>
-<script src="big-sync.js?v=economia2"></script>
+<script src="big-sync.js?v=avulsos1"></script>
 <script>
 window.__bigApp=function(){
 'use strict';
@@ -2753,7 +2753,7 @@ window.__bigEquipeSync=function(lista){var mudou=false,low=function(x){return St
 /* ===== impressão térmica por setor (QZ Tray + ESC/POS em bytes, mesmo esquema da Arena) =====
    Um computador com a impressora e o QZ Tray aberto vira a "estação de impressão":
    quando qualquer aparelho envia um pedido, ele imprime um papel para o BAR (bebidas)
-   e outro para a COZINHA (porções e espetos). Configuração fica neste aparelho.
+   e outro para a COZINHA (porções e espetos); avulsos saem num papel só deles. Configuração fica neste aparelho.
    Os papéis são montados em BYTES ESC/POS (página de códigos com acento, logo em bitmap,
    corte parcial) e a prévia do painel desenha exatamente esses mesmos bytes. */
 var IMP=(function(){
@@ -2767,9 +2767,10 @@ var IMP=(function(){
 
   /* ---- setor de cada item (não mudou) ---- */
   var RE_BEB=/chopp|cerveja|lata|long ?neck|600 ?ml|refri|coca|guaran|[aá]gua|suco|energ|whisky|dose|t[oô]nica|soda|gelo|heineken|brahma|skol|antarctica|budweiser|original|amstel|spaten|corona|stella/i;
-  function setorCat(cid){return cfg.setor[cid]||((cid==='bebidas'||cid==='avulsos')?'bar':'cozinha');}
+  function setorCat(cid){return cfg.setor[cid]||(cid==='bebidas'?'bar':cid==='avulsos'?'avulsos':'cozinha');}
+  function nomeSetor(s){return s==='bar'?'BAR':s==='avulsos'?'AVULSOS':'COZINHA';}
   function setorLinha(l){var r=l.iid&&infoItem(l.iid);if(r)return setorCat(r.c.id);return RE_BEB.test(l.nome)?'bar':'cozinha';}
-  function impDe(s){return s==='bar'?(cfg.impBar||cfg.impCozinha||''):(cfg.impCozinha||cfg.impBar||'');}
+  function impDe(s){return (s==='bar'||s==='avulsos')?(cfg.impBar||cfg.impCozinha||''):(cfg.impCozinha||cfg.impBar||'');}
 
   /* ---- papel: 80 mm = 576 pontos (48 colunas), 58 mm = 384 pontos (32 colunas); fonte A = 12x24 pontos.
      Muitas térmicas de 80 mm imprimem só 512 pontos (42 colunas): cfg.papel 42 = "80 mm, 42 colunas" ---- */
@@ -2871,7 +2872,7 @@ var IMP=(function(){
   /* ---- papel de cozinha / bar ---- */
   function ticketSetor2(m,setor,ls,reimp){
     var d=new Doc(),W=d.W;
-    cabecalho(d,setor==='bar'?'BAR':'COZINHA',reimp);
+    cabecalho(d,nomeSetor(setor),reimp);
     mesaTitulo(d,m);
     var hs=ls.map(function(l){return l.hora;}).filter(Boolean).sort(),por=ls.map(function(l){return l.por;}).filter(Boolean),g=por[por.length-1]||m.garcom||'';
     par(d,['PEDIDO',hs.length?hs[hs.length-1]:agora()],g?['GARÇOM',maiusc(g)]:null);
@@ -2941,7 +2942,7 @@ var IMP=(function(){
   function cab1(d,titulo){d.al(1).b(1).ln('BIG BAR E PROSA').sz(2,2).ln(titulo).sz(1,1).b(0);}
   function duas1(d,a,b,w){a=limpo(a);b=limpo(b);w=w||d.W;var sp=w-a.length-b.length;if(sp<1){quebra(a,w).forEach(function(x){d.ln(x);});d.ln(dir(b,w));}else d.ln(a+' '.repeat(sp)+b);}
   function ticketSetor1(m,setor,ls,reimp){
-    var d=new Doc(),W=d.W;cab1(d,setor==='bar'?'BAR':'COZINHA');if(reimp)d.ln('** REIMPRESSÃO **');
+    var d=new Doc(),W=d.W;cab1(d,nomeSetor(setor));if(reimp)d.ln('** REIMPRESSÃO **');
     d.linha('-').al(1).b(1).sz(2,2);quebra(maiusc(mesaNome(m.id,m)),W/2).forEach(function(x){d.ln(x);});d.sz(1,1).b(0).al(0);
     var hs=ls.map(function(l){return l.hora;}).filter(Boolean).sort(),por=ls.map(function(l){return l.por;}).filter(Boolean),g=por[por.length-1]||m.garcom||'';
     var pl='Pedido: '+(hs.length?hs[hs.length-1]:agora()),il='Impresso: '+hoje()+' '+agora();if(pl.length+3+il.length<=W)d.ln(pl+'   '+il);else{d.ln(pl);d.ln(il);}if(g)d.ln('Garçom: '+limpo(g));
@@ -3061,7 +3062,7 @@ var IMP=(function(){
     if(st.ocupado||t-st.falhouEm<10000){if(mud)salvaFeitos();return;}
     Object.keys(P.mesas).forEach(function(k){var m=P.mesas[k];if(!m)return;var g={};
       (m.itens||[]).forEach(function(l){var f=feitos[l.id];if(!l.env||!f||f.s!=='fila')return;var s=setorLinha(l);if(s==='nao'){f.s='ok';mud=true;return;}(g[s]=g[s]||[]).push(l);});
-      ['cozinha','bar'].forEach(function(s){if(g[s])trab.push({setor:s,txt:ticketSetor(m,s,g[s]),fim:function(){g[s].forEach(function(l){if(feitos[l.id])feitos[l.id].s='ok';});}});});
+      ['cozinha','bar','avulsos'].forEach(function(s){if(g[s])trab.push({setor:s,txt:ticketSetor(m,s,g[s]),fim:function(){g[s].forEach(function(l){if(feitos[l.id])feitos[l.id].s='ok';});}});});
       var r=feitos['R:'+k];if(r&&r.fila){var g2={};enviados(m).forEach(function(l){var s=setorLinha(l);if(s!=='nao')(g2[s]=g2[s]||[]).push(l);});
         var ss=Object.keys(g2);if(!ss.length)r.fila=false;
         ss.forEach(function(s,i){trab.push({setor:s,txt:ticketSetor(m,s,g2[s],true),fim:function(){if(i===ss.length-1)r.fila=false;}});});}
@@ -3097,7 +3098,7 @@ var IMP=(function(){
     return '<option value="">'+(l.length?'Escolha…':'Toque em “Procurar impressoras”')+'</option>'+l.map(function(n){return '<option'+(n===sel?' selected':'')+'>'+esc(n)+'</option>';}).join('');}
   function cardHTML(){
     var cats=(S&&S.cardapio||[]).map(function(c){var s=setorCat(c.id);return '<label class="campo imp-cat"><span>'+esc(c.nome)+'</span><select data-imp-cat="'+esc(c.id)+'">'+
-      [['bar','Bar'],['cozinha','Cozinha'],['nao','Não imprime']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===s?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';}).join('');
+      [['bar','Bar'],['cozinha','Cozinha'],['avulsos','Avulsos (papel separado)'],['nao','Não imprime']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===s?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';}).join('');
     var stTxt=st.procurando?'Procurando…':st.qz==='ok'?'QZ Tray conectado':st.qz==='nao'?'QZ Tray não encontrado':'QZ Tray ainda não testado';
     return '<details class="cx-mais" id="imp-card"'+(window.__impAberto?' open':'')+'><summary>Impressora térmica</summary><div class="parede imp-cfg">'+
       '<h3>Pedidos impressos por setor</h3>'+
@@ -3124,7 +3125,7 @@ var IMP=(function(){
       '<label class="btn" style="display:inline-block;cursor:pointer">'+(cfg.qzCert?'Trocar certificado':'Carregar certificado')+'<input type="file" accept=".txt,.pem" data-imp-cert="1" hidden></label>'+
       '</div></details>';}
   function poePrevias(){var box=document.getElementById('imp-prevs');if(!box)return;box.innerHTML='';
-    testes(true).forEach(function(j){box.appendChild(papelEl(j.txt,j.setor==='bar'?'Bar':j.setor==='cozinha'?'Cozinha':'Conta'));});}
+    testes(true).forEach(function(j){box.appendChild(papelEl(j.txt,j.setor==='bar'?'Bar':j.setor==='cozinha'?'Cozinha':j.setor==='avulsos'?'Avulsos':'Conta'));});}
   function redesenhaCard(){var c=document.getElementById('imp-card');if(!c)return;var a=document.activeElement;if(a&&c.contains(a)&&a.tagName==='SELECT')return;
     var foco=a&&c.contains(a)&&a.dataset?(a.dataset.impAcao?'[data-imp-acao="'+a.dataset.impAcao+'"]'+(a.dataset.p?'[data-p="'+a.dataset.p+'"]':''):a.dataset.imp?'[data-imp="'+a.dataset.imp+'"]':null):null;
     var d=document.createElement('div');d.innerHTML=cardHTML();c.replaceWith(d.firstChild);poePrevias();if(foco){var n=document.querySelector('#imp-card '+foco);if(n)n.focus({preventScroll:true});}}
@@ -3143,7 +3144,7 @@ var IMP=(function(){
     else if(a==='ver'){st.prev=!st.prev;redesenhaCard();}
     else if(a==='teste'){var js=testes(false),seq=Promise.resolve();b.disabled=true;
       js.forEach(function(j){seq=seq.then(function(){return imprime(impDe(j.setor),j.txt);});});
-      seq.then(function(){st.erro='';toast('Teste enviado',plural(js.length,'papel','papéis')+': '+js.map(function(j){return j.setor==='bar'?'bar':'cozinha';}).join(' e '));},function(er){st.erro=er.message||String(er);toast('Não imprimiu',st.erro,true);}).then(function(){b.disabled=false;redesenhaCard();});}});
+      seq.then(function(){st.erro='';toast('Teste enviado',plural(js.length,'papel','papéis')+': '+js.map(function(j){return j.setor==='bar'?'bar':j.setor==='avulsos'?'avulsos':'cozinha';}).join(' e '));},function(er){st.erro=er.message||String(er);toast('Não imprimiu',st.erro,true);}).then(function(){b.disabled=false;redesenhaCard();});}});
   if(cfg.ligada)setTimeout(function(){conecta().then(redesenhaCard,function(e){st.erro=e.message;aviso();redesenhaCard();});},1200);
   return {cardHTML:cardHTML,poePrevias:poePrevias,ligada:function(){return !!cfg.ligada;},
     previaConta:function(m){return papelEl(ticketConta(m),'');},
